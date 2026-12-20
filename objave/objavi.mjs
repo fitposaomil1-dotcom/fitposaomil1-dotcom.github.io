@@ -6,14 +6,19 @@
 // Ručno:  node objave/objavi.mjs proveri   -> proverava raspored i da li su slike na sajtu (bez ključa)
 //         node objave/objavi.mjs nalog     -> proverava ključ (IG_TOKEN) i ispisuje ime naloga
 //         node objave/objavi.mjs objavi    -> objavljuje ono čije je vreme došlo
-//         node objave/objavi.mjs osvezi    -> produžava ključ još 60 dana i ispisuje novi (za GitHub tajnu)
+//         node objave/objavi.mjs osvezi    -> samo za stari Instagram ključ (60 dana): produžava ga
+//
+// Ključ iz nove Meta aplikacije (Unified login, graph.facebook.com) po pravilu ne ističe.
+// Stari ključ (Instagram login, graph.instagram.com) traje 60 dana i produžava se ponedeljkom.
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const SAJT = 'https://formzen.app/objave/';
-const API = 'https://graph.instagram.com';
+const FB = 'https://graph.facebook.com/v27.0';
+const IG = 'https://graph.instagram.com';
+let API = FB;
 const KASNJENJE_MAX_SATI = 48; // objava starija od ovoga se preskače (da se posle prekida ne objavi sve odjednom)
 const TOKEN = process.env.IG_TOKEN || '';
 
@@ -55,12 +60,25 @@ async function ig(put, params = {}, metod = 'GET') {
   return j;
 }
 
+// Pronalazi Instagram nalog i bira pravu adresu (nova ili stara vrsta ključa).
+async function pronadjiNalog() {
+  try {
+    API = FB;
+    const j = await ig('me/assigned_instagram_accounts', { fields: 'id,username' });
+    const n = j.data && j.data[0];
+    if (n) return { uid: n.id, username: n.username || n.id, vrsta: 'nova (ne ističe)' };
+  } catch (e) { /* probaj staru vrstu */ }
+  API = IG;
+  const me = await ig('me', { fields: 'user_id,username' });
+  return { uid: me.user_id, username: me.username, vrsta: 'stara (60 dana, produžava se ponedeljkom)' };
+}
+
 async function cekajKontejner(id) {
   for (let i = 0; i < 60; i++) {
     const { status_code: s } = await ig(id, { fields: 'status_code' });
     if (s === 'FINISHED') return;
     if (s === 'ERROR' || s === 'EXPIRED') throw new Error(`Instagram nije prihvatio fajl (status ${s})`);
-    await spava(10000);
+    await spava(20000);
   }
   throw new Error('Instagram predugo obrađuje fajl');
 }
@@ -105,7 +123,7 @@ async function objavi() {
   const naRedu = raspored.filter((o) => !objavljeno[o.id] && Date.parse(o.kada) <= sad);
   if (!naRedu.length) return console.log('Ništa nije na redu.');
   if (!TOKEN) throw new Error('Nema ključa IG_TOKEN');
-  const { user_id: uid, username } = await ig('me', { fields: 'user_id,username' });
+  const { uid, username } = await pronadjiNalog();
   console.log(`Nalog: @${username}`);
   let pao = false;
   for (const o of naRedu) {
@@ -131,15 +149,17 @@ async function objavi() {
 
 async function nalog() {
   if (!TOKEN) throw new Error('Nema ključa IG_TOKEN');
-  const me = await ig('me', { fields: 'user_id,username,account_type' });
-  console.log(`Ključ radi. Nalog: @${me.username} (${me.account_type})`);
-  const lim = await ig(`${me.user_id}/content_publishing_limit`, { fields: 'quota_usage,config' }).catch(() => null);
+  const me = await pronadjiNalog();
+  console.log(`Ključ radi. Nalog: @${me.username}. Vrsta ključa: ${me.vrsta}.`);
+  const lim = await ig(`${me.uid}/content_publishing_limit`, { fields: 'quota_usage,config' }).catch(() => null);
   if (lim?.data?.[0]) console.log(`Objava preko programa u poslednja 24 h: ${lim.data[0].quota_usage} od ${lim.data[0].config?.quota_total ?? '?'}`);
 }
 
 async function osvezi() {
   if (!TOKEN) throw new Error('Nema ključa IG_TOKEN');
-  const r = await fetch(`${API}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(TOKEN)}`);
+  await pronadjiNalog();
+  if (API === FB) return console.log('Ključ je nove vrste i ne ističe; produžavanje nije potrebno.');
+  const r = await fetch(`${IG}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(TOKEN)}`);
   const j = await r.json();
   if (!r.ok || !j.access_token) throw new Error('Ključ nije produžen: ' + (j.error?.message || r.status));
   console.log(`Ključ produžen za ${Math.round(j.expires_in / 86400)} dana.`);
