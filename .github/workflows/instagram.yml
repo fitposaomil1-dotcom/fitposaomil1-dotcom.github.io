@@ -1,0 +1,60 @@
+# FormZen: automatske objave na Instagramu (vidi objave/UPUTSTVO.md)
+name: Instagram objave
+
+on:
+  schedule:
+    - cron: '7 * * * *'     # svakog sata: objavi ono čije je vreme došlo
+    - cron: '30 4 * * 1'    # ponedeljkom: produži ključ još 60 dana
+  workflow_dispatch:
+    inputs:
+      rad:
+        description: 'proveri | nalog | objavi | osvezi'
+        default: 'nalog'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  objave:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Produži ključ
+        if: github.event.schedule == '30 4 * * 1' || inputs.rad == 'osvezi'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: node objave/objavi.mjs osvezi
+
+      - name: Upiši produžen ključ u tajnu
+        if: env.NOVI_IG_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ secrets.GH_TAJNE }}
+        run: gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NOVI_IG_TOKEN"
+
+      - name: Proveri nalog
+        if: inputs.rad == 'nalog' || inputs.rad == 'proveri'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: node objave/objavi.mjs ${{ inputs.rad }}
+
+      - name: Objavi
+        if: github.event.schedule == '7 * * * *' || inputs.rad == 'objavi'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: node objave/objavi.mjs objavi
+
+      - name: Zapamti šta je objavljeno
+        if: always() && (github.event.schedule == '7 * * * *' || inputs.rad == 'objavi')
+        run: |
+          git config user.name "FormZen objave"
+          git config user.email "actions@users.noreply.github.com"
+          git add objave/objavljeno.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Instagram: zabeležene objave" && git push)
