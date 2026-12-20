@@ -3,919 +3,464 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FormZen — sve za trening u jednoj aplikaciji</title>
-<meta name="description" content="FormZen je Android aplikacija koja objedinjuje praćenje težine, zagrevanje, vežbe, programe, jogu, pilates, istezanje, muziku i praćenje napretka, na srpskom i engleskom. Plan prema tvom cilju i opremi koju imaš. Za žene i muškarce.">
+<title>FormZen: trening za tvoj cilj, 3D vežbe i napredak</title>
+<meta name="description" content="FormZen je Android aplikacija za trening: plan prema cilju, vremenu i opremi, 3D prikaz vežbi, joga, pilates, istezanje, tvoja muzika i praćenje napretka. Na srpskom i engleskom. Besplatno do 31. 3. 2027.">
 <meta name="theme-color" content="#0A0F0D">
-<meta property="og:title" content="FormZen — sve za trening u jednoj aplikaciji">
-<meta property="og:description" content="Jedna aplikacija umesto svih ostalih. Plan prema tvom cilju i opremi. Uskoro na Androidu.">
+<meta property="og:title" content="FormZen: trening za tvoj cilj">
+<meta property="og:description" content="Plan treninga prema cilju i opremi, 3D prikaz vežbi, joga, pilates i napredak. Besplatno do 31. 3. 2027.">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="sr_RS">
 <meta property="og:url" content="https://formzen.app/">
 <meta property="og:image" content="https://formzen.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://formzen.app/og-image.png">
+<link rel="alternate" hreflang="sr" href="https://formzen.app/">
+<link rel="alternate" hreflang="en" href="https://formzen.app/?lang=en">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<script>
+/* =====================================================================
+   SADRŽAJ SAJTA: sve što se menja je ovde, na oba jezika.
+   - Tekst: promeni ga u oba jezika (sr i en).
+   - Nova slika ekrana: stavi je u media/ekrani/sr i media/ekrani/en, istog imena.
+   - Nov 3D klip: stavi .mp4 u media/klipovi i dopiši ime u KLIPOVI.
+   - Dugme za prodavnicu: OBJAVLJENO = true kad je aplikacija javna.
+   ===================================================================== */
+const OBJAVLJENO = false;
+const PLAY = 'https://play.google.com/store/apps/details?id=rs.formzen.app';
+const BESPLATNO_DO = { sr: '31. 3. 2027.', en: '31 March 2027' };
+const KLIPOVI = ['joga-ratnik-w', 'bugarski-m', 'plank-bocni-w', 'veslanje-bucica-m', 'iskorak-nazad-w', 'biceps-m', 'stolica-zid-w', 'ptica-pas-m'];
+
+const T = {
+  sr: {
+    nav: ['Mogućnosti', 'Vežbe', 'Napredak', 'Cena', 'Pitanja'],
+    play: 'Preuzmi na Google Play',
+    playUskoro: 'Uskoro na Google Play-u',
+    heroOko: 'Android · srpski i engleski',
+    heroH: 'Trening za tvoj cilj.<br><span class="g">Svaka vežba u 3D.</span>',
+    heroP: 'FormZen pravi plan prema cilju, vremenu i opremi koju imaš, kod kuće ili u teretani. Pokazuje svaki pokret, vodi seriju i pauzu i beleži napredak.',
+    heroBesplatno: 'Besplatno do ' + BESPLATNO_DO.sr,
+    brojevi: [['600+', 'vežbi sa uputstvom'], ['3D', 'prikaz pokreta, muški ili ženski'], ['5', 'ciljeva treninga'], ['16+', 'za sve od 16 godina']],
+
+    ciljOko: 'Programi',
+    ciljH: 'Plan po cilju, ili cilj za jednu vežbu',
+    ciljP: 'Izaberi cilj, nivo, vreme i opremu. FormZen slaže trening, a posle svakog treninga ga prilagođava.',
+    ciljevi: ['Gubitak telesne mase', 'Rast mišića', 'Oblikovanje i zatezanje', 'Snaga', 'Kondicija i izdržljivost'],
+    jedna: ['„50 sklekova u jednoj seriji?"', 'Postavi cilj za sklekove, čučnjeve, zgibove, plank ili bilo koju vežbu. Program kreće od tvog maksimuma i vodi te do cilja.'],
+
+    mog: [
+      ['📅', 'Nedeljni i mesečni plan', 'Kalendar treninga, pregled nedelje i meseca, niz uzastopnih treninga.'],
+      ['🔔', 'Podsetnici, ako ih želiš', 'Izaberi dane i sat. Možeš i bez njih.'],
+      ['⏱️', 'Serija i pauza na jednom ekranu', 'Odbrojavanje sa zvukom i vibracijom, pauza i nastavak bilo kad. Nezavršen trening se čuva.'],
+      ['👆', 'Brojanje dodirom ili senzorom', 'Telefon broji ponavljanja dok vežbaš.'],
+      ['🔄', 'Zameni vežbu bilo kad', 'Nemaš spravu? Zameni vežbu srodnom ili bilo kojom iz baze, i usred treninga.'],
+      ['🎧', 'Tvoja muzika', 'Tvoje pesme ili Spotify, Deezer i YouTube Music jednim dodirom, uz posebnu jačinu zvuka za muziku i signale.'],
+    ],
+
+    vezOko: 'Vežbe',
+    vezH: 'Svaki pokret, jasno',
+    vezP: 'Dodirni vežbu i snimak se pušta odmah, a može i preko celog ekrana. Uz svaku vežbu stoje koraci, mišići koji rade i najčešća greška.',
+    vrste: [['Zagrevanje', 'od glave do stopala, 5, 10 ili 15 minuta'], ['Osnovne', 'kod kuće, sa težinom tela ili bučicama'], ['Napredne', 'šipka, klupa, sprave'], ['Istezanje', 'po mišićima, joga i pilates']],
+    novo: 'Nove 3D vežbe stižu redovno, bez nove verzije aplikacije.',
+
+    napOko: 'Napredak',
+    napH: 'Tvoj napredak, crno na belo',
+    napP: 'Statistika, utrošeno vreme, serije, ponavljanja i podignuti kilogrami. Rekordi, medalje i dostignuća za ciljeve.',
+    telo: [['⚖️', 'Telesna masa i BMI', 'Grafikon sa ciljem, nedeljni trend i promene za 7 i 30 dana.'], ['🏅', 'Medalje i dostignuća', 'Za nizove, rekorde, ciljeve i programe.'], ['👤', 'Detaljan profil', 'Cilj, nivo, oprema, visina, godina rođenja i kako da ti se obraćamo.']],
+
+    cenaOko: 'Cena',
+    cenaH: 'Lite besplatno do ' + BESPLATNO_DO.sr,
+    cenaP: 'FormZen Lite, sve za trening, besplatan je za sve, bez kartice i bez pretplate. Pozovi prijatelje dok traje. Posle toga Lite ide uz pretplatu; cene objavljujemo na vreme, ovde i u aplikaciji.',
+    cenaKartice: [['Lite', 'Sve za trening: plan po cilju, 3D vežbe, programi, muzika i napredak. Besplatno za sve do ' + BESPLATNO_DO.sr], ['Pro', 'Lite + ishrana: planovi ishrane, recepti i vodiči. U izradi.']],
+    testeri: 'Rani testeri zadržavaju Lite besplatno zauvek.',
+    testeriLink: 'Uslovi nagrada',
+
+    pitOko: 'Pitanja',
+    pit: [
+      ['Da li radi bez interneta?', 'Da, trening i snimci rade i bez interneta. Internet treba za prijavu i čuvanje podataka uz tvoj nalog.'],
+      ['Zašto prijava Google nalogom?', 'Da se tvoji treninzi, merenja i medalje ne izgube kad promeniš telefon. Nalog i sve podatke možeš da obrišeš kad hoćeš.'],
+      ['Da li postoji za iPhone?', 'Za sada samo Android. Verzija za iPhone je u planu.'],
+      ['Da li je FormZen medicinska aplikacija?', 'Nije. Ne zamenjuje lekara ni trenera. Ako imaš zdravstvenih problema ili povreda, posavetuj se sa lekarom pre početka vežbanja.'],
+      ['Imam predlog ili prijavu greške.', 'Piši na podrska@formzen.app ili u aplikaciji: Profil → Predlog ili greška. Prihvaćene prijave donose besplatne mesece.'],
+    ],
+    kraj: ['Prvi trening te čeka.', 'Preuzmi FormZen i za minut dobiješ plan za danas.'],
+    pravno: ['Politika privatnosti', 'Uslovi korišćenja', 'Uslovi nagrada', 'Brisanje naloga', 'Odricanje od odgovornosti'],
+    lekar: 'Ako imaš zdravstvenih problema ili povreda, posavetuj se sa lekarom pre početka vežbanja.',
+    kontakt: 'Kontakt',
+  },
+
+  en: {
+    nav: ['Features', 'Exercises', 'Progress', 'Pricing', 'FAQ'],
+    play: 'Get it on Google Play',
+    playUskoro: 'Coming soon to Google Play',
+    heroOko: 'Android · English and Serbian',
+    heroH: 'A workout for your goal.<br><span class="g">Every exercise in 3D.</span>',
+    heroP: 'FormZen builds your plan from your goal, time and equipment, at home or in the gym. It shows every movement, guides each set and rest, and tracks your progress.',
+    heroBesplatno: 'Free until ' + BESPLATNO_DO.en,
+    brojevi: [['600+', 'exercises with instructions'], ['3D', 'movement videos, male or female'], ['5', 'training goals'], ['16+', 'for everyone aged 16 and over']],
+
+    ciljOko: 'Programs',
+    ciljH: 'A plan for your goal, or a goal for one exercise',
+    ciljP: 'Pick your goal, level, time and equipment. FormZen builds the workout and adapts it after every session.',
+    ciljevi: ['Fat loss', 'Muscle growth', 'Toning', 'Strength', 'Conditioning and endurance'],
+    jedna: ['"50 push-ups in one set?"', 'Set a goal for push-ups, squats, pull-ups, plank or any exercise. The program starts from your max and gets you there.'],
+
+    mog: [
+      ['📅', 'Weekly and monthly plan', 'A workout calendar, week and month overview, and your streak.'],
+      ['🔔', 'Reminders, if you want them', 'Pick the days and the time. Or go without.'],
+      ['⏱️', 'Set and rest on one screen', 'Countdown with sound and vibration, pause and resume any time. Unfinished workouts are saved.'],
+      ['👆', 'Rep counting by tap or sensor', 'Your phone counts reps while you train.'],
+      ['🔄', 'Swap any exercise, any time', 'No equipment? Swap for a similar exercise or anything from the library, even mid-workout.'],
+      ['🎧', 'Your music', 'Your own songs, or Spotify, Deezer and YouTube Music in one tap, with separate volume for music and cues.'],
+    ],
+
+    vezOko: 'Exercises',
+    vezH: 'Every movement, clearly',
+    vezP: 'Tap an exercise and the video plays at once, full screen if you like. Each exercise comes with steps, the muscles that work and the most common mistake.',
+    vrste: [['Warm-up', 'head to toe, 5, 10 or 15 minutes'], ['Basic', 'at home, bodyweight or dumbbells'], ['Advanced', 'barbell, bench, machines'], ['Stretching', 'by muscle group, yoga and pilates']],
+    novo: 'New 3D exercises arrive regularly, without an app update.',
+
+    napOko: 'Progress',
+    napH: 'Your progress in black and white',
+    napP: 'Stats, time spent, sets, reps and total weight lifted. Records, medals and achievements for your goals.',
+    telo: [['⚖️', 'Body weight and BMI', 'A chart with your target, weekly trend and 7 and 30 day changes.'], ['🏅', 'Medals and achievements', 'For streaks, records, goals and programs.'], ['👤', 'Detailed profile', 'Goal, level, equipment, height, birth year and how we address you.']],
+
+    cenaOko: 'Pricing',
+    cenaH: 'Lite free until ' + BESPLATNO_DO.en,
+    cenaP: 'FormZen Lite, everything for training, is free for everyone, with no card and no subscription. Invite your friends while it lasts. After that Lite is a subscription; we will announce prices in good time, here and in the app.',
+    cenaKartice: [['Lite', 'Everything for training: a plan for your goal, 3D exercises, programs, music and progress. Free for everyone until ' + BESPLATNO_DO.en], ['Pro', 'Lite + nutrition: meal plans, recipes and guides. In the works.']],
+    testeri: 'Early testers keep Lite free forever.',
+    testeriLink: 'Reward terms',
+
+    pitOko: 'FAQ',
+    pit: [
+      ['Does it work offline?', 'Yes, workouts and videos work offline. You need the internet to sign in and to save your data to your account.'],
+      ['Why sign in with Google?', 'So your workouts, measurements and medals are not lost when you change phones. You can delete your account and all data at any time.'],
+      ['Is there an iPhone version?', 'Android only for now. An iPhone version is planned.'],
+      ['Is FormZen a medical app?', 'No. It does not replace a doctor or trainer. If you have health problems or injuries, talk to a doctor before you start exercising.'],
+      ['I have an idea or found a bug.', 'Write to podrska@formzen.app or in the app: Profile → Idea or bug. Accepted reports earn free months.'],
+    ],
+    kraj: ['Ready for your first workout?', 'Get FormZen and have today\'s plan in a minute.'],
+    pravno: ['Privacy policy', 'Terms of use', 'Reward terms', 'Delete account', 'Disclaimer'],
+    lekar: 'If you have health problems or injuries, talk to a doctor before you start exercising.',
+    kontakt: 'Contact',
+  },
+};
+</script>
+
 <style>
 :root{
-  --bg:#0A0F0D; --surface:#111917; --surface2:#17221E; --line:#24332D;
+  --bg:#0A0F0D; --s1:#111917; --s2:#17221E; --s3:#1E2B26; --line:#24332D;
   --text:#ECF4F0; --muted:#9BAFA6;
-  --lime:#C8F53C; --teal:#22D3C5; --ink:#0B1410;
-  --grad:linear-gradient(100deg,var(--lime),var(--teal));
-  --r:18px;
+  --lime:#C8F53C; --teal:#22D3C5; --sky:#5CC8FF; --amber:#FFB23E; --coral:#FF8A7A; --violet:#B78CFF; --ink:#0B1410;
+  --grad:linear-gradient(100deg,var(--lime),var(--teal) 60%,var(--sky));
+  --r:22px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-size:16px;line-height:1.55;overflow-x:hidden}
-h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;font-weight:800}
-h1{font-size:clamp(2.1rem,8.5vw,4rem)}
-h2{font-size:clamp(1.6rem,6vw,2.6rem)}
-h3{font-size:1.1rem}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20% -10% auto;height:90vh;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 50% at 15% 20%,rgba(183,140,255,.18),transparent 70%),radial-gradient(35% 45% at 85% 10%,rgba(34,211,197,.16),transparent 70%),radial-gradient(30% 40% at 60% 60%,rgba(200,245,60,.08),transparent 70%)}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.025em;font-weight:850}
+h1{font-size:clamp(2.3rem,7.5vw,4.4rem)}
+h2{font-size:clamp(1.8rem,5vw,3rem)}
+h3{font-size:1.12rem;letter-spacing:-.01em}
 p{margin:0}
 a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-.wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 18px}
-section{padding:64px 0}
-.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
-.lead{color:var(--muted);font-size:1.06rem;margin-top:14px;max-width:60ch}
-.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;
-  background:var(--lime);color:var(--ink);font-weight:800;text-decoration:none;font-size:1rem;
-  box-shadow:0 8px 30px rgba(200,245,60,.25);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(200,245,60,.35)}
-.btn:active{transform:translateY(0)}
-.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line);box-shadow:none}
-.btn.small{min-height:40px;padding:0 16px;font-size:.9rem}
-:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.oko{font-size:.8rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.muted{color:var(--muted)}
+section{padding:84px 0}
 
-/* header */
-header{position:sticky;top:0;z-index:30;background:rgba(10,15,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:900;font-size:1.3rem;letter-spacing:-.03em;text-decoration:none}
-.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* zaglavlje */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,15,13,.72);border-bottom:1px solid rgba(36,51,45,.6)}
+.bar{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none}
+.logo img{width:34px;height:34px;border-radius:9px}
+.logo b{color:var(--lime)}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;color:var(--muted);font-weight:650;font-size:.95rem}
+nav a:hover{color:var(--text)}
+.jez{display:flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden}
+.jez button{background:none;border:0;color:var(--muted);font:inherit;font-weight:800;font-size:.82rem;padding:6px 11px;cursor:pointer}
+.jez button.on{background:var(--lime);color:var(--ink)}
+@media (max-width:820px){nav{display:none}.jez{margin-left:auto}}
 
-/* hero */
-.hero{position:relative;padding:44px 0 56px}
-.hero::before{content:"";position:absolute;inset:-60px 0 0;pointer-events:none;
-  background:radial-gradient(520px 380px at 85% 20%,rgba(34,211,197,.20),transparent 70%),
-             radial-gradient(480px 360px at 5% 0%,rgba(200,245,60,.14),transparent 70%)}
-.hero .wrap{position:relative;display:grid;gap:40px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.badge{font-size:.82rem;font-weight:600;color:var(--text);background:var(--surface2);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
-.hero .cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
-.phone{width:min(300px,82vw);margin:0 auto;border-radius:38px;padding:12px;background:#050807;border:2px solid #2B3B35;
-  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(34,211,197,.14)}
-.screen{border-radius:28px;background:linear-gradient(180deg,#131D1A,#0C1311);padding:18px 16px 20px;overflow:hidden}
-.screen .top{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);font-weight:600}
-.screen .exname{font-weight:800;font-size:1.15rem;margin-top:10px}
-.fig{display:block;width:100%;height:auto}
-.fig path{stroke-linejoin:round;stroke-linecap:round}
-.fig .ground{stroke:#2B3B35;stroke-width:1.5}
-#demoFig{aspect-ratio:1/1.05}
-.sexpick{position:absolute;top:12px;right:12px;display:flex;gap:6px}
-.sexpick button{font:inherit;font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--muted);cursor:pointer}
-.sexpick button[aria-pressed="true"]{color:#0A0F0D;background:var(--teal);border-color:var(--teal)}
-.counter{display:flex;align-items:flex-end;justify-content:space-between;margin-top:4px}
-.counter .big{font-size:2.6rem;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
-.counter .big small{font-size:1.1rem;color:var(--muted);font-weight:700}
-.counter .lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
-.setdots{display:flex;gap:6px;margin-top:6px;justify-content:flex-end}
-.setdots i{width:22px;height:6px;border-radius:3px;background:var(--line)}
-.setdots i.on{background:var(--lime)}
-.bar{height:8px;border-radius:4px;background:var(--line);margin-top:14px;overflow:hidden}
-.bar b{display:block;height:100%;width:0;background:var(--grad);border-radius:4px}
-.rest{color:var(--teal)}
+/* dugmad */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--ink);font-weight:850;text-decoration:none;border-radius:99px;padding:15px 26px;box-shadow:0 0 28px rgba(200,245,60,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:22px;height:22px}
+.btn.off{background:var(--s3);color:var(--muted);box-shadow:none;pointer-events:none}
+.pill{display:inline-block;border:1.5px solid rgba(200,245,60,.5);color:var(--lime);border-radius:99px;padding:6px 14px;font-weight:800;font-size:.9rem}
 
-/* cards */
-.grid{display:grid;gap:14px;margin-top:30px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.card p{color:var(--muted);margin-top:6px;font-size:.96rem}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);margin-bottom:12px}
-.ico svg{width:24px;height:24px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.card:nth-child(even) .ico svg{stroke:var(--teal)}
+/* vrh */
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero p.lead{font-size:1.15rem;color:var(--muted);margin:20px 0 28px;max-width:34em}
+.hero .akcije{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.scena{position:relative;height:560px}
+.scena .tel{position:absolute;width:250px}
+.scena .tel:nth-child(1){left:4%;top:40px;transform:rotate(-6deg);z-index:1;opacity:.92}
+.scena .tel:nth-child(2){right:4%;top:0;z-index:2}
+.scena .klip3d{position:absolute;left:30%;bottom:-6px;width:210px;z-index:3}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.scena{height:470px;max-width:440px;margin:0 auto;width:100%}.scena .tel{width:205px}.scena .klip3d{width:170px;left:26%}}
 
-/* problem */
-.pains{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
-.pains li{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:12px;padding:14px 16px}
-.punch{margin-top:22px;font-size:1.15rem;font-weight:700}
+.tel{border-radius:34px;padding:7px;background:linear-gradient(160deg,#2a3a34,#0c1210);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05)}
+.tel img{display:block;width:100%;border-radius:28px}
+.klip3d{border-radius:24px;overflow:hidden;background:#000;border:1.5px solid rgba(34,211,197,.55);box-shadow:0 0 40px rgba(34,211,197,.28)}
+.klip3d video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
 
-/* builder */
-#builder{background:linear-gradient(180deg,transparent,rgba(34,211,197,.05) 30%,transparent)}
-.builder{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px}
-.step{padding:16px 0;border-bottom:1px solid var(--line)}
-.step:first-child{padding-top:2px}
-.step h3{display:flex;align-items:center;gap:10px}
-.step h3 b{width:26px;height:26px;border-radius:50%;background:var(--grad);color:var(--ink);display:grid;place-items:center;font-size:.85rem;flex:none}
-.hint{color:var(--muted);font-size:.86rem;margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{min-height:44px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);font-weight:600;font-size:.92rem;transition:background .12s,border-color .12s,color .12s}
-.chip[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
-.chip.t[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)}
-.eqgroup{font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:16px}
-.result{margin-top:18px;border-radius:16px;background:var(--bg);border:1px solid var(--line);padding:18px}
-.result .meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.result .meta span{font-size:.8rem;font-weight:700;padding:5px 10px;border-radius:8px;background:var(--surface2);color:var(--teal)}
-.blk{margin-top:16px}
-.blk h4{margin:0 0 8px;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
-.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
-.row span:last-child{color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.row em{display:block;font-style:normal;font-size:.76rem;color:var(--muted)}
-.prog{margin-top:14px;font-size:.88rem;color:var(--muted);border-left:3px solid var(--lime);padding-left:12px}
-.result .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.brojevi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px}
+.broj{background:var(--s1);border:1.5px solid var(--line);border-radius:var(--r);padding:18px}
+.broj b{display:block;font-size:1.9rem;font-weight:900;letter-spacing:-.03em}
+.broj:nth-child(1) b{color:var(--lime)}.broj:nth-child(2) b{color:var(--teal)}.broj:nth-child(3) b{color:var(--amber)}.broj:nth-child(4) b{color:var(--violet)}
+.broj span{color:var(--muted);font-size:.92rem}
+@media (max-width:700px){.brojevi{grid-template-columns:1fr 1fr}}
 
-/* levels */
-.levels{counter-reset:l}
-.lvl{position:relative;overflow:hidden}
-.lvl .tag{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--grad);padding:4px 10px;border-radius:6px;display:inline-block;margin-bottom:12px}
-.lvl ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.lvl li{font-size:.82rem;padding:5px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+/* dva stupca: tekst + telefon */
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.dva.obrnuto > :first-child{order:2}
+.dva .tel{width:290px;margin:0 auto}
+@media (max-width:860px){.dva{grid-template-columns:1fr;gap:34px}.dva.obrnuto > :first-child{order:0}.dva .tel{width:250px}}
+.dva p.lead{color:var(--muted);font-size:1.08rem;margin-top:16px}
+.cips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cip{background:var(--s2);border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:.92rem}
+.cip:nth-child(5n+1){border-color:rgba(200,245,60,.45)}.cip:nth-child(5n+2){border-color:rgba(34,211,197,.45)}.cip:nth-child(5n+3){border-color:rgba(183,140,255,.45)}.cip:nth-child(5n+4){border-color:rgba(255,178,62,.45)}.cip:nth-child(5n+5){border-color:rgba(92,200,255,.45)}
+.citat{margin-top:26px;background:linear-gradient(135deg,rgba(200,245,60,.1),rgba(34,211,197,.06));border:1.5px solid rgba(200,245,60,.4);border-radius:var(--r);padding:20px 22px}
+.citat h3{font-size:1.3rem;color:var(--lime)}
+.citat p{color:var(--muted);margin-top:6px}
 
-/* demo player */
-.player{margin-top:30px;display:grid;gap:18px}
-.stage{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;position:relative}
-.stage .pill{position:absolute;top:14px;left:14px;font-size:.72rem;font-weight:700;background:rgba(0,0,0,.5);border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:var(--teal)}
-.cue{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px}
-.cue ol{margin:12px 0 0;padding-left:20px;color:var(--muted)}
-.cue li{margin:6px 0}
-.cue .muscles{margin-top:14px;font-size:.88rem}
-.cue .muscles b{color:var(--lime)}
-.note{font-size:.84rem;color:var(--muted);margin-top:14px}
+/* kartice mogućnosti */
+.mreza{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+@media (max-width:900px){.mreza{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.mreza{grid-template-columns:1fr}}
+.kart{background:var(--s1);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;transition:border-color .2s}
+.kart:hover{border-color:rgba(34,211,197,.5)}
+.kart .ik{font-size:1.6rem;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--s3);margin-bottom:14px}
+.kart p{color:var(--muted);margin-top:6px;font-size:.98rem}
 
-/* progress */
-.chart{width:100%;height:auto;display:block;margin-top:10px}
-.pr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.pr:first-of-type{border-top:0}
-.pr .n{flex:1;font-weight:700}
-.pr .n small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
-.pr .v{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem;white-space:nowrap}
-.pr .v b{color:var(--lime);font-size:1.05rem}
-.sample{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+/* vežbe */
+.klipovi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+.klipovi .klip3d{border-color:rgba(34,211,197,.3);box-shadow:none}
+@media (max-width:760px){.klipovi{grid-template-columns:1fr 1fr}}
+.vrste{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+@media (max-width:760px){.vrste{grid-template-columns:1fr 1fr}}
+.vrsta{border-radius:18px;padding:16px;background:var(--s1);border:1.5px solid var(--line)}
+.vrsta b{display:block;font-size:1.05rem}
+.vrsta span{color:var(--muted);font-size:.9rem}
+.vrsta:nth-child(1) b{color:var(--amber)}.vrsta:nth-child(2) b{color:var(--lime)}.vrsta:nth-child(3) b{color:var(--sky)}.vrsta:nth-child(4) b{color:var(--violet)}
+.napomena{margin-top:18px;color:var(--muted);font-size:.95rem}
 
-/* steps */
-.how{counter-reset:s}
-.how .card{padding-left:66px;position:relative}
-.how .card::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--grad);color:var(--ink);font-weight:900;display:grid;place-items:center}
+/* napredak */
+.tri{display:grid;gap:14px;margin-top:24px}
+.red{display:flex;gap:14px;align-items:flex-start;background:var(--s1);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.red .ik{font-size:1.4rem}
+.red p{color:var(--muted);font-size:.95rem;margin-top:2px}
+.par{display:flex;gap:18px;justify-content:center}
+.par .tel{width:240px;margin:0}
+.par .tel:last-child{margin-top:50px}
+@media (max-width:560px){.par .tel{width:46%}}
 
-/* science */
-.science{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:28px 22px;position:relative;overflow:hidden}
-.science::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(200,245,60,.18),transparent 70%)}
+/* cena */
+.cena{background:linear-gradient(135deg,rgba(183,140,255,.12),rgba(34,211,197,.08));border:1.5px solid rgba(183,140,255,.4);border-radius:30px;padding:44px 34px;text-align:center}
+.cena p.lead{color:var(--muted);max-width:40em;margin:16px auto 0}
+.planovi{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:30px auto 0;max-width:680px;text-align:left}
+@media (max-width:700px){.planovi{grid-template-columns:1fr}}
+.plan{background:rgba(10,15,13,.6);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.plan b{font-size:1.15rem}
+.plan:nth-child(1) b{color:var(--lime)}.plan:nth-child(2) b{color:var(--violet)}
+.plan span{display:block;color:var(--muted);font-size:.95rem;margin-top:4px}
+.cena .mala{margin-top:20px;font-size:.95rem;color:var(--muted)}
 
-/* goals */
-.goal h3{font-size:1.2rem}
-.plans,.perks{align-items:stretch}
-.plan{display:flex;flex-direction:column;padding:24px}
-.plan.pro{border-color:rgba(34,211,197,.55);box-shadow:0 0 0 1px rgba(34,211,197,.25),0 20px 60px rgba(34,211,197,.08)}
-.plan-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.plan-top h3{font-size:1.5rem}
-.plan-tag{font-size:.75rem;font-weight:800;color:var(--ink);background:var(--lime);border-radius:999px;padding:4px 10px}
-.plan.pro .plan-tag{background:var(--teal)}
-.price{margin:14px 0 6px;display:flex;align-items:baseline;gap:8px}
-.price b{font-size:2.6rem;font-weight:900;letter-spacing:-.03em}
-.price span{color:var(--muted)}
-.yearly{margin:-2px 0 4px;color:var(--text)}.yearly b{font-weight:800}.yearly span{display:inline-block;margin-left:6px;font-size:.75rem;font-weight:800;color:var(--ink);background:var(--teal);border-radius:999px;padding:2px 8px}
-.feat{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
-.feat li{position:relative;padding-left:28px;color:var(--text)}
-.feat li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--lime);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' stroke='black' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' stroke='black' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
-.plan.pro .feat li::before{background:var(--teal)}
-.feat .soon{white-space:nowrap;display:inline-block}
-.perks{margin-top:18px}
-.perk{padding:24px;background:linear-gradient(160deg,rgba(200,245,60,.07),transparent 60%),var(--surface)}
-.perk h3{margin-top:12px;font-size:1.2rem}
-.perk-badge{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--lime);border-radius:999px;padding:4px 12px}
-.perk-badge.t{background:var(--teal)}
-.perk:has(.perk-badge.t){background:linear-gradient(160deg,rgba(34,211,197,.08),transparent 60%),var(--surface)}
-.steps{margin:14px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--muted)}
-.steps strong{color:var(--text)}
-.perk .btn{margin-top:16px}
-.soon{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--teal);border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:6px}
-.heat{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px}
-.heat i{aspect-ratio:1;border-radius:4px;background:#1E2B26}
-.heat i.h1{background:rgba(200,245,60,.45)}.heat i.h2{background:rgba(200,245,60,.7)}.heat i.h3{background:#C8F53C}.heat i.hf{background:transparent;border:1px solid #24332D}
-.goal .k{font-size:.8rem;color:var(--teal);font-weight:700;margin-top:10px}
+/* pitanja */
+details{background:var(--s1);border:1.5px solid var(--line);border-radius:18px;padding:16px 20px;margin-top:12px}
+summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--teal);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:10px}
 
-/* everyone */
-.both{display:grid;gap:14px;margin-top:26px}
+.kraj{text-align:center}
+.kraj p{color:var(--muted);margin:14px 0 26px}
 
-/* faq */
-details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-top:10px}
-summary{list-style:none;cursor:pointer;font-weight:700;padding:16px 28px 16px 0;position:relative;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:0;top:12px;font-size:1.5rem;color:var(--lime);font-weight:400}
-details[open] summary::after{content:"–"}
-details p{color:var(--muted);padding-bottom:16px}
-
-/* final cta */
-.final{text-align:center}
-.final .box{background:linear-gradient(160deg,rgba(200,245,60,.12),rgba(34,211,197,.12));border:1px solid var(--line);border-radius:28px;padding:40px 20px}
-form{display:grid;gap:10px;max-width:460px;margin:24px auto 0}
-input[type=email]{min-height:54px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);padding:0 20px;font:inherit;width:100%}
-input[type=email]::placeholder{color:#6F837A}
-.msg{min-height:1.4em;font-size:.92rem;margin-top:10px;font-weight:600}
-.msg.ok{color:var(--lime)} .msg.warn{color:#FFC857}
-.tiny{font-size:.82rem;color:var(--muted);margin-top:10px}
-
-footer{border-top:1px solid var(--line);padding:30px 0 110px;color:var(--muted);font-size:.86rem}
-footer .wrap{display:grid;gap:10px}
-
-/* sticky mobile cta */
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(140%);transition:transform .25s}
-.sticky.show{transform:none}
-.sticky .btn{width:100%;box-shadow:0 10px 40px rgba(0,0,0,.6),0 8px 30px rgba(200,245,60,.25)}
-
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
-.reveal.in{opacity:1;transform:none}
-
-@media (min-width:720px){
-  section{padding:90px 0}
-  .grid.c2{grid-template-columns:1fr 1fr}
-  .grid.c3{grid-template-columns:repeat(3,1fr)}
-  .pains{grid-template-columns:1fr 1fr}
-  .both{grid-template-columns:1fr 1fr}
-  .builder{padding:28px}
-  form{grid-template-columns:1fr auto}
-  footer{padding-bottom:30px}
-  .sticky{display:none}
-}
-@media (min-width:900px){
-  .hero{padding:80px 0 90px}
-  .hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center}
-  .player{grid-template-columns:1fr 1fr;align-items:stretch}
-  .grid.c5{grid-template-columns:repeat(6,1fr)}
-  .grid.c5>*{grid-column:span 2}
-  .grid.c5>*:nth-child(n+4){grid-column:span 3}
-  .stage{display:grid;place-items:center}
-  .stage .fig{max-height:380px;width:auto;max-width:100%}
-}
-@media (min-width:1000px){
-  .grid.c4{grid-template-columns:repeat(4,1fr)}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
-  .btn,.sticky{transition:none}
-}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:grid;gap:12px}
+footer a{color:var(--text)}
+footer .linkovi{display:flex;flex-wrap:wrap;gap:6px 18px}
 </style>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
 <header>
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="FormZen početna"><img src="favicon.svg" width="28" height="28" alt="" style="vertical-align:-7px;margin-right:8px">Form<span>Zen</span></a>
-    <a class="btn small" href="#prijava">Rani pristup</a>
+  <div class="wrap bar">
+    <a class="logo" href="#"><img src="icon-192.png" alt=""><span>Form<b>Zen</b></span></a>
+    <nav id="nav"></nav>
+    <div class="jez" role="group" aria-label="Jezik / Language">
+      <button type="button" data-l="sr">SR</button><button type="button" data-l="en">EN</button>
+    </div>
   </div>
 </header>
 
-<main id="top">
-
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">Uskoro na Androidu</span>
-      <h1>Sve što ti treba za trening. <span class="gt">U jednoj aplikaciji.</span></h1>
-      <p class="lead">Praćenje težine, zagrevanje, vežbe, programi, istezanje i napredak — prilagođeni tvom cilju i opremi koju imaš. Bez pet različitih aplikacija i bez nagađanja.</p>
-      <div class="cta">
-        <a class="btn" href="#prijava">Prijavi se za rani pristup</a>
-        <a class="btn ghost" href="#builder">Sastavi probni trening</a>
-      </div>
-      <div class="badges">
-        <span class="badge">Android</span>
-        <a class="badge" href="#cene" style="text-decoration:none">Rani testeri besplatno ›</a>
-        <span class="badge">Za žene i muškarce</span>
-        <span class="badge">Kod kuće i u teretani</span>
-      </div>
-    </div>
-
-    <div class="phone" aria-hidden="true">
-      <div class="screen">
-        <div class="top"><span>Trening A · Noge</span><span id="hSetLbl">Serija 1/3</span></div>
-        <div class="exname">Čučanj</div>
-        <svg class="fig" id="heroFig" viewBox="20 0 170 200"></svg>
-        <div class="counter">
-          <div>
-            <div class="lbl" id="hLbl">Ponavljanja</div>
-            <div class="big" id="hBig">0<small>/12</small></div>
-          </div>
-          <div>
-            <div class="lbl" style="text-align:right">Serije</div>
-            <div class="setdots" id="hDots"><i class="on"></i><i></i><i></i></div>
-          </div>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="oko" data-t="heroOko"></div>
+        <h1 data-h="heroH"></h1>
+        <p class="lead" data-t="heroP"></p>
+        <div class="akcije">
+          <a class="btn play" href="#"></a>
+          <span class="pill" data-t="heroBesplatno"></span>
         </div>
-        <div class="bar"><b id="hBar"></b></div>
+      </div>
+      <div class="scena">
+        <div class="tel"><img data-ekran="napredak" alt=""></div>
+        <div class="tel"><img data-ekran="danas" alt=""></div>
+        <div class="klip3d"><video data-klip="joga-ratnik-w" muted loop playsinline autoplay></video></div>
       </div>
     </div>
-  </div>
-</section>
+    <div class="wrap"><div class="brojevi" id="brojevi"></div></div>
+  </section>
 
-<!-- PROBLEM -->
-<section>
-  <div class="wrap reveal">
-    <span class="eyebrow">Problem</span>
-    <h2>Zvuči poznato?</h2>
-    <ul class="pains">
-      <li>Jedna aplikacija za težinu, druga za trening, treća za tajmer.</li>
-      <li>Gledaš snimke vežbi, ali ne znaš da li ih radiš kako treba.</li>
-      <li>Svako savetuje drugačije, pa ne znaš kome da veruješ.</li>
-      <li>Kreneš jako, a posle tri nedelje ne znaš šta dalje.</li>
-    </ul>
-    <p class="punch">Nije problem u tebi. Problem je što ti niko nije dao <span class="gt">sve na jednom mestu.</span></p>
-  </div>
-</section>
-
-<!-- BUILDER -->
-<section id="builder">
-  <div class="wrap reveal">
-    <span class="eyebrow">Probaj odmah</span>
-    <h2>Sastavi svoj trening u 4 dodira</h2>
-    <p class="lead">Izaberi cilj, delove tela, opremu i vreme. Ovo je mali deo onoga što FormZen radi u aplikaciji.</p>
-
-    <div class="builder">
-      <div class="step">
-        <h3><b>1</b>Šta ti je cilj?</h3>
-        <div class="chips" id="cGoal" role="group" aria-label="Cilj"></div>
-        <p class="hint" id="goalHint"></p>
+  <section id="mogucnosti">
+    <div class="wrap dva">
+      <div>
+        <div class="oko" data-t="ciljOko"></div>
+        <h2 data-t="ciljH"></h2>
+        <p class="lead" data-t="ciljP"></p>
+        <div class="cips" id="ciljevi"></div>
+        <div class="citat"><h3 id="jedna1"></h3><p id="jedna2"></p></div>
       </div>
-      <div class="step">
-        <h3><b>2</b>Na šta želiš da staviš akcenat?</h3>
-        <p class="hint">Možeš izabrati više delova tela ili ostaviti „Celo telo".</p>
-        <div class="chips" id="cFocus" role="group" aria-label="Delovi tela"></div>
-      </div>
-      <div class="step">
-        <h3><b>3</b>Šta imaš od opreme?</h3>
-        <p class="hint">Označi sve što imaš. Ako ne označiš ništa, trening je samo sa težinom tela.</p>
-        <div class="eqgroup">Kod kuće</div>
-        <div class="chips" id="cEqHome" role="group" aria-label="Kućna oprema"></div>
-        <div class="eqgroup">U teretani</div>
-        <div class="chips" id="cEqGym" role="group" aria-label="Oprema u teretani"></div>
-      </div>
-      <div class="step" style="border-bottom:0">
-        <h3><b>4</b>Koliko vremena imaš?</h3>
-        <div class="chips" id="cTime" role="group" aria-label="Trajanje"></div>
-        <p class="hint">U aplikaciji FormZen sam predlaže trajanje treninga, serija i pauza na osnovu cilja, visine, težine i tvojih prethodnih rezultata — a ti uvek možeš ručno da promeniš.</p>
-      </div>
-
-      <div class="result" id="result" aria-live="polite"></div>
+      <div class="tel"><img data-ekran="program" alt=""></div>
     </div>
-  </div>
-</section>
+    <div class="wrap"><div class="mreza" id="mog"></div></div>
+  </section>
 
-<!-- FEATURES -->
-<section>
-  <div class="wrap reveal">
-    <span class="eyebrow">Forma i balans u jednoj aplikaciji</span>
-    <h2>Jedna aplikacija umesto svih ostalih</h2>
-    <div class="grid c2 c4">
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg></div><h3>Praćenje telesne mase</h3><p>Posebna kartica „Telo“: grafikoni za mesec, tri meseca i godinu, nedeljni trend, BMI i cilj sa procenom datuma. Uskoro i automatski unos sa pametnih vaga preko Health Connect.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v7M8 10h8M12 14l-3 6M12 14l3 6"/></svg></div><h3>Prikaz svake vežbe</h3><p>Animirani crtež, sa strane ili spreda, sa istaknutim mišićima koji rade. Preko 600 vežbi sa uputstvom i pretragom; svaku možeš da zameniš sličnom.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div><h3>Brojači, tajmeri i zvuk</h3><p>Ponavljanja, serije i pauze su podešeni. Biraš spisak ili vođeno odbrojavanje, a ponavljanja možeš da brojiš dodirom ili senzorom pokreta. Zvučni signal i vibracija javljaju početak, poslednje sekunde i kraj, pa telefon ne moraš da gledaš.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 12h3M19 12h3M5 8v8M19 8v8M8 6v12M16 6v12M8 12h8"/></svg></div><h3>Tvoja oprema, tvoj plan</h3><p>Izaberi iz baze kućne i profesionalne opreme šta imaš. Dobijaš samo vežbe koje zaista možeš da uradiš.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-5 1-8z"/></svg></div><h3>Zagrevanje</h3><p>Kratke, proverene rutine koje pripremaju telo baš za trening koji sledi, sa vođenim odbrojavanjem ako želiš.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><path d="M6 8v5l6 2 6-6M12 15l-2 6"/></svg></div><h3>Istezanje</h3><p>Vođeno istezanje posle treninga, prilagođeno mišićima koji su tog dana radili.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h4v-6H4zM10 20h4V9h-4zM16 20h4V4h-4z"/></svg></div><h3>Progresivno opterećenje</h3><p>Svaki trening je malo zahtevniji od prethodnog — taman toliko da napreduješ bez preterivanja.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16M8 14l2.5 2.5L16 12"/></svg></div><h3>Nedeljni cilj i niz</h3><p>Izabereš koliko treninga nedeljno želiš, a prsten se puni sa svakim treningom. Niz dana i lični rekordi te teraju dalje.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Tvoja muzika</h3><p>Ubaci svoje pesme i pusti ih u aplikaciji, nasumično ili redom, ili jednim dodirom otvori Spotify, Deezer ili YouTube Music.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Srpski i engleski</h3><p>Cela aplikacija, nazivi i uputstva za vežbe na srpskom, a jednim dodirom i na engleskom.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>Nalog i rezervna kopija</h3><p>Prijava Google nalogom. Treninzi i napredak se čuvaju uz nalog, pa ih imaš i na novom telefonu.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3M12 10v3l2 1"/></svg></div><h3>Satovi i narukvice <span class="soon">uskoro</span></h3><p>Koraci, puls i kalorije sa sata ili narukvice preko Health Connect: Samsung, Fitbit, Garmin, Xiaomi i drugi.</p></div>
+  <section id="vezbe">
+    <div class="wrap dva obrnuto">
+      <div>
+        <div class="oko" data-t="vezOko"></div>
+        <h2 data-t="vezH"></h2>
+        <p class="lead" data-t="vezP"></p>
+        <div class="vrste" id="vrste" style="grid-template-columns:1fr 1fr"></div>
+      </div>
+      <div class="tel"><img data-ekran="vezba" alt=""></div>
     </div>
-  </div>
-</section>
+    <div class="wrap">
+      <div class="klipovi" id="klipovi"></div>
+      <p class="napomena" data-t="novo"></p>
+    </div>
+  </section>
 
-<!-- LEVELS -->
-<section>
-  <div class="wrap reveal">
-    <span class="eyebrow">Tri nivoa vežbi</span>
-    <h2>Od prvog skleka do naprednih pokreta</h2>
-    <div class="grid c3 levels">
-      <div class="card lvl">
-        <span class="tag">Osnovne vežbe</span>
-        <h3>Temelj svega</h3>
-        <p>Posebni programi za vežbe koje svi znaju, a malo ko ih radi planski. Kreću od tvog trenutnog broja.</p>
-        <ul><li>Sklekovi</li><li>Čučnjevi</li><li>Trbušnjaci</li><li>Zgibovi</li><li>Burpees</li><li>Plank</li></ul>
+  <section id="napredak">
+    <div class="wrap dva">
+      <div>
+        <div class="oko" data-t="napOko"></div>
+        <h2 data-t="napH"></h2>
+        <p class="lead" data-t="napP"></p>
+        <div class="tri" id="telo"></div>
       </div>
-      <div class="card lvl">
-        <span class="tag">Vežbe po programima</span>
-        <h3>Plan za tvoj cilj</h3>
-        <p>Kompletni programi složeni prema cilju, opremi i delovima tela na koje želiš da staviš akcenat.</p>
-        <ul><li>Celo telo</li><li>Gornji / donji deo</li><li>Kod kuće</li><li>Teretana</li><li>Kružni trening</li></ul>
-      </div>
-      <div class="card lvl">
-        <span class="tag">Napredne vežbe</span>
-        <h3>Kad dođe vreme</h3>
-        <p>Zahtevniji pokreti i teže varijante, koje aplikacija uvodi postepeno, kada rezultati pokažu da je telo spremno.</p>
-        <ul><li>Pistol čučanj</li><li>Zgib sa opterećenjem</li><li>Sklek na jednoj ruci</li><li>Mrtvo dizanje</li><li>Muscle-up</li></ul>
+      <div class="par">
+        <div class="tel"><img data-ekran="napredak" alt=""></div>
+        <div class="tel"><img data-ekran="telo" alt=""></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- VIDEO DEMO -->
-<section>
-  <div class="wrap reveal">
-    <span class="eyebrow">Kako se vežba pravilno radi</span>
-    <h2>Vidiš pokret pre nego što ga uradiš</h2>
-    <p class="lead">Svaka vežba ima jasan prikaz izvođenja, ključne tačke na koje treba paziti i mišiće koji rade.</p>
-    <div class="chips" id="cDemo" role="group" aria-label="Izaberi vežbu" style="margin-top:22px"></div>
-    <div class="player">
-      <div class="stage">
-        <span class="pill">Animirani prikaz</span>
-        <div class="sexpick" id="cSex" role="group" aria-label="Izaberi figuru"></div>
-        <svg class="fig" id="demoFig" viewBox="20 0 170 200" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Animirani crtež vežbača koji izvodi vežbu"></svg>
-      </div>
-      <div class="cue">
-        <h3 id="dName"></h3>
-        <ol id="dCues"></ol>
-        <p class="muscles"><b>Mišići:</b> <span id="dMus"></span> <span style="color:var(--muted)">— na crtežu obeleženi crvenom.</span></p>
-        <p class="note">Ovako izgleda prikaz u aplikaciji: vežbe iz tvog plana, zagrevanje i istezanje imaju animirani crtež — mušku ili žensku figuru, prema tvom profilu.</p>
+  <section id="cena">
+    <div class="wrap">
+      <div class="cena">
+        <div class="oko" data-t="cenaOko" style="color:var(--violet)"></div>
+        <h2 data-t="cenaH"></h2>
+        <p class="lead" data-t="cenaP"></p>
+        <div class="planovi" id="planovi"></div>
+        <p class="mala"><span data-t="testeri"></span> <a href="nagrade.html" data-t="testeriLink"></a></p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- PROGRESS -->
-<section>
-  <div class="wrap reveal">
-    <span class="eyebrow">Praćenje napretka</span>
-    <h2>Vidiš napredak — ukupno i po svakoj vežbi</h2>
-    <p class="lead">Kalendar aktivnosti, nedeljni trend, lični rekordi, mišićne grupe, težina i napredak svake vežbe, na jednom mestu.</p>
-    <div class="grid c2 c3">
-      <div class="card">
-        <span class="sample">Primer prikaza</span>
-        <h3 style="margin-top:6px">Opšti napredak</h3>
-        <p>Težina, broj treninga, minuti, serije, ponavljanja i ukupno podignuti kilogrami.</p>
-        <svg class="chart" viewBox="0 0 320 130" role="img" aria-label="Primer grafikona težine koja opada tokom 12 nedelja">
-          <defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#C8F53C"/><stop offset="1" stop-color="#22D3C5"/></linearGradient>
-          <linearGradient id="ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3C5" stop-opacity=".25"/><stop offset="1" stop-color="#22D3C5" stop-opacity="0"/></linearGradient></defs>
-          <g stroke="#24332D" stroke-width="1"><path d="M0 30h320M0 65h320M0 100h320"/></g>
-          <path d="M8 28 L36 34 L64 31 L92 44 L120 50 L148 47 L176 62 L204 70 L232 68 L260 82 L288 90 L312 96 L312 125 L8 125Z" fill="url(#ca)"/>
-          <path d="M8 28 L36 34 L64 31 L92 44 L120 50 L148 47 L176 62 L204 70 L232 68 L260 82 L288 90 L312 96" fill="none" stroke="url(#cg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="312" cy="96" r="5" fill="#22D3C5"/>
-        </svg>
-      </div>
-      <div class="card">
-        <span class="sample">Primer prikaza</span>
-        <h3 style="margin-top:6px">Napredak po vežbi</h3>
-        <p style="margin-bottom:8px">Za svaku vežbu vidiš odakle je krenulo i dokle je stiglo.</p>
-        <div class="pr"><div class="n">Sklekovi<small>najviše u seriji</small></div><div class="v">12 → <b>28</b></div></div>
-        <div class="pr"><div class="n">Čučanj sa šipkom<small>radna težina</small></div><div class="v">40 → <b>65 kg</b></div></div>
-        <div class="pr"><div class="n">Zgibovi<small>najviše u seriji</small></div><div class="v">2 → <b>9</b></div></div>
-        <div class="pr"><div class="n">Plank<small>najduže držanje</small></div><div class="v">0:45 → <b>2:10</b></div></div>
-      </div>
-      <div class="card">
-        <span class="sample">Primer prikaza</span>
-        <h3 style="margin-top:6px">Kalendar i rekordi</h3>
-        <p style="margin-bottom:10px">Svaki trening zasvetli u kalendaru, a novi rekord dobija proslavu i karticu za deljenje.</p>
-        <div class="heat" aria-hidden="true"><i class="h0"></i><i class="h1"></i><i class="h0"></i><i class="h1"></i><i class="h0"></i><i class="h1"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h1"></i><i class="h3"></i><i class="h1"></i><i class="h3"></i><i class="h1"></i><i class="h3"></i><i class="h1"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h2"></i><i class="h1"></i><i class="h2"></i><i class="h1"></i><i class="h2"></i><i class="h1"></i><i class="h2"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h1"></i><i class="h0"></i><i class="h1"></i><i class="h0"></i><i class="h1"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h1"></i><i class="h3"></i><i class="h1"></i><i class="h3"></i><i class="h1"></i><i class="h3"></i><i class="h1"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h0"></i><i class="h2"></i><i class="h1"></i><i class="h2"></i><i class="hf"></i><i class="hf"></i><i class="hf"></i><i class="hf"></i></div>
-        <div class="pr" style="margin-top:12px"><div class="n">Niz<small>treninga zaredom</small></div><div class="v"><b style="color:var(--amber,#FFB23E)">9</b></div></div>
-      </div>
+  <section id="pitanja">
+    <div class="wrap" style="max-width:820px">
+      <div class="oko" data-t="pitOko"></div>
+      <div id="pit"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- HOW -->
-<section>
-  <div class="wrap reveal">
-    <span class="eyebrow">Kako radi</span>
-    <h2>Tri koraka do plana</h2>
-    <div class="grid c3 how">
-      <div class="card"><h3>Reci nam cilj i opremu</h3><p>Dva minuta, bez komplikovanih upitnika.</p></div>
-      <div class="card"><h3>Dobij plan za naredne nedelje</h3><p>Zagrevanje, trening i istezanje za svaki dan.</p></div>
-      <div class="card"><h3>Vežbaj i prati napredak</h3><p>Aplikacija broji, meri i postepeno podiže lestvicu.</p></div>
+  <section class="kraj">
+    <div class="wrap">
+      <h2 id="kraj1"></h2>
+      <p id="kraj2"></p>
+      <a class="btn play" href="#"></a>
     </div>
-  </div>
-</section>
-
-<!-- SCIENCE -->
-<section>
-  <div class="wrap reveal">
-    <div class="science">
-      <span class="eyebrow">Zasnovano na nauci</span>
-      <h2>Bez mitova iz teretane</h2>
-      <p class="lead">Broj serija i ponavljanja, dužina pauza, zagrevanje i istezanje u aplikaciji oslanjaju se na objavljena naučna istraživanja i preporuke stručnih organizacija — ne na trendove sa društvenih mreža. Plan se prilagođava tome kako ti zaista ide.</p>
-    </div>
-  </div>
-</section>
-
-<!-- GOALS -->
-<section>
-  <div class="wrap reveal">
-    <span class="eyebrow">Ciljevi</span>
-    <h2>Koji je tvoj cilj?</h2>
-    <p class="lead">Od cilja zavisi sve: izbor vežbi, broj ponavljanja, pauze i tempo napredovanja.</p>
-    <div class="grid c2 c5">
-      <div class="card goal"><h3>Gubitak telesne mase</h3><p>Manje masti, uz očuvanje mišića. Pravi trening snage, uz kardio i dnevne korake.</p><div class="k">8–15 ponavljanja · kardio 150–300 min nedeljno</div></div>
-      <div class="card goal"><h3>Rast mišića</h3><p>Veći obim i masa. Više serija po mišićnoj grupi i postepeno veća težina.</p><div class="k">6–10 ponavljanja na glavnim vežbama · 10–15 na pomoćnim</div></div>
-      <div class="card goal"><h3>Oblikovanje i zatezanje</h3><p>„Zategnut" izgled nije poseban trening: to je malo više mišića i malo manje masti u isto vreme.</p><div class="k">8–15 ponavljanja · pauze 60–75 s</div></div>
-      <div class="card goal"><h3>Snaga</h3><p>Da podigneš više. Teže varijante, manje ponavljanja i duže pauze.</p><div class="k">3–6 ponavljanja · pauze do 3 min</div></div>
-      <div class="card goal"><h3>Kondicija i izdržljivost</h3><p>Da izdržiš duže bez zadihanosti i umora. Kružni i intervalni treninzi.</p><div class="k">15–25 ponavljanja · intervali · kratke pauze</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- TYPES -->
-<section>
-  <div class="wrap reveal">
-    <span class="eyebrow">Tipovi vežbanja</span>
-    <h2>Teretana, joga ili pilates — ti biraš</h2>
-    <p class="lead">Izaberi jedan ili više tipova vežbanja i trening se sastavlja od njih. Ako ne izabereš ništa, FormZen bira prema tvom cilju.</p>
-    <div class="grid c2 c3">
-      <div class="card goal"><h3>Bodybuilding</h3><p>Tegovi i sprave, kod kuće ili u teretani.</p><div class="k">Bučice · šipka · mašine</div></div>
-      <div class="card goal"><h3>Kalistenika</h3><p>Snaga sa težinom sopstvenog tela, bez opreme.</p><div class="k">Sklekovi · zgibovi · čučnjevi</div></div>
-      <div class="card goal"><h3>Kardio</h3><p>Intervali za puls i kondiciju.</p><div class="k">Rad i odmor na vreme</div></div>
-      <div class="card goal"><h3>Joga</h3><p>Poze koje se drže, za pokretljivost i ravnotežu.</p><div class="k">Pas koji gleda dole · ratnik · most</div></div>
-      <div class="card goal"><h3>Pilates</h3><p>Kontrolisani pokreti za trup i držanje.</p><div class="k">Stotka · plivanje · bočni plank</div></div>
-      <div class="card goal"><h3>Meditacija i disanje</h3><p>Kratko smirivanje na kraju treninga.</p><div class="k">Svesno disanje · 4-7-8 · skeniranje tela</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- EVERYONE -->
-<section>
-  <div class="wrap reveal">
-    <span class="eyebrow">Za koga je</span>
-    <h2>Za nju i za njega. Za početak i za nastavak.</h2>
-    <div class="both">
-      <div class="card"><h3>Isti kvalitet, tvoj plan</h3><p>FormZen ne deli vežbe na „muške" i „ženske". Plan se pravi prema tvom cilju, telu, opremi i delovima tela na koje želiš da staviš akcenat.</p></div>
-      <div class="card"><h3>Ne moraš da budeš profi</h3><p>Aplikacija je za ljude koji žele da izgledaju i osećaju se bolje, a ne za takmičare. Kreće od tvog trenutnog nivoa.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CENE -->
-<section id="cene">
-  <div class="wrap reveal">
-    <span class="eyebrow">Cene</span>
-    <h2>Jednostavno: dva plana, bez skrivenih troškova</h2>
-    <p class="lead">Prvih <strong>14 dana je besplatno</strong>, a <strong>dva dana pre prve naplate te podsećamo</strong>. Posle toga plaćaš mesečno ili godišnje preko Google Play-a i otkazuješ kad hoćeš, jednim dodirom. Tokom probnog testiranja sve je besplatno.</p>
-    <div class="grid c2 plans">
-      <div class="card plan">
-        <div class="plan-top"><h3>Lite</h3><span class="plan-tag">14 dana besplatno</span></div>
-        <div class="price"><b>1,99 €</b><span>/ mesečno, posle 14 dana</span></div>
-        <div class="yearly"><b>ili 17,99 € godišnje</b> <span>uštediš 25%</span></div>
-        <ul class="feat">
-          <li>Plan treninga prema cilju, nivou i opremi</li>
-          <li>Kod kuće i u teretani, joga, pilates i disanje</li>
-          <li>Crtani prikaz svake vežbe i uputstvo na srpskom</li>
-          <li>Odbrojavanje, zvučni signali i tvoja muzika</li>
-          <li>Napredak, rekordi, kalendar i praćenje telesne mase</li>
-        </ul>
-      </div>
-      <div class="card plan pro">
-        <div class="plan-top"><h3>Pro</h3><span class="plan-tag">U izradi</span></div>
-        <div class="price"><b>Uskoro</b><span>treninzi + ishrana</span></div>
-        <ul class="feat">
-          <li><strong>Sve iz Lite plana</strong></li>
-          <li>Cenu objavljujemo kada Pro bude spreman; rani testeri dobijaju posebnu ponudu</li>
-          <li>Planovi ishrane i recepti koje sastavlja nutricionista <span class="soon">u pripremi</span></li>
-          <li>Vodiči i materijali u PDF-u <span class="soon">u pripremi</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="grid c2 perks">
-      <div class="card perk">
-        <div class="perk-badge">Rani testeri</div>
-        <h3>Testiraj sada, koristi besplatno i posle objave</h3>
-        <ol class="steps">
-          <li>Prijavi se za rani pristup ispod.</li>
-          <li>Tokom probnog testiranja na Google Play-u koristi aplikaciju <strong>bar 7 dana</strong>.</li>
-          <li>Posle zvanične objave FormZen Lite ti ostaje <strong>besplatan</strong>, a dobijaš i <strong>3 meseca Pro</strong> kad izađe.</li>
-        </ol>
-        <a class="btn small" href="#prijava">Želim rani pristup</a>
-      </div>
-      <div class="card perk">
-        <div class="perk-badge t">Lovci na greške</div>
-        <h3>Pronađi grešku ili predloži poboljšanje, dobij besplatne mesece</h3>
-        <ol class="steps">
-          <li>U aplikaciji dodirni <strong>„Ostavi komentar za unapređenje"</strong>.</li>
-          <li>Opiši grešku ili predlog.</li>
-          <li>Za svaku prihvaćenu prijavu dobijaš <strong>besplatne mesece</strong> pretplate.</li>
-        </ol>
-        <p class="tiny" style="margin-top:12px;text-align:left">Nagrade važe posle zvanične objave. Ne zavise od ocene u prodavnici.</p>
-      </div>
-    </div>
-    <p class="tiny" style="margin-top:18px;text-align:left">Pročitaj <a href="nagrade.html">uslove programa ranih testera i nagrada</a>; tačne datume testiranja objavljujemo pre njegovog početka. FormZen nije medicinska aplikacija: pročitaj <a href="odricanje.html">odricanje od odgovornosti</a>. Cene su sa PDV-om gde ga Google Play obračunava i mogu se prikazati u dinarima.</p>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section>
-  <div class="wrap reveal" style="max-width:760px">
-    <span class="eyebrow">Česta pitanja</span>
-    <h2>Kratko i jasno</h2>
-    <div style="margin-top:24px">
-      <details><summary>Da li je za početnike?</summary><p>Da. Plan kreće od tvog trenutnog nivoa i napreduje postepeno.</p></details>
-      <details><summary>Da li je i za žene i za muškarce?</summary><p>Da. Plan se pravi prema cilju i telu, a delove tela na koje želiš akcenat biraš samostalno.</p></details>
-      <details><summary>Ima li joge, pilatesa i meditacije?</summary><p>Da. Uz vežbe snage i kardio, biraš i jogu, pilates i kratke vežbe disanja koje se dodaju na kraj treninga.</p></details>
-      <details><summary>Da li mi treba nalog?</summary><p>Da. Pri prvom ulasku prijavljuješ se Google nalogom, jednim dodirom. Treninzi i napredak se čuvaju uz nalog i ne gube se kad promeniš telefon. Lozinku tvog Google naloga ne vidimo, a nalog možeš da obrišeš kad hoćeš (<a href="brisanje-naloga.html">kako</a>).</p></details>
-      <details><summary>Na kom je jeziku?</summary><p>Na srpskom i na engleskom; jezik menjaš jednim dodirom u profilu.</p></details>
-      <details><summary>Mogu li da vežbam uz svoju muziku?</summary><p>Da. Dodaj svoje pesme i pusti ih u aplikaciji, ili otvori Spotify, Deezer ili YouTube Music. Zvučni signali se čuju preko muzike.</p></details>
-      <details><summary>Radi li sa satom ili narukvicom?</summary><p>Uskoro, preko Health Connect na Androidu: koraci, puls i kalorije sa Samsung, Fitbit, Garmin, Xiaomi i drugih uređaja koji upisuju podatke u Health Connect.</p></details>
-      <details><summary>Moram li da idem u teretanu?</summary><p>Ne. FormZen radi bez opreme, sa kućnom opremom i u teretani. Ti označiš šta imaš.</p></details>
-      <details><summary>Koliko vremena mi treba?</summary><p>Od 20 minuta po treningu. Aplikacija predlaže trajanje, a ti ga možeš promeniti.</p></details>
-      <details><summary>Koliko košta?</summary><p>Tokom probnog testiranja aplikacija je besplatna. Posle zvanične objave na Google Play-u <strong>prvih 14 dana je besplatno</strong>, a zatim <strong>Lite</strong> (svi treninzi, napredak, telo i muzika) košta <strong>1,99 € mesečno</strong> ili <strong>17,99 € godišnje</strong>. Dva dana pre prve naplate aplikacija te podseti. Otkazuješ kad hoćeš u Google Play-u; ako otkažeš pre isteka 14 dana, ništa ne plaćaš. <strong>Pro</strong> sa ishranom i receptima je u izradi, a cenu objavljujemo kada bude spreman. <strong>Rani testeri</strong> koji aktivno koriste aplikaciju tokom probnog perioda dobijaju Lite besplatno i posle objave, a prihvaćene prijave grešaka i predlozi donose besplatne mesece. Uslovi su na stranici <a href="nagrade.html">Uslovi programa ranih testera i nagrada</a>.</p></details>
-      <details><summary>Kada izlazi?</summary><p>Uskoro, prvo na Androidu. Prijavi se za rani pristup i javićemo ti čim bude spremna.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section class="final" id="prijava">
-  <div class="wrap reveal">
-    <div class="box">
-      <h2>Prestani da skupljaš aplikacije.<br><span class="gt">Počni da treniraš.</span></h2>
-      <p class="lead" style="margin-left:auto;margin-right:auto">Ostavi email i javićemo ti kad FormZen bude spreman za preuzimanje.</p>
-      <form id="wl" novalidate>
-        <label for="em" style="position:absolute;left:-9999px">Email adresa</label>
-        <input id="em" type="email" name="email" placeholder="tvoj@email.com" autocomplete="email" required>
-        <button class="btn" type="submit">Javi mi kad izađe</button>
-      </form>
-      <div class="msg" id="wlMsg" role="status"></div>
-      <p class="tiny">Prijavom pristaješ da ti na ovu adresu javimo kad FormZen izađe. Bez spama, a odjaviti se možeš u svakom trenutku. <a href="privatnost.html">Politika privatnosti</a></p>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="logo">Form<span>Zen</span></div>
-    <div>Kontakt: <a href="mailto:podrska@formzen.app">podrska@formzen.app</a> · <a href="privatnost.html">Politika privatnosti</a> · <a href="uslovi.html">Uslovi korišćenja</a> · <a href="brisanje-naloga.html">Brisanje naloga</a> · <a href="odricanje.html">Odricanje od odgovornosti</a> · <a href="nagrade.html">Uslovi nagrada</a></div>
-    <div>Ako imaš zdravstvenih problema ili povreda, posavetuj se sa lekarom pre početka vežbanja.</div>
+    <a class="logo" href="#"><img src="icon-192.png" alt=""><span>Form<b>Zen</b></span></a>
+    <div><span data-t="kontakt"></span>: <a href="mailto:podrska@formzen.app">podrska@formzen.app</a></div>
+    <div class="linkovi" id="pravno"></div>
+    <div data-t="lekar"></div>
     <div>© 2026 FormZen</div>
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn" href="#prijava">Prijavi se za rani pristup</a></div>
-
-<script src="figure.js"></script>
 <script>
-(function(){
-"use strict";
+(function () {
+  'use strict';
+  const PLAY_IKONA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10.2L5 1.9c-.5-.2-1 .1-1 .7Zm12.7 7.3-2.4 2.3 2.4 2.3 3.3-1.9c.8-.4.8-1.6 0-2l-3.3-1.9-.1.1Zm-1.1-.7L6.7 2.4l7.2 6.9 1.7-1.6Zm0 6.6-1.7-1.6-7.2 6.9 8.9-5.3Z"/></svg>';
+  const PRAVNO = ['privatnost.html', 'uslovi.html', 'nagrade.html', 'brisanje-naloga.html', 'odricanje.html'];
+  const ID_NAV = ['mogucnosti', 'vezbe', 'napredak', 'cena', 'pitanja'];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const $ = (id) => document.getElementById(id);
 
-/* ===== PODEŠAVANJE LISTE ČEKANJA =====
-   Prijave idu u Supabase tabelu "waitlist" (vidi supabase-waitlist.sql).
-   Upiši Project URL i javni (anon / publishable) ključ iz Supabase > Project Settings > API.
-   NIKAD ne upisuj service_role / secret ključ ovde — ova stranica je javna.
-   Dok su polja prazna, prijave se NE čuvaju i posetilac dobija poruku o tome. */
-var SUPABASE_URL = "https://iwzzirqfsdzopyyecmvg.supabase.co";        // npr. https://abcdefgh.supabase.co
-var SUPABASE_ANON_KEY = "sb_publishable_ZV2PDwB0ew1yIxL1pKfPdA_ngRt0Xp4";   // javni anon / publishable ključ
-var WAITLIST_ENDPOINT = SUPABASE_URL && SUPABASE_ANON_KEY ? SUPABASE_URL.replace(/\/+$/,"") + "/rest/v1/waitlist" : "";
-
-var $ = function(id){ return document.getElementById(id); };
-var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* ---------- FIGURA (isti crtež kao u aplikaciji, iz figure.js) ---------- */
-var NS = "http://www.w3.org/2000/svg";
-var F = window.FitFigure;
-function makeFig(svg){
-  if(!F) return function(){};
-  var ground=document.createElementNS(NS,"line"); ground.setAttribute("class","ground");
-  ground.setAttribute("y1",F.GROUND_Y); ground.setAttribute("y2",F.GROUND_Y); svg.appendChild(ground);
-  var paths=[], cur="";
-  return function(anim,t,sex){
-    var def=F.ANIMS[anim], v=def.view;
-    if(cur!==anim){ cur=anim; svg.setAttribute("viewBox",v.join(" ")); ground.setAttribute("x1",v[0]); ground.setAttribute("x2",v[0]+v[2]); }
-    var sh=F.render(anim,t,sex), i, p, x;
-    for(i=0;i<sh.length;i++){
-      p=paths[i]; x=sh[i];
-      if(!p){ p=document.createElementNS(NS,"path"); svg.appendChild(p); paths.push(p); }
-      p.style.display="";
-      p.setAttribute("d",x.d); p.setAttribute("fill",x.fill);
-      if(x.stroke){ p.setAttribute("stroke",x.stroke); p.setAttribute("stroke-width",x.sw); } else p.removeAttribute("stroke");
-    }
-    for(;i<paths.length;i++) paths[i].style.display="none";
-  };
-}
-var drawHero = makeFig($("heroFig")), drawDemo = makeFig($("demoFig"));
-function heroSex(){ return hero.set%2 ? "f" : "m"; }
-
-/* hero: brojač + pauza */
-var REP_MS=2400, REPS=12, SETS=3, REST_S=6;
-var hero={rep:0,set:1,mode:"work",t0:0};
-function heroUI(restLeft){
-  $("hSetLbl").textContent="Serija "+hero.set+"/"+SETS;
-  var dots=$("hDots").children;
-  for(var i=0;i<dots.length;i++) dots[i].className = i<hero.set ? "on" : "";
-  if(hero.mode==="work"){
-    $("hLbl").textContent="Ponavljanja"; $("hLbl").className="lbl";
-    $("hBig").innerHTML=hero.rep+"<small>/"+REPS+"</small>";
-    $("hBar").style.width=(hero.rep/REPS*100)+"%";
-  } else {
-    $("hLbl").textContent="Pauza"; $("hLbl").className="lbl rest";
-    $("hBig").innerHTML="0:"+String(restLeft).padStart(2,"0");
-    $("hBar").style.width=(restLeft/REST_S*100)+"%";
+  function prvi() {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q === 'sr' || q === 'en') return q;
+    try { const s = localStorage.getItem('fz-jezik'); if (s === 'sr' || s === 'en') return s; } catch (e) {}
+    return /^(sr|hr|bs|sh|me|mk|sl)\b/i.test(navigator.language || '') ? 'sr' : 'en';
   }
-}
 
-/* demo vežbe */
-var DEMOS=[
-  {id:"squat",name:"Čučanj",cues:["Stopala u širini ramena, prsti blago ka spolja.","Spuštaj kukove nazad i dole, kolena prate pravac prstiju.","Leđa ravna, pogled napred. Ustani guranjem kroz pete."],mus:"butine, zadnjica, trup"},
-  {id:"pushup",name:"Sklek",cues:["Dlanovi ispod ramena, telo u jednoj liniji.","Spuštaj grudi ka podu, laktovi pod uglom od oko 45°.","Ne dozvoli da kukovi propadnu. Izguraj do opruženih ruku."],mus:"grudi, ramena, triceps, trup"},
-  {id:"deadlift",name:"Mrtvo dizanje",cues:["Šipka iznad sredine stopala, stopala u širini kukova.","Leđa ravna, grudi napred. Guraj pod nogama i ispravljaj kukove i kolena zajedno.","Šipka sve vreme ide uz noge. Spuštaj istim putem, kukovima unazad."],mus:"zadnja loža, zadnjica, leđa"},
-  {id:"pullup",name:"Zgib",cues:["Uhvati vratilo nathvatom, malo šire od ramena.","Povuci lopatice nadole, pa vuci laktove ka rebrima dok brada ne pređe vratilo.","Spuštaj se kontrolisano do opruženih ruku, bez ljuljanja."],mus:"leđa, biceps, podlaktice"},
-  {id:"lunge",name:"Iskorak",cues:["Zakorači napred dugim korakom, trup uspravan.","Spuštaj se dok oba kolena ne budu savijena pod približno 90°.","Prednje koleno prati pravac prstiju. Odgurni se prednjom nogom nazad."],mus:"butine, zadnjica"},
-  {id:"raisef",name:"Odručenja",cues:["Stani uspravno, bučice uz telo, laktovi blago savijeni.","Podiži ruke u stranu do visine ramena, bez zamaha trupom.","Spuštaj polako, ne dozvoli da bučice padnu."],mus:"ramena"},
-  {id:"crunch",name:"Trbušnjak",cues:["Lezi na leđa, kolena savijena, stopala na podu.","Podiži lopatice od poda stezanjem stomaka, bez trzanja vrata.","Spuštaj se polako i kontrolisano."],mus:"prednji trbušni mišići"}
-];
-var demo=DEMOS[0], demoSex="m";
-function setDemo(d){
-  demo=d; $("dName").textContent=d.name; $("dMus").textContent=d.mus;
-  $("dCues").innerHTML=d.cues.map(function(c){return "<li>"+c+"</li>";}).join("");
-  Array.prototype.forEach.call($("cDemo").children,function(b){ b.setAttribute("aria-pressed", b.dataset.id===d.id); });
-  if(reduce) drawDemo(d.id,.5,demoSex);
-}
-DEMOS.forEach(function(d){
-  var b=document.createElement("button"); b.className="chip t"; b.type="button"; b.textContent=d.name; b.dataset.id=d.id;
-  b.onclick=function(){ setDemo(d); }; $("cDemo").appendChild(b);
-});
-[["m","Muška"],["f","Ženska"]].forEach(function(o){
-  var b=document.createElement("button"); b.type="button"; b.textContent=o[1]; b.setAttribute("aria-pressed",o[0]===demoSex);
-  b.onclick=function(){
-    demoSex=o[0];
-    Array.prototype.forEach.call($("cSex").children,function(c){ c.setAttribute("aria-pressed",c===b); });
-    if(reduce) drawDemo(demo.id,.5,demoSex);
-  };
-  $("cSex").appendChild(b);
-});
-setDemo(demo);
-
-function frame(now){
-  if(!hero.t0) hero.t0=now;
-  var el=now-hero.t0;
-  if(hero.mode==="work"){
-    var ph=(el%REP_MS)/REP_MS, done=Math.floor(el/REP_MS);
-    if(done!==hero.rep){ hero.rep=done; if(hero.rep>=REPS){ hero.rep=REPS; heroUI(); hero.mode="rest"; hero.t0=now; hero.last=-1; } else heroUI(); }
-    if(hero.mode==="work") drawHero("squat",ph,heroSex());
-  } else {
-    drawHero("squat",0,heroSex());
-    var left=REST_S-Math.floor(el/1000);
-    if(left<=0){ hero.mode="work"; hero.rep=0; hero.set=hero.set%SETS+1; hero.t0=now; heroUI(); }
-    else if(left!==hero.last){ hero.last=left; heroUI(left); }
-  }
-  if(F) drawDemo(demo.id,F.cycle(demo.id,now),demoSex);
-  requestAnimationFrame(frame);
-}
-if(reduce){ drawHero("squat",.5,"f"); hero.rep=8; heroUI(); }
-else { heroUI(); requestAnimationFrame(frame); }
-
-/* ---------- SASTAVLJAČ TRENINGA ---------- */
-var GOALS=[
-  {id:"fat",n:"Gubitak telesne mase",hint:"Manje masti uz očuvanje mišića.",auto:45,rx:"3 × 8–12",rest:"75 s",cardio:1},
-  {id:"mus",n:"Rast mišića",hint:"Veći obim i masa mišića.",auto:60,rx:"4 × 6–10",rest:"2 min",cardio:0},
-  {id:"tone",n:"Oblikovanje i zatezanje",hint:"Malo više mišića i malo manje masti u isto vreme.",auto:45,rx:"3 × 8–12",rest:"75 s",cardio:.5},
-  {id:"str",n:"Snaga",hint:"Da podigneš više: teže varijante, duže pauze.",auto:60,rx:"4 × 3–6",rest:"3 min",cardio:0},
-  {id:"end",n:"Kondicija i izdržljivost",hint:"Da izdržiš duže bez zadihanosti i umora.",auto:30,rx:"3 × 15–20",rest:"45 s",cardio:1.5}
-];
-var FOCUS=[["all","Celo telo"],["grudi","Grudi"],["ledja","Leđa"],["ramena","Ramena"],["ruke","Ruke"],["stomak","Stomak"],["zadnjica","Zadnjica"],["noge","Noge"]];
-var EQ_HOME=[["bucice","Bučice"],["girja","Girja (kettlebell)"],["trake","Elastične trake"],["vratilo","Vratilo za zgibove"],["vijaca","Vijača"],["trx","TRX trake"],["tocak","Točak za trbušnjake"],["klupa","Klupa"]];
-var EQ_GYM=[["sipka","Olimpijska šipka i tegovi"],["rek","Rek za čučanj"],["benc","Bench klupa"],["smit","Smit mašina"],["lat","Lat mašina"],["kabl","Kablovi (sajle)"],["presa","Nožna presa"],["masine","Mašine za noge"],["razboj","Razboj"],["traka","Traka za trčanje"],["bicikl","Sobni bicikl"],["veslac","Veslački trenažer"]];
-var TIMES=[["auto","Neka FormZen predloži"],[20,"20 min"],[30,"30 min"],[45,"45 min"],[60,"60 min"]];
-/* n: naziv, m: grupa, e: oprema (bilo koja od navedenih; prazno = težina tela), k: t=na vreme, c=kardio */
-var EX=[
- {n:"Sklekovi",m:"grudi",e:[]},{n:"Uski sklekovi",m:"ruke",e:[]},{n:"Pike sklekovi",m:"ramena",e:[]},
- {n:"Čučnjevi",m:"noge",e:[]},{n:"Iskoraci",m:"noge",e:[]},{n:"Most za zadnjicu",m:"zadnjica",e:[]},
- {n:"Bugarski čučanj uz stolicu",m:"zadnjica",e:[]},{n:"Trbušnjaci",m:"stomak",e:[]},{n:"Plank",m:"stomak",e:[],k:"t"},
- {n:"Podizanje nogu ležeći",m:"stomak",e:[]},{n:"Supermen",m:"ledja",e:[]},{n:"Propadanja na stolici",m:"ruke",e:[]},
- {n:"Burpees",m:"celo",e:[],k:"c"},{n:"Planinar (mountain climbers)",m:"celo",e:[],k:"c"},{n:"Skokovi raznožno",m:"celo",e:[],k:"c"},
- {n:"Potisak bučicama",m:"grudi",e:["bucice"]},{n:"Veslanje bučicom u pretklonu",m:"ledja",e:["bucice"]},
- {n:"Potisak bučicama iznad glave",m:"ramena",e:["bucice"]},{n:"Odručenja bučicama",m:"ramena",e:["bucice"]},
- {n:"Biceps pregib",m:"ruke",e:["bucice","trake"]},{n:"Triceps ekstenzija",m:"ruke",e:["bucice"]},
- {n:"Goblet čučanj",m:"noge",e:["bucice","girja"]},{n:"Rumunsko mrtvo dizanje",m:"zadnjica",e:["bucice","sipka"]},
- {n:"Zamah girjom",m:"zadnjica",e:["girja"]},{n:"Veslanje trakom",m:"ledja",e:["trake"]},
- {n:"Razvlačenje trake",m:"ramena",e:["trake"]},{n:"Bočni hod sa trakom",m:"zadnjica",e:["trake"]},
- {n:"Zgibovi",m:"ledja",e:["vratilo"]},{n:"Podizanje kolena u visu",m:"stomak",e:["vratilo"]},
- {n:"Preskakanje vijače",m:"celo",e:["vijaca"],k:"c"},{n:"TRX veslanje",m:"ledja",e:["trx"]},
- {n:"Točak za trbušnjake",m:"stomak",e:["tocak"]},{n:"Step-up na klupu",m:"noge",e:["klupa"]},
- {n:"Bench press",m:"grudi",e:["benc"]},{n:"Čučanj sa šipkom",m:"noge",e:["rek","smit"]},
- {n:"Mrtvo dizanje",m:"ledja",e:["sipka"]},{n:"Veslanje šipkom u pretklonu",m:"ledja",e:["sipka"]},
- {n:"Potisak šipkom iznad glave",m:"ramena",e:["sipka"]},{n:"Hip thrust sa šipkom",m:"zadnjica",e:["sipka"]},
- {n:"Lat povlačenje",m:"ledja",e:["lat"]},{n:"Veslanje na sajli",m:"ledja",e:["kabl"]},
- {n:"Triceps potisak na sajli",m:"ruke",e:["kabl"]},{n:"Krosover na sajlama",m:"grudi",e:["kabl"]},
- {n:"Nožna presa",m:"noge",e:["presa"]},{n:"Nožna ekstenzija i pregib",m:"noge",e:["masine"]},
- {n:"Propadanja na razboju",m:"grudi",e:["razboj"]},
- {n:"Intervali na traci",m:"celo",e:["traka"],k:"c"},{n:"Intervali na biciklu",m:"celo",e:["bicikl"],k:"c"},{n:"Veslački trenažer",m:"celo",e:["veslac"],k:"c"}
-];
-var STRETCH={noge:"Istezanje zadnje lože",zadnjica:"Golub poza",grudi:"Istezanje grudi uz dovratak",ledja:"Dečja poza",ramena:"Rame preko grudi",ruke:"Istezanje tricepsa",stomak:"Kobra",celo:"Pretklon u stojećem stavu"};
-var EQNAME={}; EQ_HOME.concat(EQ_GYM).forEach(function(e){EQNAME[e[0]]=e[1];});
-
-var st={goal:"fat",focus:new Set(["all"]),eq:new Set(),time:"auto",seed:1};
-function chip(parent,label,cls,on,fn){
-  var b=document.createElement("button"); b.type="button"; b.className="chip"+(cls?" "+cls:""); b.textContent=label;
-  b.setAttribute("aria-pressed",on); b.onclick=function(){ fn(b); }; parent.appendChild(b); return b;
-}
-function single(parentId,items,key,cls){
-  var p=$(parentId);
-  items.forEach(function(it){
-    var id=it.id!==undefined?it.id:it[0], lbl=it.n||it[1];
-    chip(p,lbl,cls,st[key]===id,function(b){
-      st[key]=id; Array.prototype.forEach.call(p.children,function(c){c.setAttribute("aria-pressed",c===b);}); build();
+  function prikazi(l) {
+    const t = T[l];
+    document.documentElement.lang = l === 'sr' ? 'sr-Latn' : 'en';
+    document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t[e.dataset.t]; });
+    document.querySelectorAll('[data-h]').forEach((e) => { e.innerHTML = t[e.dataset.h]; });
+    document.querySelectorAll('[data-ekran]').forEach((e) => { e.src = `media/ekrani/${l}/${e.dataset.ekran}.jpg`; e.alt = 'FormZen'; e.loading = 'lazy'; });
+    document.querySelectorAll('.jez button').forEach((b) => b.classList.toggle('on', b.dataset.l === l));
+    document.querySelectorAll('.btn.play').forEach((b) => {
+      b.innerHTML = PLAY_IKONA + esc(OBJAVLJENO ? t.play : t.playUskoro);
+      b.href = OBJAVLJENO ? PLAY : '#';
+      b.classList.toggle('off', !OBJAVLJENO);
     });
-  });
-}
-single("cGoal",GOALS,"goal");
-single("cTime",TIMES,"time","t");
-(function(){
-  var p=$("cFocus");
-  FOCUS.forEach(function(f){
-    chip(p,f[1],"t",st.focus.has(f[0]),function(){
-      if(f[0]==="all"){ st.focus=new Set(["all"]); }
-      else { st.focus.delete("all"); st.focus.has(f[0])?st.focus.delete(f[0]):st.focus.add(f[0]); if(!st.focus.size) st.focus.add("all"); }
-      Array.prototype.forEach.call(p.children,function(c,i){c.setAttribute("aria-pressed",st.focus.has(FOCUS[i][0]));}); build();
-    });
-  });
-  [["cEqHome",EQ_HOME],["cEqGym",EQ_GYM]].forEach(function(g){
-    g[1].forEach(function(e){
-      chip($(g[0]),e[1],"",false,function(b){
-        st.eq.has(e[0])?st.eq.delete(e[0]):st.eq.add(e[0]); b.setAttribute("aria-pressed",st.eq.has(e[0])); build();
-      });
-    });
-  });
-})();
-
-function rnd(i){ var x=Math.sin(i*12.9898+st.seed*78.233)*43758.5453; return x-Math.floor(x); }
-function build(){
-  var g=GOALS.filter(function(x){return x.id===st.goal;})[0];
-  $("goalHint").textContent=g.hint;
-  var mins=st.time==="auto"?g.auto:st.time;
-  var count=mins<=20?4:mins<=30?5:mins<=45?6:8;
-  var all=st.focus.has("all"), foc=Array.from(st.focus);
-  var pool=EX.map(function(x,i){
-    var uses=x.e.filter(function(e){return st.eq.has(e);});
-    if(x.e.length && !uses.length) return null;
-    var s=rnd(i)*1.2 + (uses.length?2:0);
-    if(x.k==="c") s+= g.cardio*2 - 1;
-    return {x:x,s:s,eq:uses[0]};
-  }).filter(Boolean);
-  var base = g.cardio>=1 ? ["celo","noge","grudi","ledja","celo","stomak","zadnjica","ramena","ruke"] : ["noge","grudi","ledja","zadnjica","ramena","stomak","ruke","celo"];
-  var picked=[], used=new Set(), bi=0;
-  function take(grp){
-    var c=pool.filter(function(p){return !used.has(p.x.n) && (!grp||p.x.m===grp);}).sort(function(a,b){return b.s-a.s;})[0];
-    if(c){ used.add(c.x.n); picked.push(c); } return !!c;
+    $('nav').innerHTML = t.nav.map((n, i) => `<a href="#${ID_NAV[i]}">${esc(n)}</a>`).join('');
+    $('brojevi').innerHTML = t.brojevi.map(([b, s]) => `<div class="broj"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+    $('ciljevi').innerHTML = t.ciljevi.map((c) => `<span class="cip">${esc(c)}</span>`).join('');
+    $('jedna1').textContent = t.jedna[0]; $('jedna2').textContent = t.jedna[1];
+    $('mog').innerHTML = t.mog.map(([i, h, p]) => `<div class="kart"><div class="ik">${i}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+    $('vrste').innerHTML = t.vrste.map(([b, s]) => `<div class="vrsta"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+    $('telo').innerHTML = t.telo.map(([i, h, p]) => `<div class="red"><div class="ik">${i}</div><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
+    $('planovi').innerHTML = t.cenaKartice.map(([b, s]) => `<div class="plan"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+    $('pit').innerHTML = t.pit.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+    $('kraj1').textContent = t.kraj[0]; $('kraj2').textContent = t.kraj[1];
+    $('pravno').innerHTML = t.pravno.map((n, i) => `<a href="${PRAVNO[i]}">${esc(n)}</a>`).join('');
+    try { localStorage.setItem('fz-jezik', l); } catch (e) {}
   }
-  for(var i=0;i<count;i++){
-    var grp = (!all && i%4!==3) ? foc[i%foc.length] : base[bi++ % base.length];
-    if(!take(grp)) take(null);
-  }
-  function rx(p){
-    if(p.x.k==="t") return "3 × 30–45 s";
-    if(p.x.k==="c") return g.cardio>=1 ? "4 × 40 s rada / 20 s odmora" : "3 × 30 s";
-    if(g.id==="str" && !p.x.e.length) return "4 × 6–10";
-    return g.rx;
-  }
-  var groups=[]; picked.forEach(function(p){ if(groups.indexOf(p.x.m)<0) groups.push(p.x.m); });
-  var eqTxt = st.eq.size ? ("Oprema: "+st.eq.size) : "Bez opreme";
-  var h='<h3>Tvoj probni trening</h3><div class="meta"><span>'+g.n+'</span><span>'+mins+' min'+(st.time==="auto"?' · predlog':'')+'</span><span>'+eqTxt+'</span><span>Pauza '+g.rest+'</span></div>';
-  h+='<div class="blk"><h4>Zagrevanje · 5 min</h4>'+
-     '<div class="row"><span>Kruženje zglobova i ramena</span><span>1 min</span></div>'+
-     '<div class="row"><span>Visoka kolena u mestu</span><span>2 × 30 s</span></div>'+
-     '<div class="row"><span>Iskoraci sa rotacijom trupa</span><span>2 × 8</span></div></div>';
-  h+='<div class="blk"><h4>Glavni deo</h4>'+picked.map(function(p){
-       var sub = p.x.e.length ? EQNAME[p.eq] : (g.id==="str"?"težina tela · teža varijanta":"težina tela");
-       return '<div class="row"><span>'+p.x.n+'<em>'+sub+'</em></span><span>'+rx(p)+'</span></div>';
-     }).join("")+'</div>';
-  h+='<div class="blk"><h4>Istezanje · 5 min</h4>'+groups.slice(0,3).map(function(m){
-       return '<div class="row"><span>'+STRETCH[m]+'</span><span>2 × 30 s</span></div>';
-     }).join("")+'</div>';
-  h+='<p class="prog"><b style="color:var(--text)">Sledeći put malo teže:</b> kad uradiš sva ponavljanja u svim serijama, aplikacija dodaje ponavljanje, težinu ili težu varijantu vežbe.</p>';
-  h+='<div class="actions"><a class="btn" href="#prijava">Želim ceo plan u aplikaciji</a><button class="btn ghost" type="button" id="shuf">Druga kombinacija</button></div>';
-  $("result").innerHTML=h;
-  $("shuf").onclick=function(){ st.seed++; build(); };
-}
-build();
 
-/* ---------- LISTA ČEKANJA ---------- */
-$("wl").addEventListener("submit",function(e){
-  e.preventDefault();
-  var em=$("em").value.trim(), m=$("wlMsg");
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ m.className="msg warn"; m.textContent="Unesi ispravnu email adresu."; $("em").focus(); return; }
-  if(!WAITLIST_ENDPOINT){ m.className="msg warn"; m.textContent="Lista čekanja se uskoro otvara — prijava još nije sačuvana. Navrati ponovo za koji dan."; return; }
-  m.className="msg"; m.textContent="Šaljem…";
-  fetch(WAITLIST_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Prefer":"return=minimal"},body:JSON.stringify({email:em.toLowerCase()})})
-    .then(function(r){ if(!r.ok && r.status!==409) throw 0; /* 409 = email je već na listi */ m.className="msg ok"; m.textContent="Hvala! Javićemo ti čim FormZen bude spreman."; $("wl").reset(); })
-    .catch(function(){ m.className="msg warn"; m.textContent="Nešto nije u redu. Pokušaj ponovo malo kasnije."; });
-});
+  // 3D klipovi: puštaju se tek kad su na ekranu, da stranica ostane brza
+  $('klipovi').innerHTML = KLIPOVI.slice(0, 8).map((k) => `<div class="klip3d"><video data-klip="${k}" muted loop playsinline preload="none"></video></div>`).join('');
+  const vid = document.querySelectorAll('video[data-klip]');
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((ul) => ul.forEach((u) => {
+    const v = u.target;
+    if (u.isIntersecting) { if (!v.src) v.src = `media/klipovi/${v.dataset.klip}.mp4`; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: '120px' }) : null;
+  vid.forEach((v) => { if (io) io.observe(v); else { v.src = `media/klipovi/${v.dataset.klip}.mp4`; } });
 
-/* ---------- SITNICE ---------- */
-if("IntersectionObserver" in window){
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{threshold:.08});
-  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
-  var heroOut=false, finalIn=false, sticky=$("sticky");
-  function upd(){ sticky.classList.toggle("show",heroOut&&!finalIn); }
-  new IntersectionObserver(function(es){ heroOut=!es[0].isIntersecting; upd(); }).observe(document.querySelector(".hero .cta"));
-  new IntersectionObserver(function(es){ finalIn=es[0].isIntersecting; upd(); },{threshold:.2}).observe($("prijava"));
-} else {
-  document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
-}
+  document.querySelectorAll('.jez button').forEach((b) => b.addEventListener('click', () => prikazi(b.dataset.l)));
+  prikazi(prvi());
 })();
 </script>
 </body>
