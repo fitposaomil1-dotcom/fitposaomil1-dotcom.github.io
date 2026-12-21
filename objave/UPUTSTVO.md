@@ -1,3 +1,5 @@
+> **ISKLJUČENO 21.12.2026.** Meta-in put za programere nije moguć (Facebook nalog deaktiviran). Objave idu preko Buffer-a, bez Facebook-a; uputstvo je u aplikaciji: `objave/BUFFER - uputstvo.md`. GitHub pokretanje „Instagram objave" je isključeno; program je ostavljen ovde ako zatreba kasnije.
+
 # FormZen: automatske objave na Instagramu
 
 GitHub svakog sata pogleda `objave/raspored.json` i objavi na Instagramu sve čije je vreme došlo. Šta je objavljeno beleži u `objave/objavljeno.json`, pa se ništa ne objavi dvaput. Claude priprema slike, klipove, tekstove i raspored, a ti ih samo odobriš.
