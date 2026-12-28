@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Odricanje od odgovornosti — FormZen</title>
-<meta name="description" content="FormZen nije medicinska aplikacija. Važna upozorenja o zdravlju i bezbednosti pri vežbanju.">
+<title>Odricanje od odgovornosti · Disclaimer · FormZen</title>
+<meta name="description" content="FormZen nije medicinska aplikacija. Važna upozorenja o zdravlju i bezbednosti pri vežbanju. / FormZen is not a medical app. Health and safety warnings.">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://formzen.app/uslovi.html">
 <meta name="theme-color" content="#0A0F0D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,72 +45,152 @@ table.slip td{font-weight:700}
 h2{margin-top:26px}
 .card h2{margin-top:0}
 em{color:var(--text)}
+.jez{display:flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;margin-left:auto;margin-right:10px}
+.jez button{background:none;border:0;color:var(--muted);font:inherit;font-weight:800;font-size:.82rem;padding:7px 12px;cursor:pointer}
+html[data-l="sr"] .jez [data-l="sr"],html[data-l="en"] .jez [data-l="en"]{background:var(--lime);color:var(--ink)}
+html[data-l="sr"] [data-jz="en"],html[data-l="en"] [data-jz="sr"]{display:none!important}
 </style>
+<script>
+(function () {
+  var N = {"sr":"Odricanje od odgovornosti","en":"Disclaimer"}, d = document.documentElement;
+  function prvi() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'sr' || q === 'en') return q;
+    try { var s = localStorage.getItem('fz-jezik'); if (s === 'sr' || s === 'en') return s; } catch (e) {}
+    return /^(sr|hr|bs|sh|me|mk|sl)\b/i.test(navigator.language || '') ? 'sr' : 'en';
+  }
+  window.fzJezik = function (l, pamti) {
+    d.dataset.l = l; d.lang = l === 'sr' ? 'sr-Latn' : 'en'; document.title = N[l] + ' · FormZen';
+    if (pamti) { try { localStorage.setItem('fz-jezik', l); } catch (e) {} }
+  };
+  fzJezik(prvi(), true);
+})();
+</script>
 </head>
 <body>
 <header>
   <div class="wrap">
     <a class="logo" href="index.html"><img src="favicon.svg" width="28" height="28" alt="" style="vertical-align:-7px;margin-right:8px">Form<span>Zen</span></a>
-    <a class="back" href="index.html">← Nazad</a>
+    <div class="jez" role="group" aria-label="Jezik / Language">
+      <button type="button" data-l="sr" onclick="fzJezik('sr',true)">SR</button>
+      <button type="button" data-l="en" onclick="fzJezik('en',true)">EN</button>
+    </div>
+    <a class="back" href="index.html"><span data-jz="sr">← Nazad</span><span data-jz="en">← Back</span></a>
   </div>
 </header>
 
 <main class="wrap">
-  <h1>Odricanje od odgovornosti</h1>
-  <p class="lead">Verzija 1.0 · Važi od 17. novembra 2026. · Odnosi se na aplikaciju FormZen i ovu veb-stranicu</p>
+  <div data-jz="sr" lang="sr-Latn">
+    <h1>Odricanje od odgovornosti</h1>
+    <p class="lead">Verzija 1.1 · Važi od 31. decembra 2026. · Odnosi se na aplikaciju FormZen i ovu veb-stranicu</p>
 
-  <div class="card">
-    <h2>Ukratko</h2>
+    <div class="card">
+      <h2>Ukratko</h2>
+      <ul>
+        <li>FormZen <strong>nije medicinska aplikacija</strong> i ne zamenjuje lekara, fizioterapeuta, nutricionistu ni licenciranog trenera.</li>
+        <li>Pre početka vežbanja, a posebno ako imaš zdravstvenih problema, <strong>posavetuj se sa lekarom</strong>.</li>
+        <li>Vežbaš <strong>na sopstvenu odgovornost</strong>. Ako osetiš bol, vrtoglavicu, mučninu ili otežano disanje, <strong>odmah prekini</strong>.</li>
+      </ul>
+    </div>
+
+    <h2 style="margin-top:28px">1. Nije medicinski savet</h2>
+    <p>Planovi treninga, 3D snimci, uputstva, crteži, preporuke o seriji, ponavljanjima i pauzama, procene (na primer indeks telesne mase i trend telesne mase) i svi drugi sadržaji u aplikaciji FormZen i na ovoj stranici služe isključivo za <strong>opšte informisanje i rekreativno vežbanje</strong>. Ne predstavljaju medicinski savet, dijagnozu ni terapiju i nisu prilagođeni tvom zdravstvenom stanju. FormZen nije medicinsko sredstvo.</p>
+
+    <h2>2. Kada se obavezno posavetovati sa lekarom</h2>
+    <p>Pre korišćenja aplikacije posavetuj se sa lekarom ako:</p>
     <ul>
-      <li>FormZen <strong>nije medicinska aplikacija</strong> i ne zamenjuje lekara, fizioterapeuta, nutricionistu ni licenciranog trenera.</li>
-      <li>Pre početka vežbanja, a posebno ako imaš zdravstvenih problema, <strong>posavetuj se sa lekarom</strong>.</li>
-      <li>Vežbaš <strong>na sopstvenu odgovornost</strong>. Ako osetiš bol, vrtoglavicu, mučninu ili otežano disanje, <strong>odmah prekini</strong>.</li>
+      <li>imaš bolest srca ili krvnih sudova, povišen krvni pritisak, šećernu bolest ili drugu hroničnu bolest;</li>
+      <li>osećaš bol u grudima, gubiš svest ili ti se vrti u glavi tokom napora;</li>
+      <li>imaš povredu ili bolove u zglobovima, leđima ili kostima, ili se oporavljaš od operacije;</li>
+      <li>si trudna, nedavno si se porodila ili dojiš;</li>
+      <li>uzimaš lekove koji utiču na srce, pritisak ili ravnotežu;</li>
+      <li>nije bilo vežbanja duže vreme, imaš više od 65 godina ili ti je lekar savetovao da izbegavaš napor.</li>
     </ul>
+
+    <h2>3. Vežbanje na sopstvenu odgovornost</h2>
+    <ul>
+      <li>Vežbaj u skladu sa svojim mogućnostima, na bezbednom mestu i uz ispravnu opremu. Opterećenje biraš ti i možeš ga smanjiti kad god proceniš da je potrebno.</li>
+      <li>3D snimci, crteži i uputstva prikazuju <strong>opšti način izvođenja</strong>. Aplikacija ne vidi tvoju tehniku i ne može da je ispravi.</li>
+      <li>Kod vežbi sa težim teretom (šipka, bench, čučanj) neka neko čuva šipku ili koristi sigurnosne graničnike. Olimpijska dizanja (nabačaj, trzaj) i vežbe sa šipkom iznad glave uči uz trenera.</li>
+      <li>Brojanje ponavljanja senzorom i odbrojavanje su pomoćna sredstva i mogu da pogreše.</li>
+    </ul>
+
+    <h2>4. Ishrana (Pro, planirano za kasnije)</h2>
+    <p>Planovi ishrane, recepti i materijali koje će sadržati plan Pro su opšte prirode i namenjeni zdravim odraslim osobama. Ne zamenjuju individualni savet lekara ili nutricioniste. Ako imaš alergije, netoleranciju na hranu, poremećaj ishrane, šećernu bolest ili drugo stanje koje zahteva posebnu ishranu, posavetuj se sa stručnjakom pre primene.</p>
+
+    <h2>5. Maloletnici</h2>
+    <p>Aplikacija je namenjena osobama sa navršenih 16 godina. Mlađi od 16 godina ne smeju da je koriste.</p>
+
+    <h2>6. Ograničenje odgovornosti</h2>
+    <p>U najvećoj meri koju dozvoljavaju propisi Republike Srbije, FormZen i njegov vlasnik ne odgovaraju za povrede, zdravstvene tegobe, štetu na imovini ni drugu štetu nastalu zbog vežbanja ili korišćenja sadržaja iz aplikacije, uključujući i štetu zbog nepravilnog izvođenja vežbi ili zanemarivanja upozorenja iz ovog teksta. Ovo ograničenje se ne odnosi na štetu prouzrokovanu namerno ili krajnjom nepažnjom, niti na prava koja ti kao potrošaču pripadaju po zakonu i koja se ne mogu isključiti.</p>
+
+    <h2>7. Tačnost i dostupnost</h2>
+    <p>Trudimo se da sadržaj bude tačan i usklađen sa savremenim preporukama, ali ne garantujemo da je potpun, bez grešaka ni da odgovara svakoj osobi. Aplikacija se razvija; funkcije se mogu menjati, a usluga povremeno može biti nedostupna. Za usluge drugih (Google Play, Spotify, Deezer, YouTube Music) važe njihovi uslovi.</p>
+
+    <h2>8. Prihvatanje</h2>
+    <p>Pre prvog treninga aplikacija traži da potvrdiš najvažnija upozorenja. Korišćenjem aplikacije prihvataš ovo odricanje od odgovornosti. Ako se ne slažeš, nemoj koristiti aplikaciju.</p>
+
+    <h2>Kontakt</h2>
+    <p>Pitanja šalji na <a href="mailto:podrska@formzen.app">podrska@formzen.app</a>. Videti i <a href="privatnost.html">Politiku privatnosti</a> i <a href="nagrade.html">Uslove programa ranih testera i nagrada</a>.</p>
   </div>
+  <div data-jz="en" lang="en">
+    <h1>Disclaimer</h1>
+    <p class="lead">Version 1.1 · Effective 31 December 2026 · Applies to the FormZen app and this website</p>
 
-  <h2 style="margin-top:28px">1. Nije medicinski savet</h2>
-  <p>Planovi treninga, uputstva, crteži, preporuke o seriji, ponavljanjima i pauzama, procene (na primer indeks telesne mase i trend telesne mase) i svi drugi sadržaji u aplikaciji FormZen i na ovoj stranici služe isključivo za <strong>opšte informisanje i rekreativno vežbanje</strong>. Ne predstavljaju medicinski savet, dijagnozu ni terapiju i nisu prilagođeni tvom zdravstvenom stanju. FormZen nije medicinsko sredstvo.</p>
+    <div class="card">
+      <h2>In short</h2>
+      <ul>
+        <li>FormZen <strong>is not a medical app</strong> and does not replace a doctor, physiotherapist, dietitian or licensed trainer.</li>
+        <li>Before you start exercising, especially if you have health problems, <strong>talk to a doctor</strong>.</li>
+        <li>You exercise <strong>at your own risk</strong>. If you feel pain, dizziness, nausea or difficulty breathing, <strong>stop immediately</strong>.</li>
+      </ul>
+    </div>
 
-  <h2>2. Kada se obavezno posavetovati sa lekarom</h2>
-  <p>Pre korišćenja aplikacije posavetuj se sa lekarom ako:</p>
-  <ul>
-    <li>imaš bolest srca ili krvnih sudova, povišen krvni pritisak, šećernu bolest ili drugu hroničnu bolest;</li>
-    <li>osećaš bol u grudima, gubiš svest ili ti se vrti u glavi tokom napora;</li>
-    <li>imaš povredu ili bolove u zglobovima, leđima ili kostima, ili se oporavljaš od operacije;</li>
-    <li>si trudna, nedavno si se porodila ili dojiš;</li>
-    <li>uzimaš lekove koji utiču na srce, pritisak ili ravnotežu;</li>
-    <li>dugo nisi vežbao/vežbala, imaš više od 65 godina ili ti je lekar savetovao da izbegavaš napor.</li>
-  </ul>
+    <h2 style="margin-top:28px">1. Not medical advice</h2>
+    <p>Workout plans, 3D videos, instructions, drawings, recommendations on sets, reps and rest, estimates (for example body mass index and weight trend) and all other content in the FormZen app and on this page are intended only for <strong>general information and recreational exercise</strong>. They are not medical advice, a diagnosis or therapy and are not adapted to your state of health. FormZen is not a medical device.</p>
 
-  <h2>3. Vežbanje na sopstvenu odgovornost</h2>
-  <ul>
-    <li>Vežbaj u skladu sa svojim mogućnostima, na bezbednom mestu i uz ispravnu opremu. Opterećenje biraš ti i možeš ga smanjiti kad god proceniš da je potrebno.</li>
-    <li>Crteži i uputstva prikazuju <strong>opšti način izvođenja</strong>. Aplikacija ne vidi tvoju tehniku i ne može da je ispravi.</li>
-    <li>Kod vežbi sa težim teretom (šipka, bench, čučanj) koristi čuvara ili sigurnosne graničnike.</li>
-    <li>Brojanje ponavljanja senzorom i odbrojavanje su pomoćna sredstva i mogu da pogreše.</li>
-  </ul>
+    <h2>2. When you must talk to a doctor</h2>
+    <p>Talk to a doctor before using the app if you:</p>
+    <ul>
+      <li>have a heart or blood vessel disease, high blood pressure, diabetes or another chronic disease;</li>
+      <li>feel chest pain, faint or get dizzy during exertion;</li>
+      <li>have an injury or pain in your joints, back or bones, or are recovering from surgery;</li>
+      <li>are pregnant, have recently given birth or are breastfeeding;</li>
+      <li>take medicines that affect your heart, blood pressure or balance;</li>
+      <li>have not exercised for a long time, are over 65 or have been advised by a doctor to avoid exertion.</li>
+    </ul>
 
-  <h2>4. Ishrana (Pro sadržaj)</h2>
-  <p>Planovi ishrane, recepti i materijali u Pro planu su opšte prirode i namenjeni zdravim odraslim osobama. Ne zamenjuju individualni savet lekara ili nutricioniste. Ako imaš alergije, netoleranciju na hranu, poremećaj ishrane, šećernu bolest ili drugo stanje koje zahteva posebnu ishranu, posavetuj se sa stručnjakom pre primene.</p>
+    <h2>3. Exercising at your own risk</h2>
+    <ul>
+      <li>Exercise within your abilities, in a safe place and with sound equipment. You choose the load and can reduce it whenever you think you should.</li>
+      <li>3D videos, drawings and instructions show the <strong>general way to perform a movement</strong>. The app does not see your technique and cannot correct it.</li>
+      <li>For exercises with heavier loads (barbell, bench press, squat) use a spotter or safety stops. Learn Olympic lifts (clean, snatch) and overhead barbell exercises with a coach.</li>
+      <li>Sensor rep counting and countdowns are aids and can be wrong.</li>
+    </ul>
 
-  <h2>5. Maloletnici</h2>
-  <p>Aplikacija je namenjena osobama sa navršenih 16 godina. Mlađi od 16 godina ne smeju da je koriste.</p>
+    <h2>4. Nutrition (Pro, planned for later)</h2>
+    <p>The meal plans, recipes and materials that the Pro plan will contain are general in nature and intended for healthy adults. They do not replace individual advice from a doctor or dietitian. If you have allergies, food intolerance, an eating disorder, diabetes or another condition that requires a special diet, consult a professional before using them.</p>
 
-  <h2>6. Ograničenje odgovornosti</h2>
-  <p>U najvećoj meri koju dozvoljavaju propisi Republike Srbije, FormZen i njegov vlasnik ne odgovaraju za povrede, zdravstvene tegobe, štetu na imovini ni drugu štetu nastalu zbog vežbanja ili korišćenja sadržaja iz aplikacije, uključujući i štetu zbog nepravilnog izvođenja vežbi ili zanemarivanja upozorenja iz ovog teksta. Ovo ograničenje se ne odnosi na štetu prouzrokovanu namerno ili krajnjom nepažnjom, niti na prava koja ti kao potrošaču pripadaju po zakonu i koja se ne mogu isključiti.</p>
+    <h2>5. Minors</h2>
+    <p>The app is for people aged 16 and over. Anyone under 16 may not use it.</p>
 
-  <h2>7. Tačnost i dostupnost</h2>
-  <p>Trudimo se da sadržaj bude tačan i usklađen sa savremenim preporukama, ali ne garantujemo da je potpun, bez grešaka ni da odgovara svakoj osobi. Aplikacija se razvija; funkcije se mogu menjati, a usluga povremeno može biti nedostupna. Za usluge drugih (Google Play, Spotify, Health Connect, proizvođači satova i vaga) važe njihovi uslovi.</p>
+    <h2>6. Limitation of liability</h2>
+    <p>To the fullest extent permitted by the law of the Republic of Serbia, FormZen and its owner are not liable for injuries, health problems, property damage or other damage caused by exercising or by using content from the app, including damage caused by performing exercises incorrectly or ignoring the warnings in this text. This limitation does not apply to damage caused intentionally or by gross negligence, nor to the statutory rights you have as a consumer that cannot be excluded.</p>
 
-  <h2>8. Prihvatanje</h2>
-  <p>Pre prvog treninga aplikacija traži da potvrdiš da si pročitao/pročitala najvažnija upozorenja. Korišćenjem aplikacije prihvataš ovo odricanje od odgovornosti. Ako se ne slažeš, nemoj koristiti aplikaciju.</p>
+    <h2>7. Accuracy and availability</h2>
+    <p>We do our best to keep the content accurate and in line with current recommendations, but we do not guarantee that it is complete, free of errors or suitable for every person. The app is being developed; features may change and the service may be unavailable at times. Services of others (Google Play, Spotify, Deezer, YouTube Music) are subject to their own terms.</p>
 
-  <h2>Kontakt</h2>
-  <p>Pitanja šalji na <a href="mailto:podrska@formzen.app">podrska@formzen.app</a>. Videti i <a href="privatnost.html">Politiku privatnosti</a> i <a href="nagrade.html">Uslove programa ranih testera i nagrada</a>.</p>
+    <h2>8. Acceptance</h2>
+    <p>Before your first workout the app asks you to confirm the most important warnings. By using the app you accept this disclaimer. If you do not agree, do not use the app.</p>
+
+    <h2>Contact</h2>
+    <p>Send questions to <a href="mailto:podrska@formzen.app">podrska@formzen.app</a>. See also the <a href="privatnost.html">Privacy policy</a> and the <a href="nagrade.html">Early tester and reward terms</a>.</p>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 FormZen · <a href="index.html">Početna</a> · <a href="privatnost.html">Privatnost</a> · <a href="uslovi.html">Uslovi</a> · <a href="nagrade.html">Nagrade</a></div>
+  <div class="wrap" data-jz="sr">© 2026 FormZen. Sva prava zadržana. · <a href="index.html">Početna</a> · <a href="privatnost.html">Privatnost</a> · <a href="uslovi.html">Uslovi korišćenja</a> · <a href="nagrade.html">Nagrade</a> · <a href="brisanje-naloga.html">Brisanje naloga</a></div>
+  <div class="wrap" data-jz="en">© 2026 FormZen. All rights reserved. · <a href="index.html">Home</a> · <a href="privatnost.html">Privacy</a> · <a href="uslovi.html">Terms of use</a> · <a href="nagrade.html">Rewards</a> · <a href="brisanje-naloga.html">Delete account</a></div>
 </footer>
 </body>
 </html>

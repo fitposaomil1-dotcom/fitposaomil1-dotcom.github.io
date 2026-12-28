@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uslovi korišćenja — FormZen</title>
-<meta name="description" content="Uslovi korišćenja aplikacije FormZen: nalog, pretplata, obnova, otkazivanje i odgovornost.">
+<title>Uslovi korišćenja · Terms of use · FormZen</title>
+<meta name="description" content="Uslovi korišćenja aplikacije FormZen: nalog, besplatan period, pretplata, kodovi i prava na sadržaj. / Terms of use: account, free period, subscription, codes and content rights.">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://formzen.app/uslovi.html">
 <meta name="theme-color" content="#0A0F0D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,83 +45,210 @@ table.slip td{font-weight:700}
 h2{margin-top:26px}
 .card h2{margin-top:0}
 em{color:var(--text)}
+.jez{display:flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;margin-left:auto;margin-right:10px}
+.jez button{background:none;border:0;color:var(--muted);font:inherit;font-weight:800;font-size:.82rem;padding:7px 12px;cursor:pointer}
+html[data-l="sr"] .jez [data-l="sr"],html[data-l="en"] .jez [data-l="en"]{background:var(--lime);color:var(--ink)}
+html[data-l="sr"] [data-jz="en"],html[data-l="en"] [data-jz="sr"]{display:none!important}
 </style>
+<script>
+(function () {
+  var N = {"sr":"Uslovi korišćenja","en":"Terms of use"}, d = document.documentElement;
+  function prvi() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'sr' || q === 'en') return q;
+    try { var s = localStorage.getItem('fz-jezik'); if (s === 'sr' || s === 'en') return s; } catch (e) {}
+    return /^(sr|hr|bs|sh|me|mk|sl)\b/i.test(navigator.language || '') ? 'sr' : 'en';
+  }
+  window.fzJezik = function (l, pamti) {
+    d.dataset.l = l; d.lang = l === 'sr' ? 'sr-Latn' : 'en'; document.title = N[l] + ' · FormZen';
+    if (pamti) { try { localStorage.setItem('fz-jezik', l); } catch (e) {} }
+  };
+  fzJezik(prvi(), true);
+})();
+</script>
 </head>
 <body>
 <header>
   <div class="wrap">
     <a class="logo" href="index.html"><img src="favicon.svg" width="28" height="28" alt="" style="vertical-align:-7px;margin-right:8px">Form<span>Zen</span></a>
-    <a class="back" href="index.html">← Nazad</a>
+    <div class="jez" role="group" aria-label="Jezik / Language">
+      <button type="button" data-l="sr" onclick="fzJezik('sr',true)">SR</button>
+      <button type="button" data-l="en" onclick="fzJezik('en',true)">EN</button>
+    </div>
+    <a class="back" href="index.html"><span data-jz="sr">← Nazad</span><span data-jz="en">← Back</span></a>
   </div>
 </header>
 
 <main class="wrap">
-  <h1>Uslovi korišćenja</h1>
-  <p class="lead">Verzija 1.0 · Važi od 23. novembra 2026. · Odnosi se na aplikaciju FormZen i veb-stranicu formzen.app</p>
+  <div data-jz="sr" lang="sr-Latn">
+    <h1>Uslovi korišćenja</h1>
+    <p class="lead">Verzija 1.1 · Važi od 31. decembra 2026. · Odnosi se na aplikaciju FormZen i veb-stranicu formzen.app</p>
 
-  <div class="card">
-    <h2>Ukratko</h2>
+    <div class="card">
+      <h2>Ukratko</h2>
+      <ul>
+        <li>FormZen je aplikacija za vežbanje za osobe sa navršenih <strong>16 godina</strong>. Nije medicinska aplikacija.</li>
+        <li>Prijavljuješ se <strong>Google nalogom</strong>; nalog i sve podatke možeš da obrišeš kad hoćeš.</li>
+        <li><strong>Do 31. marta 2027. FormZen je besplatan za sve</strong>, bez kartice i bez pretplate. Od 1. aprila 2027. za korišćenje je potrebna pretplata <strong>Lite</strong> preko Google Play-a. Ništa se ne naplaćuje samo od sebe: pretplatu pokrećeš ti.</li>
+        <li>Snimci vežbi, crteži i tekstovi su zaštićeni: ne smeju se preuzimati, kopirati ni koristiti za obučavanje veštačke inteligencije.</li>
+      </ul>
+    </div>
+
+    <h2>1. Ko pruža uslugu</h2>
+    <p>Aplikaciju FormZen razvija Goran Georgiev, Beograd (kontakt: <a href="mailto:podrska@formzen.app">podrska@formzen.app</a>). Pre početka naplate pretplata usluga prelazi na registrovanu preduzetničku radnju ili privredno društvo, čiji ćemo pun naziv, sedište i matični broj objaviti na ovoj stranici.</p>
+
+    <h2>2. Prihvatanje uslova i uzrast</h2>
+    <p>Korišćenjem aplikacije prihvataš ove uslove, <a href="privatnost.html">Politiku privatnosti</a> i <a href="odricanje.html">Odricanje od odgovornosti</a>. Aplikacija je namenjena osobama sa navršenih 16 godina; mlađi od 16 godina ne smeju da je koriste. Ako imaš manje od 18 godina, za kupovinu pretplate potrebna ti je saglasnost roditelja ili staratelja.</p>
+
+    <h2>3. Nalog</h2>
     <ul>
-      <li>FormZen je aplikacija za vežbanje za osobe sa navršenih <strong>16 godina</strong>. Nije medicinska aplikacija.</li>
-      <li>Prijavljuješ se <strong>Google nalogom</strong>; nalog i sve podatke možeš da obrišeš kad hoćeš.</li>
-      <li>Posle zvanične objave: <strong>14 dana besplatno</strong>, zatim pretplata <strong>Lite</strong> (mesečno ili godišnje) preko Google Play-a. Otkazuješ je u Google Play-u, u svakom trenutku.</li>
-      <li>Tokom probnog testiranja aplikacija je besplatna.</li>
+      <li>Za korišćenje aplikacije potreban je Google nalog. Bezbednost svog Google naloga i telefona čuvaš ti.</li>
+      <li>Nalog je lični i ne sme se prenositi na drugu osobu.</li>
+      <li>Nalog i sve podatke možeš da obrišeš u aplikaciji (Profil → Google nalog → Obriši nalog) ili zahtevom na stranici <a href="brisanje-naloga.html">Brisanje naloga</a>.</li>
+      <li>Nalog bez aktivnosti duže od 24 meseca brišemo, uz prethodno upozorenje na email.</li>
     </ul>
+
+    <h2>4. Šta aplikacija nudi</h2>
+    <p>FormZen daje planove treninga, 3D prikaz i uputstva za vežbe, zagrevanje i istezanje, programe sa ciljem, praćenje napretka i telesne mase i muziku tokom treninga. Prikaz pokazuje opšti način izvođenja; aplikacija ne vidi i ne ispravlja tvoju tehniku. Funkcije se razvijaju i mogu se menjati. FormZen <strong>nije medicinska aplikacija</strong> i ne zamenjuje lekara, fizioterapeuta ni licenciranog trenera; vežbaš na sopstvenu odgovornost, u skladu sa <a href="odricanje.html">Odricanjem od odgovornosti</a>.</p>
+
+    <h2>5. Besplatno korišćenje, pretplata i plaćanje</h2>
+    <ul>
+      <li><strong>Do 31. marta 2027.</strong> sve što obuhvata plan Lite besplatno je za sve korisnike. Ne traži se kartica i ništa se ne naplaćuje.</li>
+      <li><strong>Od 1. aprila 2027.</strong> za dalje korišćenje potrebna je pretplata <strong>Lite</strong>, mesečna ili godišnja. Pretplata ne počinje sama: pokrećeš je ti, potvrdom u Google Play-u. Ako je ne pokreneš, ništa ne plaćaš, a tvoji podaci ostaju uz nalog dok ih ne obrišeš ili dok ne istekne rok iz Politike privatnosti.</li>
+      <li><strong>Probni period:</strong> uz prvu pretplatu dobijaš 14 dana besplatno. Ako otkažeš pre isteka, ništa ne plaćaš. Dva dana pre prve naplate aplikacija ti šalje podsetnik na telefonu, ako su obaveštenja dozvoljena.</li>
+      <li><strong>Cena:</strong> objavljujemo je ovde i u aplikaciji najmanje 30 dana pre početka naplate. Tačan iznos u tvojoj valuti, sa porezima, prikazuje Google Play pre potvrde kupovine.</li>
+      <li><strong>Naplata i obnova:</strong> plaćanje obavlja Google Play. Pretplata se automatski obnavlja na kraju svakog perioda dok je ne otkažeš.</li>
+      <li><strong>Otkazivanje:</strong> u Google Play → Plaćanja i pretplate, u svakom trenutku. Pristup ostaje do kraja već plaćenog perioda.</li>
+      <li><strong>Povraćaj novca</strong> se rešava prema pravilima Google Play-a.</li>
+      <li><strong>Pravo na odustanak:</strong> pri kupovini potvrđuješ da želiš da digitalni sadržaj bude dostupan odmah i da time gubiš pravo na odustanak od 14 dana, u skladu sa Zakonom o zaštiti potrošača. Probni period ti služi da aplikaciju isprobaš pre plaćanja.</li>
+      <li><strong>Izmena cene</strong> važi tek od sledećeg perioda obnove, uz obaveštenje unapred, kako to propisuje Google Play.</li>
+      <li><strong>Pro</strong>, plan sa ishranom i dodatnim sadržajem, planiran je za kasnije. Uslove i cenu objavićemo pre nego što počne da se nudi.</li>
+    </ul>
+
+    <h2>6. Rani testeri, nagrade i besplatni kodovi</h2>
+    <ul>
+      <li>Pogodnosti za rane testere i nagrade za prijavljene greške i predloge uređuju <a href="nagrade.html">Uslovi programa ranih testera i nagrada</a>.</li>
+      <li><strong>Besplatan kod</strong> (na primer iz teretane ili nagradne igre) daje određen broj meseci plana Lite. Unosi se u aplikaciji: Profil → Pretplata → Imam kod. Jedan nalog može da iskoristi jedan kod iz iste akcije, dok kod važi i dok ima slobodnih mesta.</li>
+      <li>Kod nema novčanu vrednost: ne prodaje se i ne zamenjuje se za novac. Za unos koda ne treba kartica. Kad besplatni meseci isteknu, ništa se ne naplaćuje samo od sebe.</li>
+      <li>Pošto je Lite do 31. marta 2027. besplatan za sve, meseci iz nagrada i kodova počinju da teku najranije 1. aprila 2027.</li>
+    </ul>
+
+    <h2>7. Pravila korišćenja</h2>
+    <p>Nije dozvoljeno:</p>
+    <ul>
+      <li>zloupotrebljavati aplikaciju ili servere, niti zaobilaziti naplatu ili zaštitu;</li>
+      <li>automatski ili lažno beležiti treninge radi nagrada, otvarati više naloga radi kodova i nagrada, pogađati ili prodavati kodove;</li>
+      <li>preuzimati, izdvajati, snimati ili kopirati snimke vežbi, 3D modele, crteže, tekstove i spiskove vežbi, pojedinačno ili masovno, ručno ili automatski (na primer „scraping");</li>
+      <li>koristiti bilo koji sadržaj aplikacije ili sajta za obučavanje, testiranje ili dopunjavanje modela veštačke inteligencije, niti za pravljenje sličnog proizvoda, bez naše pisane saglasnosti;</li>
+      <li>rastavljati aplikaciju (dekompilacija, obrnuti inženjering), osim u meri u kojoj zakon to izričito dozvoljava;</li>
+      <li>slati uvredljiv ili nezakonit sadržaj kroz prijave i komentare.</li>
+    </ul>
+    <p>Slobodno deli vezu ka aplikaciji i slike ekrana sa svojim napretkom. U slučaju zloupotrebe možemo ograničiti ili ugasiti nalog, uz obrazloženje na zahtev.</p>
+
+    <h2>8. Prava na sadržaj</h2>
+    <p>Aplikacija, 3D snimci i animacije vežbi, crteži, tekstovi, raspored i izbor sadržaja, ikonica i naziv FormZen zaštićeni su i pripadaju nama ili onima od kojih imamo pravo korišćenja. Sva prava su zadržana. Za ličnu upotrebu u aplikaciji dobijaš neisključivo, neprenosivo pravo korišćenja, dok koristiš aplikaciju.</p>
+    <p>Izričito zadržavamo pravo na umnožavanje i izdvajanje sadržaja radi rudarenja teksta i podataka, uključujući obučavanje modela veštačke inteligencije (član 4. stav 3. Direktive EU 2019/790).</p>
+    <p>Delovi aplikacije koriste softver i materijale otvorenog koda, po njihovim licencama. Podaci koje uneseš (treninzi, merenja) su tvoji; obrađujemo ih samo kako piše u Politici privatnosti. Predlozi koje pošalješ mogu se koristiti za unapređenje aplikacije.</p>
+
+    <h2>9. Dostupnost i odgovornost</h2>
+    <p>Trudimo se da aplikacija radi bez prekida i grešaka, ali to ne možemo garantovati; moguće su pauze zbog održavanja ili kvarova pružalaca usluga. U meri u kojoj zakon dozvoljava, ne odgovaramo za posrednu štetu niti za posledice vežbanja suprotno uputstvima i upozorenjima. Ništa u ovim uslovima ne ograničava tvoja prava kao potrošača po zakonu.</p>
+
+    <h2>10. Izmene uslova</h2>
+    <p>Nove uslove objavljujemo na ovoj stranici sa novim datumom. O bitnim izmenama obaveštavamo te u aplikaciji ili emailom pre nego što počnu da važe. Ako se ne slažeš, možeš da otkažeš pretplatu i obrišeš nalog. Prethodnu verziju šaljemo na zahtev.</p>
+
+    <h2>11. Merodavno pravo</h2>
+    <p>Na ove uslove primenjuje se pravo Republike Srbije. Sporove pokušavamo da rešimo dogovorom; za potrošače važe i nadležnosti i prava koja im daje zakon zemlje u kojoj žive. Ako se srpski i engleski tekst razlikuju, važi srpski, osim kad zakon tvoje zemlje nalaže drugačije.</p>
+
+    <h2>Kontakt</h2>
+    <p><a href="mailto:podrska@formzen.app">podrska@formzen.app</a></p>
   </div>
+  <div data-jz="en" lang="en">
+    <h1>Terms of use</h1>
+    <p class="lead">Version 1.1 · Effective 31 December 2026 · Applies to the FormZen app and the formzen.app website</p>
 
-  <h2>1. Ko pruža uslugu</h2>
-  <p>Aplikaciju FormZen razvija Goran Georgiev, Beograd (kontakt: <a href="mailto:podrska@formzen.app">podrska@formzen.app</a>). Pre početka naplate pretplata usluga prelazi na registrovanu preduzetničku radnju ili privredno društvo, čiji ćemo pun naziv, sedište i matični broj objaviti na ovoj stranici.</p>
+    <div class="card">
+      <h2>In short</h2>
+      <ul>
+        <li>FormZen is a workout app for people aged <strong>16 and over</strong>. It is not a medical app.</li>
+        <li>You sign in with a <strong>Google account</strong>; you can delete your account and all data at any time.</li>
+        <li><strong>FormZen is free for everyone until 31 March 2027</strong>, with no card and no subscription. From 1 April 2027 using it requires the <strong>Lite</strong> subscription through Google Play. Nothing is charged by itself: you start the subscription.</li>
+        <li>Exercise videos, drawings and texts are protected: they may not be downloaded, copied or used to train artificial intelligence.</li>
+      </ul>
+    </div>
 
-  <h2>2. Prihvatanje uslova i uzrast</h2>
-  <p>Korišćenjem aplikacije prihvataš ove uslove, <a href="privatnost.html">Politiku privatnosti</a> i <a href="odricanje.html">Odricanje od odgovornosti</a>. Aplikacija je namenjena osobama sa navršenih 16 godina; mlađi od 16 godina ne smeju da je koriste.</p>
+    <h2>1. Who provides the service</h2>
+    <p>FormZen is developed by Goran Georgiev, Belgrade, Serbia (contact: <a href="mailto:podrska@formzen.app">podrska@formzen.app</a>). Before subscriptions start, the service will move to a registered business, whose full name, seat and registration number we will publish on this page.</p>
 
-  <h2>3. Nalog</h2>
-  <ul>
-    <li>Za korišćenje aplikacije potreban je Google nalog. Odgovoran/odgovorna si za bezbednost svog Google naloga i telefona.</li>
-    <li>Nalog je lični i ne sme se prenositi na drugu osobu.</li>
-    <li>Nalog i sve podatke možeš da obrišeš u aplikaciji (Profil → Google nalog → Obriši nalog) ili zahtevom na stranici <a href="brisanje-naloga.html">Brisanje naloga</a>.</li>
-    <li>Nalog bez aktivnosti duže od 24 meseca brišemo, uz prethodno upozorenje na email.</li>
-  </ul>
+    <h2>2. Acceptance and age</h2>
+    <p>By using the app you accept these terms, the <a href="privatnost.html">Privacy policy</a> and the <a href="odricanje.html">Disclaimer</a>. The app is for people aged 16 and over; anyone under 16 may not use it. If you are under 18, you need the consent of a parent or guardian to buy a subscription.</p>
 
-  <h2>4. Šta aplikacija nudi</h2>
-  <p>FormZen daje planove treninga, crtani prikaz i uputstva za vežbe, zagrevanje i istezanje, programe sa ciljem, praćenje napretka i telesne mase i muziku tokom treninga. Funkcije se razvijaju i mogu se menjati. FormZen <strong>nije medicinska aplikacija</strong> i ne zamenjuje lekara, fizioterapeuta ni licenciranog trenera; vežbaš na sopstvenu odgovornost, u skladu sa <a href="odricanje.html">Odricanjem od odgovornosti</a>.</p>
+    <h2>3. Account</h2>
+    <ul>
+      <li>The app requires a Google account. You are responsible for keeping your Google account and phone secure.</li>
+      <li>The account is personal and may not be transferred to another person.</li>
+      <li>You can delete your account and all data in the app (Profile → Google account → Delete account) or by a request described on the <a href="brisanje-naloga.html">Delete account</a> page.</li>
+      <li>We delete accounts with no activity for more than 24 months, after a warning by email.</li>
+    </ul>
 
-  <h2>5. Pretplata i plaćanje</h2>
-  <ul>
-    <li><strong>Besplatni period:</strong> novi korisnici posle zvanične objave dobijaju 14 dana besplatno. Ako otkažeš pre isteka besplatnog perioda, ništa ne plaćaš. Dva dana pre prve naplate aplikacija ti šalje podsetnik na telefonu.</li>
-    <li><strong>Cena:</strong> Lite je 1,99 € mesečno ili 17,99 € godišnje; tačan iznos u tvojoj valuti, sa porezima, prikazuje Google Play pre potvrde kupovine.</li>
-    <li><strong>Naplata i obnova:</strong> plaćanje obavlja Google Play. Pretplata se automatski obnavlja na kraju svakog perioda dok je ne otkažeš.</li>
-    <li><strong>Otkazivanje:</strong> u Google Play → Plaćanja i pretplate, u svakom trenutku. Pristup ostaje do kraja već plaćenog perioda.</li>
-    <li><strong>Povraćaj novca</strong> se rešava prema pravilima Google Play-a.</li>
-    <li><strong>Pravo na odustanak:</strong> pri kupovini potvrđuješ da želiš da digitalni sadržaj bude dostupan odmah i da time gubiš pravo na odustanak od 14 dana, u skladu sa Zakonom o zaštiti potrošača. Besplatni period ti služi da aplikaciju isprobaš pre plaćanja.</li>
-    <li><strong>Izmena cene</strong> važi tek od sledećeg perioda obnove, uz obaveštenje unapred, kako to propisuje Google Play.</li>
-    <li><strong>Pro</strong> (ishrana i dodatni sadržaj) je u izradi; uslovi i cena biće objavljeni kad bude spreman.</li>
-  </ul>
+    <h2>4. What the app offers</h2>
+    <p>FormZen offers workout plans, 3D exercise videos and instructions, warm-up and stretching, goal programs, progress and body weight tracking, and music during workouts. The videos show the general way to perform a movement; the app does not see or correct your technique. Features are being developed and may change. FormZen <strong>is not a medical app</strong> and does not replace a doctor, physiotherapist or licensed trainer; you exercise at your own risk, in line with the <a href="odricanje.html">Disclaimer</a>.</p>
 
-  <h2>6. Probno testiranje i nagrade</h2>
-  <p>Učešće u probnom testiranju, pogodnosti za rane testere i nagrade za prijavljene greške i predloge uređuju <a href="nagrade.html">Uslovi programa ranih testera i nagrada</a>.</p>
+    <h2>5. Free use, subscription and payment</h2>
+    <ul>
+      <li><strong>Until 31 March 2027</strong> everything included in the Lite plan is free for all users. No card is required and nothing is charged.</li>
+      <li><strong>From 1 April 2027</strong> continued use requires the <strong>Lite</strong> subscription, monthly or yearly. It does not start by itself: you start it by confirming in Google Play. If you do not, you pay nothing, and your data stays with your account until you delete it or until the period stated in the Privacy policy ends.</li>
+      <li><strong>Trial:</strong> your first subscription starts with 14 free days. If you cancel before they end, you pay nothing. Two days before the first charge the app reminds you on your phone, if notifications are allowed.</li>
+      <li><strong>Price:</strong> we publish it here and in the app at least 30 days before charging starts. Google Play shows the exact amount in your currency, including taxes, before you confirm the purchase.</li>
+      <li><strong>Billing and renewal:</strong> payments are handled by Google Play. The subscription renews automatically at the end of each period until you cancel it.</li>
+      <li><strong>Cancelling:</strong> in Google Play → Payments & subscriptions, at any time. Access stays until the end of the period already paid.</li>
+      <li><strong>Refunds</strong> follow Google Play rules.</li>
+      <li><strong>Right of withdrawal:</strong> when buying, you confirm that you want the digital content to be available immediately and that you therefore lose the 14-day right of withdrawal, in line with consumer protection law. The trial lets you test the app before paying.</li>
+      <li><strong>Price changes</strong> apply only from the next renewal period, with advance notice as required by Google Play.</li>
+      <li><strong>Pro</strong>, a plan with nutrition and extra content, is planned for later. We will publish its terms and price before it is offered.</li>
+    </ul>
 
-  <h2>7. Pravila korišćenja</h2>
-  <p>Nije dozvoljeno: zloupotrebljavati aplikaciju ili servere, pokušavati da se zaobiđe naplata ili zaštita, automatski ili lažno beležiti treninge radi nagrada, rastavljati ili kopirati aplikaciju, niti slati uvredljiv ili nezakonit sadržaj kroz prijave i komentare. U slučaju zloupotrebe možemo ograničiti ili ugasiti nalog, uz obrazloženje na zahtev.</p>
+    <h2>6. Early testers, rewards and free codes</h2>
+    <ul>
+      <li>Benefits for early testers and rewards for reported bugs and ideas are described in the <a href="nagrade.html">Early tester and reward terms</a>.</li>
+      <li>A <strong>free code</strong> (for example from a gym or a prize draw) gives a number of months of the Lite plan. Enter it in the app: Profile → Subscription → I have a code. One account can use one code from the same campaign, while the code is valid and places are left.</li>
+      <li>A code has no cash value: it is not for sale and cannot be exchanged for money. No card is needed to use it. When the free months end, nothing is charged by itself.</li>
+      <li>Because Lite is free for everyone until 31 March 2027, months from rewards and codes start on 1 April 2027 at the earliest.</li>
+    </ul>
 
-  <h2>8. Prava na sadržaj</h2>
-  <p>Aplikacija, crteži i animacije vežbi, tekstovi, ikonica i naziv FormZen pripadaju nama. Za ličnu upotrebu u aplikaciji dobijaš neisključivo, neprenosivo pravo korišćenja. Podaci koje uneseš (treninzi, merenja) su tvoji; obrađujemo ih samo kako piše u Politici privatnosti. Predlozi koje pošalješ mogu se koristiti za unapređenje aplikacije.</p>
+    <h2>7. Rules of use</h2>
+    <p>You may not:</p>
+    <ul>
+      <li>misuse the app or its servers, or bypass payment or protection;</li>
+      <li>record workouts automatically or falsely to earn rewards, open several accounts for codes and rewards, or guess or sell codes;</li>
+      <li>download, extract, record or copy exercise videos, 3D models, drawings, texts or exercise lists, individually or in bulk, by hand or automatically (for example scraping);</li>
+      <li>use any content of the app or website to train, test or enrich artificial intelligence models, or to build a similar product, without our written consent;</li>
+      <li>decompile or reverse engineer the app, except where the law expressly allows it;</li>
+      <li>send offensive or illegal content in reports and comments.</li>
+    </ul>
+    <p>You are welcome to share a link to the app and screenshots of your own progress. In case of misuse we may limit or close an account, and we explain why on request.</p>
 
-  <h2>9. Dostupnost i odgovornost</h2>
-  <p>Trudimo se da aplikacija radi bez prekida i grešaka, ali to ne možemo garantovati; moguće su pauze zbog održavanja ili kvarova pružalaca usluga. U meri u kojoj zakon dozvoljava, ne odgovaramo za posrednu štetu niti za posledice vežbanja suprotno uputstvima i upozorenjima. Ništa u ovim uslovima ne ograničava tvoja prava kao potrošača po zakonu.</p>
+    <h2>8. Rights to the content</h2>
+    <p>The app, the 3D exercise videos and animations, drawings, texts, the selection and arrangement of content, the icon and the name FormZen are protected and belong to us or to those who gave us the right to use them. All rights reserved. For personal use in the app you receive a non-exclusive, non-transferable right of use for as long as you use the app.</p>
+    <p>We expressly reserve the right to reproduce and extract content for text and data mining, including the training of artificial intelligence models (Article 4(3) of Directive (EU) 2019/790).</p>
+    <p>Parts of the app use open source software and materials under their own licences. The data you enter (workouts, measurements) is yours; we process it only as described in the Privacy policy. Ideas you send may be used to improve the app.</p>
 
-  <h2>10. Izmene uslova</h2>
-  <p>Nove uslove objavljujemo na ovoj stranici sa novim datumom. O bitnim izmenama obaveštavamo te u aplikaciji ili emailom pre nego što počnu da važe. Ako se ne slažeš, možeš da otkažeš pretplatu i obrišeš nalog.</p>
+    <h2>9. Availability and liability</h2>
+    <p>We do our best to keep the app running without interruptions and errors, but we cannot guarantee it; pauses for maintenance or provider outages are possible. To the extent permitted by law, we are not liable for indirect damage or for the consequences of exercising against the instructions and warnings. Nothing in these terms limits your statutory rights as a consumer.</p>
 
-  <h2>11. Merodavno pravo</h2>
-  <p>Na ove uslove primenjuje se pravo Republike Srbije. Sporove pokušavamo da rešimo dogovorom; za potrošače važe i nadležnosti i prava koja im daje zakon zemlje u kojoj žive.</p>
+    <h2>10. Changes to the terms</h2>
+    <p>We publish new terms on this page with a new date. We notify you of important changes in the app or by email before they take effect. If you do not agree, you can cancel your subscription and delete your account. We send the previous version on request.</p>
 
-  <h2>Kontakt</h2>
-  <p><a href="mailto:podrska@formzen.app">podrska@formzen.app</a></p>
+    <h2>11. Governing law</h2>
+    <p>These terms are governed by the law of the Republic of Serbia. We try to resolve disputes by agreement; consumers also keep the jurisdiction and rights given by the law of the country they live in. If the Serbian and English texts differ, the Serbian text applies, unless the law of your country requires otherwise.</p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:podrska@formzen.app">podrska@formzen.app</a></p>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 FormZen · <a href="index.html">Početna</a> · <a href="privatnost.html">Privatnost</a> · <a href="odricanje.html">Odricanje</a> · <a href="nagrade.html">Nagrade</a> · <a href="brisanje-naloga.html">Brisanje naloga</a></div>
+  <div class="wrap" data-jz="sr">© 2026 FormZen. Sva prava zadržana. · <a href="index.html">Početna</a> · <a href="privatnost.html">Privatnost</a> · <a href="nagrade.html">Nagrade</a> · <a href="odricanje.html">Odricanje</a> · <a href="brisanje-naloga.html">Brisanje naloga</a></div>
+  <div class="wrap" data-jz="en">© 2026 FormZen. All rights reserved. · <a href="index.html">Home</a> · <a href="privatnost.html">Privacy</a> · <a href="nagrade.html">Rewards</a> · <a href="odricanje.html">Disclaimer</a> · <a href="brisanje-naloga.html">Delete account</a></div>
 </footer>
 </body>
 </html>

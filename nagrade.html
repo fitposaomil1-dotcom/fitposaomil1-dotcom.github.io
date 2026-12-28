@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uslovi programa ranih testera i nagrada — FormZen</title>
-<meta name="description" content="Kako rani testeri dobijaju FormZen besplatno i kako se nagrađuju prijave grešaka i predlozi.">
+<title>Uslovi programa ranih testera i nagrada · Early tester and reward terms · FormZen</title>
+<meta name="description" content="Prava ranih testera i nagrade za prijave grešaka i predloge. / Early tester rights and rewards for bug reports and ideas.">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://formzen.app/uslovi.html">
 <meta name="theme-color" content="#0A0F0D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,80 +45,170 @@ table.slip td{font-weight:700}
 h2{margin-top:26px}
 .card h2{margin-top:0}
 em{color:var(--text)}
+.jez{display:flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;margin-left:auto;margin-right:10px}
+.jez button{background:none;border:0;color:var(--muted);font:inherit;font-weight:800;font-size:.82rem;padding:7px 12px;cursor:pointer}
+html[data-l="sr"] .jez [data-l="sr"],html[data-l="en"] .jez [data-l="en"]{background:var(--lime);color:var(--ink)}
+html[data-l="sr"] [data-jz="en"],html[data-l="en"] [data-jz="sr"]{display:none!important}
 </style>
+<script>
+(function () {
+  var N = {"sr":"Uslovi programa ranih testera i nagrada","en":"Early tester and reward terms"}, d = document.documentElement;
+  function prvi() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'sr' || q === 'en') return q;
+    try { var s = localStorage.getItem('fz-jezik'); if (s === 'sr' || s === 'en') return s; } catch (e) {}
+    return /^(sr|hr|bs|sh|me|mk|sl)\b/i.test(navigator.language || '') ? 'sr' : 'en';
+  }
+  window.fzJezik = function (l, pamti) {
+    d.dataset.l = l; d.lang = l === 'sr' ? 'sr-Latn' : 'en'; document.title = N[l] + ' · FormZen';
+    if (pamti) { try { localStorage.setItem('fz-jezik', l); } catch (e) {} }
+  };
+  fzJezik(prvi(), true);
+})();
+</script>
 </head>
 <body>
 <header>
   <div class="wrap">
     <a class="logo" href="index.html"><img src="favicon.svg" width="28" height="28" alt="" style="vertical-align:-7px;margin-right:8px">Form<span>Zen</span></a>
-    <a class="back" href="index.html">← Nazad</a>
+    <div class="jez" role="group" aria-label="Jezik / Language">
+      <button type="button" data-l="sr" onclick="fzJezik('sr',true)">SR</button>
+      <button type="button" data-l="en" onclick="fzJezik('en',true)">EN</button>
+    </div>
+    <a class="back" href="index.html"><span data-jz="sr">← Nazad</span><span data-jz="en">← Back</span></a>
   </div>
 </header>
 
 <main class="wrap">
-  <h1>Uslovi programa ranih testera i nagrada</h1>
-  <p class="lead">Verzija 1.3 · Važi od 21. decembra 2026. · Tačne datume probnog testiranja objavljujemo pre njegovog početka.</p>
+  <div data-jz="sr" lang="sr-Latn">
+    <h1>Uslovi programa ranih testera i nagrada</h1>
+    <p class="lead">Verzija 1.4 · Važi od 31. decembra 2026. · Probno testiranje je završeno 19. decembra 2026.</p>
 
-  <div class="card">
-    <h2>Ukratko</h2>
+    <div class="card">
+      <h2>Ukratko</h2>
+      <ul>
+        <li><strong>Rani testeri:</strong> ako je tvoj Google nalog bio prijavljen u aplikaciji tokom probnog testiranja i aplikacija korišćena <strong>bar jedan dan</strong>, imaš <strong>FormZen Lite besplatno, bez vremenskog ograničenja</strong>, i <strong>3 meseca Pro</strong> kad Pro izađe.</li>
+        <li><strong>Prijave grešaka i predlozi</strong> (i dalje važi za sve): svaka prihvaćena prijava greške ili predlog donosi <strong>besplatne mesece</strong> pretplate (1 do 3, prema značaju; najviše 12 godišnje).</li>
+        <li>Sve se računa samo, uz tvoj nalog. Svoja prava vidiš u aplikaciji: <em>Profil → Pretplata</em>.</li>
+        <li>Ocena u prodavnici je dobrovoljna i nagrada nikada ne zavisi od nje.</li>
+      </ul>
+    </div>
+
+    <h2 style="margin-top:28px">1. Ko može da učestvuje</h2>
     <ul>
-      <li><strong>Rani testeri:</strong> prijavi se u aplikaciju Google nalogom tokom probnog testiranja i koristi je <strong>bar jedan dan</strong>. Posle zvanične objave dobijaš <strong>FormZen Lite besplatno, bez vremenskog ograničenja</strong>, i <strong>3 meseca Pro</strong> kad Pro izađe.</li>
-      <li><strong>Lovci na greške:</strong> svaka prihvaćena prijava greške ili predlog donosi <strong>besplatne mesece</strong> pretplate (1 do 3, prema značaju; najviše 12 godišnje).</li>
-      <li>Sve se računa samo, uz tvoj nalog. Svoja prava vidiš u aplikaciji: <em>Profil → Pretplata</em>.</li>
-      <li>Ocena u prodavnici je dobrovoljna i nagrada nikada ne zavisi od nje.</li>
+      <li>Rani testeri su osobe sa navršenih 16 godina koje su instalirale FormZen tokom probnog testiranja na Google Play-u i prijavile se Google nalogom. Uključivanje je bilo automatsko; ko ne želi da učestvuje, može to da isključi u <em>Profil → Rani testeri</em>. Za nove korisnike ovaj deo programa je završen.</li>
+      <li>Nagrade za prijave grešaka i predloge važe za sve korisnike aplikacije.</li>
+      <li>Aplikacija pravi <strong>kod testera</strong> (na primer FZ-7K3P-9QXD) i vezuje ga za tvoj nalog, pa ga ne moraš pamtiti. Po njemu se vode tvoji aktivni dani.</li>
+      <li>Jedna osoba može imati jedan kod. Pravo nije prenosivo i ne može se zameniti za novac.</li>
     </ul>
+
+    <h2>2. Šta je aktivan dan</h2>
+    <p>Aktivan dan je kalendarski dan u kome je <strong>aplikacija korišćena</strong>: otvorena je ili je završen trening. Više korišćenja istog dana računa se kao jedan dan. Dani odmora od treninga se računaju ako je tog dana aplikacija otvorena. Dan se beleži automatski kad je telefon povezan na internet; aplikacija ne može da upiše dan unazad. Svoj broj aktivnih dana vidiš u profilu.</p>
+
+    <h2>3. Nagrada za rane testere</h2>
+    <ul>
+      <li>Uslov: najmanje <strong>jedan aktivan dan</strong> između početka i kraja probnog testiranja (testiranje je završeno 19. decembra 2026; do verzije 1.3 uslov je bio 7 dana, a promena važi i unazad, za sve testere).</li>
+      <li>Nagrada: <strong>FormZen Lite bez plaćanja, bez vremenskog ograničenja</strong>, dok god se aplikacija nudi, i <strong>3 meseca FormZen Pro bez plaćanja</strong> kada Pro (ishrana) bude objavljen.</li>
+      <li>Pravo je vezano za tvoj Google nalog i aktivira se samo, od zvanične objave, bez kodova i bez plaćanja.</li>
+    </ul>
+
+    <h2>4. Nagrade za prijave grešaka i predloge</h2>
+    <p>Prijavu šalješ u aplikaciji dugmetom <strong>„Ostavi komentar za unapređenje"</strong>. Prijava se sama vezuje za tvoj nalog, pa nagrada stiže tebi.</p>
+    <div class="card">
+      <table class="slip">
+        <tr><th>Vrsta prijave</th><td>Nagrada</td></tr>
+        <tr><th>Ozbiljna greška (pad aplikacije, gubitak podataka, pogrešan prikaz vežbe koji može dovesti do povrede)</th><td>3 meseca</td></tr>
+        <tr><th>Obična greška (pogrešan tekst, prikaz, proračun, zvuk)</th><td>1 mesec</td></tr>
+        <tr><th>Predlog koji uvedemo u aplikaciju</th><td>1 do 2 meseca</td></tr>
+      </table>
+    </div>
+    <ul>
+      <li>Nagradu dobija <strong>prva</strong> prijava o istoj grešci ili istom predlogu.</li>
+      <li>Prijave pregledamo najkasnije u roku od 30 dana. Status i zbir nagrada vidiš u profilu.</li>
+      <li>Najviše <strong>12 besplatnih meseci godišnje</strong> po osobi.</li>
+      <li>Besplatni meseci važe za plan koji koristiš: ako plaćaš pretplatu, odlaže se sledeća naplata; ako ne plaćaš, dobijaš pristup za taj broj meseci. Rani testeri sa trajnim Lite pravom mogu mesece iskoristiti za Pro.</li>
+      <li>Nagrade se upisuju odmah po prihvatanju prijave. Pošto je Lite do 31. marta 2027. besplatan za sve, <strong>nagradni meseci počinju da teku najranije 1. aprila 2027.</strong></li>
+    </ul>
+
+    <h2>5. Šta nije dozvoljeno</h2>
+    <p>Zadržavamo pravo da ne dodelimo ili oduzmemo nagradu ako primetimo zloupotrebu: više kodova iste osobe, automatsko ili lažno beleženje treninga, izmišljene ili namerno izazvane greške, ili prijave tuđih nalaza kao svojih. Odluku ti obrazlažemo na zahtev.</p>
+
+    <h2>6. Izmene i prestanak programa</h2>
+    <p>Uslove možemo izmeniti ili program okončati uz objavu na ovoj stranici najmanje 15 dana unapred; izmene u korist korisnika važe odmah. <strong>Već stečene nagrade ostaju</strong> pod uslovima koji su važili kada su stečene. Ako se aplikacija trajno ugasi, prestaju i prava na besplatno korišćenje.</p>
+
+    <h2>7. Podaci</h2>
+    <p>Za program čuvamo kod testera (vezan za tvoj nalog), datume dana korišćenja, prijave poslate iz aplikacije i dodeljene nagrade. Više u <a href="privatnost.html">Politici privatnosti</a>.</p>
+
+    <h2>Kontakt</h2>
+    <p>Pitanja o programu i nagradama: <a href="mailto:podrska@formzen.app">podrska@formzen.app</a> (piši sa adrese Google naloga kojim se prijavljuješ).</p>
   </div>
+  <div data-jz="en" lang="en">
+    <h1>Early tester and reward terms</h1>
+    <p class="lead">Version 1.4 · Effective 31 December 2026 · Testing ended on 19 December 2026.</p>
 
-  <h2 style="margin-top:28px">1. Ko može da učestvuje</h2>
-  <ul>
-    <li>Svako sa navršenih 16 godina ko instalira FormZen tokom probnog testiranja na Google Play-u i prijavi se Google nalogom. Uključivanje u program je automatsko; ako ne želiš da učestvuješ, isključi ga u <em>Profil → Rani testeri</em>.</li>
-    <li>Aplikacija pravi <strong>kod testera</strong> (na primer FZ-7K3P-9QXD) i vezuje ga za tvoj nalog, pa ga ne moraš pamtiti. Po njemu se vode tvoji aktivni dani.</li>
-    <li>Jedna osoba može imati jedan kod. Pravo nije prenosivo i ne može se zameniti za novac.</li>
-  </ul>
+    <div class="card">
+      <h2>In short</h2>
+      <ul>
+        <li><strong>Early testers:</strong> if your Google account was signed in to the app during testing and the app was used on <strong>at least one day</strong>, you have <strong>FormZen Lite free, with no time limit</strong>, and <strong>3 months of Pro</strong> when Pro is released.</li>
+        <li><strong>Bug reports and ideas</strong> (still open to everyone): each accepted bug report or idea earns <strong>free months</strong> of the subscription (1 to 3, depending on importance; at most 12 per year).</li>
+        <li>Everything is counted automatically with your account. See your rights in the app: <em>Profile → Subscription</em>.</li>
+        <li>A store rating is voluntary and a reward never depends on it.</li>
+      </ul>
+    </div>
 
-  <h2>2. Šta je aktivan dan</h2>
-  <p>Aktivan dan je kalendarski dan u kome si <strong>koristio/koristila aplikaciju</strong>: otvorio/otvorila je ili završio/završila trening. Više korišćenja istog dana računa se kao jedan dan. Dani odmora od treninga se računaju ako tog dana otvoriš aplikaciju. Dan se beleži automatski kad je telefon povezan na internet; aplikacija ne može da upiše dan unazad. Svoj broj aktivnih dana vidiš u profilu.</p>
+    <h2 style="margin-top:28px">1. Who can take part</h2>
+    <ul>
+      <li>Early testers are people aged 16 and over who installed FormZen during testing on Google Play and signed in with a Google account. Joining was automatic; anyone who does not want to take part can turn it off in <em>Profile → Early testers</em>. This part of the program is closed for new users.</li>
+      <li>Rewards for bug reports and ideas are open to all users of the app.</li>
+      <li>The app creates a <strong>tester code</strong> (for example FZ-7K3P-9QXD) and links it to your account, so you do not have to remember it. Your active days are counted under it.</li>
+      <li>One person may have one code. The right is not transferable and cannot be exchanged for money.</li>
+    </ul>
 
-  <h2>3. Nagrada za rane testere</h2>
-  <ul>
-    <li>Uslov: najmanje <strong>jedan aktivan dan</strong> između početka i kraja probnog testiranja (do verzije 1.3 uslov je bio 7 dana; promena važi i unazad, za sve testere).</li>
-    <li>Nagrada: <strong>FormZen Lite bez plaćanja, bez vremenskog ograničenja</strong>, dok god se aplikacija nudi, i <strong>3 meseca FormZen Pro bez plaćanja</strong> kada Pro (ishrana) bude objavljen.</li>
-    <li>Pravo je vezano za tvoj Google nalog i aktivira se samo posle zvanične objave, bez kodova i bez plaćanja.</li>
-  </ul>
+    <h2>2. What an active day is</h2>
+    <p>An active day is a calendar day on which the <strong>app was used</strong>: opened, or a workout was finished. Several uses on the same day count as one day. Rest days count if the app was opened that day. The day is recorded automatically when the phone is online; the app cannot add past days. You can see the number of your active days in your profile.</p>
 
-  <h2>4. Nagrade za prijave grešaka i predloge</h2>
-  <p>Prijavu šalješ u aplikaciji dugmetom <strong>„Ostavi komentar za unapređenje"</strong>. Prijava se sama vezuje za tvoj nalog, pa nagrada stiže tebi.</p>
-  <div class="card">
-    <table class="slip">
-      <tr><th>Vrsta prijave</th><td>Nagrada</td></tr>
-      <tr><th>Ozbiljna greška (pad aplikacije, gubitak podataka, pogrešan prikaz vežbe koji može dovesti do povrede)</th><td>3 meseca</td></tr>
-      <tr><th>Obična greška (pogrešan tekst, prikaz, proračun, zvuk)</th><td>1 mesec</td></tr>
-      <tr><th>Predlog koji uvedemo u aplikaciju</th><td>1 do 2 meseca</td></tr>
-    </table>
+    <h2>3. Reward for early testers</h2>
+    <ul>
+      <li>Condition: at least <strong>one active day</strong> between the start and the end of testing (testing ended on 19 December 2026; before version 1.3 the condition was 7 days, and the change applies retroactively to all testers).</li>
+      <li>Reward: <strong>FormZen Lite without payment and without a time limit</strong>, for as long as the app is offered, and <strong>3 months of FormZen Pro without payment</strong> when Pro (nutrition) is released.</li>
+      <li>The right is linked to your Google account and is activated by itself from the official launch, with no codes and no payment.</li>
+    </ul>
+
+    <h2>4. Rewards for bug reports and ideas</h2>
+    <p>Send a report in the app: <strong>Profile → Idea or bug</strong>. It is linked to your account automatically, so the reward reaches you.</p>
+    <div class="card">
+      <table class="slip">
+        <tr><th>Type of report</th><td>Reward</td></tr>
+        <tr><th>Serious bug (app crash, data loss, wrong exercise display that could lead to injury)</th><td>3 months</td></tr>
+        <tr><th>Ordinary bug (wrong text, display, calculation or sound)</th><td>1 month</td></tr>
+        <tr><th>An idea we add to the app</th><td>1 to 2 months</td></tr>
+      </table>
+    </div>
+    <ul>
+      <li>The reward goes to the <strong>first</strong> report of the same bug or idea.</li>
+      <li>We review reports within 30 days at the latest. You can see the status and the total in your profile.</li>
+      <li>At most <strong>12 free months per year</strong> per person.</li>
+      <li>Free months apply to the plan you use: if you pay for a subscription, the next charge is postponed; if you do not, you get access for that number of months. Early testers with permanent Lite can use the months for Pro.</li>
+      <li>Rewards are recorded as soon as a report is accepted. Because Lite is free for everyone until 31 March 2027, <strong>reward months start on 1 April 2027 at the earliest.</strong></li>
+    </ul>
+
+    <h2>5. What is not allowed</h2>
+    <p>We may refuse or withdraw a reward if we notice misuse: several codes for one person, automatic or false workout records, invented or deliberately caused bugs, or reporting someone else's findings as your own. We explain the decision on request.</p>
+
+    <h2>6. Changes and end of the program</h2>
+    <p>We may change the terms or end the program by publishing it on this page at least 15 days in advance; changes in favour of users apply immediately. <strong>Rewards already earned remain</strong> under the terms that applied when they were earned. If the app is permanently discontinued, rights to free use end as well.</p>
+
+    <h2>7. Data</h2>
+    <p>For the program we store the tester code (linked to your account), dates of use, reports sent from the app and rewards granted. More in the <a href="privatnost.html">Privacy policy</a>.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about the program and rewards: <a href="mailto:podrska@formzen.app">podrska@formzen.app</a> (write from the address of the Google account you sign in with).</p>
   </div>
-  <ul>
-    <li>Nagradu dobija <strong>prva</strong> prijava o istoj grešci ili istom predlogu.</li>
-    <li>Prijave pregledamo najkasnije u roku od 30 dana. Status i zbir nagrada vidiš u profilu.</li>
-    <li>Najviše <strong>12 besplatnih meseci godišnje</strong> po osobi.</li>
-    <li>Besplatni meseci važe za plan koji koristiš: ako plaćaš pretplatu, odlaže se sledeća naplata; ako ne plaćaš, dobijaš pristup za taj broj meseci. Rani testeri sa trajnim Lite pravom mogu mesece iskoristiti za Pro.</li>
-    <li>Nagrade za prijave tokom probnog testiranja upisuju se odmah, a koriste se posle zvanične objave.</li>
-  </ul>
-
-  <h2>5. Šta nije dozvoljeno</h2>
-  <p>Zadržavamo pravo da ne dodelimo ili oduzmemo nagradu ako primetimo zloupotrebu: više kodova iste osobe, automatsko ili lažno beleženje treninga, izmišljene ili namerno izazvane greške, ili prijave tuđih nalaza kao svojih. Odluku ti obrazlažemo na zahtev.</p>
-
-  <h2>6. Izmene i prestanak programa</h2>
-  <p>Uslove možemo izmeniti ili program okončati uz objavu na ovoj stranici najmanje 15 dana unapred. <strong>Nagrade koje si već stekao/stekla ostaju</strong> pod uslovima koji su važili kada su stečene. Ako se aplikacija trajno ugasi, prestaju i prava na besplatno korišćenje.</p>
-
-  <h2>7. Podaci</h2>
-  <p>Za program čuvamo kod testera (vezan za tvoj nalog), datume dana korišćenja, prijave poslate iz aplikacije i dodeljene nagrade. Više u <a href="privatnost.html">Politici privatnosti</a>.</p>
-
-  <h2>Kontakt</h2>
-  <p>Pitanja o programu i nagradama: <a href="mailto:podrska@formzen.app">podrska@formzen.app</a> (piši sa adrese Google naloga kojim se prijavljuješ).</p>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 FormZen · <a href="index.html">Početna</a> · <a href="odricanje.html">Odricanje od odgovornosti</a> · <a href="privatnost.html">Privatnost</a> · <a href="uslovi.html">Uslovi korišćenja</a></div>
+  <div class="wrap" data-jz="sr">© 2026 FormZen. Sva prava zadržana. · <a href="index.html">Početna</a> · <a href="privatnost.html">Privatnost</a> · <a href="uslovi.html">Uslovi korišćenja</a> · <a href="odricanje.html">Odricanje</a> · <a href="brisanje-naloga.html">Brisanje naloga</a></div>
+  <div class="wrap" data-jz="en">© 2026 FormZen. All rights reserved. · <a href="index.html">Home</a> · <a href="privatnost.html">Privacy</a> · <a href="uslovi.html">Terms of use</a> · <a href="odricanje.html">Disclaimer</a> · <a href="brisanje-naloga.html">Delete account</a></div>
 </footer>
 </body>
 </html>

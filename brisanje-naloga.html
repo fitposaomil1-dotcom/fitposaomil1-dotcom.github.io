@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brisanje naloga — FormZen</title>
-<meta name="description" content="Kako da obrišeš FormZen nalog i sve podatke: u aplikaciji ili zahtevom emailom.">
+<title>Brisanje naloga · Delete account · FormZen</title>
+<meta name="description" content="Kako da obrišeš FormZen nalog i sve podatke. / How to delete your FormZen account and all data.">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://formzen.app/uslovi.html">
 <meta name="theme-color" content="#0A0F0D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,58 +45,124 @@ table.slip td{font-weight:700}
 h2{margin-top:26px}
 .card h2{margin-top:0}
 em{color:var(--text)}
+.jez{display:flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;margin-left:auto;margin-right:10px}
+.jez button{background:none;border:0;color:var(--muted);font:inherit;font-weight:800;font-size:.82rem;padding:7px 12px;cursor:pointer}
+html[data-l="sr"] .jez [data-l="sr"],html[data-l="en"] .jez [data-l="en"]{background:var(--lime);color:var(--ink)}
+html[data-l="sr"] [data-jz="en"],html[data-l="en"] [data-jz="sr"]{display:none!important}
 </style>
+<script>
+(function () {
+  var N = {"sr":"Brisanje naloga","en":"Delete account"}, d = document.documentElement;
+  function prvi() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'sr' || q === 'en') return q;
+    try { var s = localStorage.getItem('fz-jezik'); if (s === 'sr' || s === 'en') return s; } catch (e) {}
+    return /^(sr|hr|bs|sh|me|mk|sl)\b/i.test(navigator.language || '') ? 'sr' : 'en';
+  }
+  window.fzJezik = function (l, pamti) {
+    d.dataset.l = l; d.lang = l === 'sr' ? 'sr-Latn' : 'en'; document.title = N[l] + ' · FormZen';
+    if (pamti) { try { localStorage.setItem('fz-jezik', l); } catch (e) {} }
+  };
+  fzJezik(prvi(), true);
+})();
+</script>
 </head>
 <body>
 <header>
   <div class="wrap">
     <a class="logo" href="index.html"><img src="favicon.svg" width="28" height="28" alt="" style="vertical-align:-7px;margin-right:8px">Form<span>Zen</span></a>
-    <a class="back" href="index.html">← Nazad</a>
+    <div class="jez" role="group" aria-label="Jezik / Language">
+      <button type="button" data-l="sr" onclick="fzJezik('sr',true)">SR</button>
+      <button type="button" data-l="en" onclick="fzJezik('en',true)">EN</button>
+    </div>
+    <a class="back" href="index.html"><span data-jz="sr">← Nazad</span><span data-jz="en">← Back</span></a>
   </div>
 </header>
 
 <main class="wrap">
-  <h1>Brisanje naloga i podataka</h1>
-  <p class="lead">Aplikacija FormZen · podrska@formzen.app · Važi od 22. novembra 2026.</p>
+  <div data-jz="sr" lang="sr-Latn">
+    <h1>Brisanje naloga i podataka</h1>
+    <p class="lead">Aplikacija FormZen · podrska@formzen.app · Važi od 31. decembra 2026.</p>
 
-  <div class="card">
-    <h2>Najbrže: u aplikaciji</h2>
-    <ol>
-      <li>Otvori FormZen i idi na <strong>Profil</strong>.</li>
-      <li>Dodirni <strong>Google nalog</strong>, pa <strong>Obriši nalog</strong>.</li>
-      <li>Potvrdi sa <strong>Da, obriši nalog i sve podatke</strong>.</li>
-    </ol>
-    <p>Nalog i podaci se brišu odmah, i na telefonu i na našem serveru.</p>
+    <div class="card">
+      <h2>Najbrže: u aplikaciji</h2>
+      <ol>
+        <li>Otvori FormZen i idi na <strong>Profil</strong>.</li>
+        <li>Dodirni <strong>Google nalog</strong>, pa <strong>Obriši nalog</strong>.</li>
+        <li>Potvrdi sa <strong>Da, obriši nalog i sve podatke</strong>.</li>
+      </ol>
+      <p>Nalog i podaci se brišu odmah, i na telefonu i na našem serveru.</p>
+    </div>
+
+    <div class="card">
+      <h2>Bez aplikacije: zahtev emailom</h2>
+      <p>Ako više nemaš aplikaciju ili telefon, pošalji email na <a href="mailto:podrska@formzen.app?subject=Brisanje%20naloga">podrska@formzen.app</a> sa naslovom <strong>„Brisanje naloga"</strong>. Pošalji ga sa iste Google adrese kojom se prijavljuješ u FormZen, da bismo znali da je nalog tvoj.</p>
+      <p>Nalog i podatke brišemo u roku od <strong>30 dana</strong>, najčešće mnogo brže, i potvrdimo ti emailom.</p>
+    </div>
+
+    <h2>Šta se briše</h2>
+    <ul>
+      <li>nalog (ime, email, slika profila, Google identifikator);</li>
+      <li>profil (cilj, nivo, oprema, visina, godina rođenja), merenja telesne mase, treninzi, programi i ciljevi, podešavanja;</li>
+      <li>veza sa kodom ranih testera, stečene nagrade i iskorišćeni besplatni kodovi.</li>
+    </ul>
+
+    <h2>Šta može ostati i koliko dugo</h2>
+    <ul>
+      <li><strong>Rezervne kopije baze:</strong> obrisani podaci iz njih nestaju sami, najkasnije za 30 dana posle brisanja iz baze.</li>
+      <li><strong>Komentari i predlozi</strong> poslati iz aplikacije ne sadrže ime ni email; ostaju bez veze sa tobom, da bismo mogli da popravljamo aplikaciju.</li>
+      <li><strong>Podaci o kupovini pretplate</strong> čuva Google Play prema svojim pravilima i propisima; mi ih ne možemo obrisati.</li>
+    </ul>
+
+    <h2>Samo deo podataka</h2>
+    <p>Ako želiš da obrišeš samo neke podatke (npr. merenja telesne mase), možeš ih ukloniti u aplikaciji (kartica <strong>Telo</strong>, ili <strong>Profil → Resetovanje podataka</strong>), ili nam pišeš na <a href="mailto:podrska@formzen.app">podrska@formzen.app</a>.</p>
+
+    <p class="small" style="margin-top:26px">Više o tome kako čuvamo podatke: <a href="privatnost.html">Politika privatnosti</a>.</p>
   </div>
+  <div data-jz="en" lang="en">
+    <h1>Delete account and data</h1>
+    <p class="lead">FormZen app · podrska@formzen.app · Effective 31 December 2026</p>
 
-  <div class="card">
-    <h2>Bez aplikacije: zahtev emailom</h2>
-    <p>Ako više nemaš aplikaciju ili telefon, pošalji email na <a href="mailto:podrska@formzen.app?subject=Brisanje%20naloga">podrska@formzen.app</a> sa naslovom <strong>„Brisanje naloga"</strong>. Pošalji ga sa iste Google adrese kojom se prijavljuješ u FormZen, da bismo znali da je nalog tvoj.</p>
-    <p>Nalog i podatke brišemo u roku od <strong>30 dana</strong>, najčešće mnogo brže, i potvrdimo ti emailom.</p>
+    <div class="card">
+      <h2>Fastest: in the app</h2>
+      <ol>
+        <li>Open FormZen and go to <strong>Profile</strong>.</li>
+        <li>Tap <strong>Google account</strong>, then <strong>Delete account</strong>.</li>
+        <li>Confirm with <strong>Yes, delete my account and all data</strong>.</li>
+      </ol>
+      <p>The account and data are deleted immediately, both on the phone and on our server.</p>
+    </div>
+
+    <div class="card">
+      <h2>Without the app: request by email</h2>
+      <p>If you no longer have the app or the phone, send an email to <a href="mailto:podrska@formzen.app?subject=Delete%20account">podrska@formzen.app</a> with the subject <strong>"Delete account"</strong>. Send it from the same Google address you use to sign in to FormZen, so we know the account is yours.</p>
+      <p>We delete the account and data within <strong>30 days</strong>, usually much sooner, and confirm by email.</p>
+    </div>
+
+    <h2>What is deleted</h2>
+    <ul>
+      <li>the account (name, email, profile picture, Google identifier);</li>
+      <li>the profile (goal, level, equipment, height, birth year), body weight entries, workouts, programs and goals, settings;</li>
+      <li>the link to the early tester code, earned rewards and used free codes.</li>
+    </ul>
+
+    <h2>What may remain and for how long</h2>
+    <ul>
+      <li><strong>Database backups:</strong> deleted data disappears from them by itself, within 30 days of deletion from the database at the latest.</li>
+      <li><strong>Comments and ideas</strong> sent from the app contain no name or email; they remain without a link to you, so we can keep improving the app.</li>
+      <li><strong>Subscription purchase data</strong> is kept by Google Play under its own rules and the law; we cannot delete it.</li>
+    </ul>
+
+    <h2>Only part of the data</h2>
+    <p>If you want to delete only some data (for example body weight entries), you can remove it in the app (the <strong>Body</strong> tab, or <strong>Profile → Reset data</strong>), or write to <a href="mailto:podrska@formzen.app">podrska@formzen.app</a>.</p>
+
+    <p class="small" style="margin-top:26px">More about how we store data: <a href="privatnost.html">Privacy policy</a>.</p>
   </div>
-
-  <h2>Šta se briše</h2>
-  <ul>
-    <li>nalog (ime, email, slika profila, Google identifikator);</li>
-    <li>profil (cilj, nivo, oprema, visina), merenja telesne mase, treninzi, programi i ciljevi, podešavanja;</li>
-    <li>veza sa kodom ranih testera i stečene nagrade.</li>
-  </ul>
-
-  <h2>Šta može ostati i koliko dugo</h2>
-  <ul>
-    <li><strong>Rezervne kopije baze:</strong> obrisani podaci iz njih nestaju sami, najkasnije za 30 dana.</li>
-    <li><strong>Komentari i predlozi</strong> poslati iz aplikacije ne sadrže ime ni email; ostaju bez veze sa tobom, da bismo mogli da popravljamo aplikaciju.</li>
-    <li><strong>Podaci o kupovini pretplate</strong> čuva Google Play prema svojim pravilima i propisima; mi ih ne možemo obrisati.</li>
-  </ul>
-
-  <h2>Samo deo podataka</h2>
-  <p>Ako želiš da obrišeš samo neke podatke (npr. merenja telesne mase), možeš ih ukloniti u aplikaciji (kartica <strong>Telo</strong>), ili nam pišeš na <a href="mailto:podrska@formzen.app">podrska@formzen.app</a>.</p>
-
-  <p class="small" style="margin-top:26px">Više o tome kako čuvamo podatke: <a href="privatnost.html">Politika privatnosti</a>.</p>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 FormZen · <a href="index.html">Početna</a> · <a href="privatnost.html">Privatnost</a> · <a href="uslovi.html">Uslovi</a> · <a href="odricanje.html">Odricanje</a> · <a href="nagrade.html">Nagrade</a></div>
+  <div class="wrap" data-jz="sr">© 2026 FormZen. Sva prava zadržana. · <a href="index.html">Početna</a> · <a href="privatnost.html">Privatnost</a> · <a href="uslovi.html">Uslovi korišćenja</a> · <a href="nagrade.html">Nagrade</a> · <a href="odricanje.html">Odricanje</a></div>
+  <div class="wrap" data-jz="en">© 2026 FormZen. All rights reserved. · <a href="index.html">Home</a> · <a href="privatnost.html">Privacy</a> · <a href="uslovi.html">Terms of use</a> · <a href="nagrade.html">Rewards</a> · <a href="odricanje.html">Disclaimer</a></div>
 </footer>
 </body>
 </html>

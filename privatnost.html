@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Politika privatnosti — FormZen</title>
-<meta name="description" content="Kako FormZen prikuplja, koristi i štiti podatke na veb-stranici, listi čekanja i u aplikaciji sa Google nalogom.">
+<title>Politika privatnosti · Privacy policy · FormZen</title>
+<meta name="description" content="Kako FormZen prikuplja, koristi i štiti podatke na sajtu i u aplikaciji. / How FormZen collects, uses and protects data on the website and in the app.">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://formzen.app/uslovi.html">
 <meta name="theme-color" content="#0A0F0D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -41,160 +43,332 @@ strong{color:var(--text)}
 .todo{background:#FFC857;color:#1A1300;border-radius:4px;padding:0 5px;font-weight:700}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.86rem}
+.jez{display:flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;margin-left:auto;margin-right:10px}
+.jez button{background:none;border:0;color:var(--muted);font:inherit;font-weight:800;font-size:.82rem;padding:7px 12px;cursor:pointer}
+html[data-l="sr"] .jez [data-l="sr"],html[data-l="en"] .jez [data-l="en"]{background:var(--lime);color:var(--ink)}
+html[data-l="sr"] [data-jz="en"],html[data-l="en"] [data-jz="sr"]{display:none!important}
 </style>
+<script>
+(function () {
+  var N = {"sr":"Politika privatnosti","en":"Privacy policy"}, d = document.documentElement;
+  function prvi() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'sr' || q === 'en') return q;
+    try { var s = localStorage.getItem('fz-jezik'); if (s === 'sr' || s === 'en') return s; } catch (e) {}
+    return /^(sr|hr|bs|sh|me|mk|sl)\b/i.test(navigator.language || '') ? 'sr' : 'en';
+  }
+  window.fzJezik = function (l, pamti) {
+    d.dataset.l = l; d.lang = l === 'sr' ? 'sr-Latn' : 'en'; document.title = N[l] + ' · FormZen';
+    if (pamti) { try { localStorage.setItem('fz-jezik', l); } catch (e) {} }
+  };
+  fzJezik(prvi(), true);
+})();
+</script>
 </head>
 <body>
 <header>
   <div class="wrap">
     <a class="logo" href="index.html"><img src="favicon.svg" width="28" height="28" alt="" style="vertical-align:-7px;margin-right:8px">Form<span>Zen</span></a>
-    <a class="back" href="index.html">← Nazad</a>
+    <div class="jez" role="group" aria-label="Jezik / Language">
+      <button type="button" data-l="sr" onclick="fzJezik('sr',true)">SR</button>
+      <button type="button" data-l="en" onclick="fzJezik('en',true)">EN</button>
+    </div>
+    <a class="back" href="index.html"><span data-jz="sr">← Nazad</span><span data-jz="en">← Back</span></a>
   </div>
 </header>
 
 <main class="wrap">
-  <h1>Politika privatnosti</h1>
-  <p class="meta">Verzija 2.4 · Važi od 15. decembra 2026. · Odnosi se na veb-stranicu, listu čekanja i aplikaciju FormZen</p>
+  <div data-jz="sr" lang="sr-Latn">
+    <h1>Politika privatnosti</h1>
+    <p class="meta">Verzija 2.5 · Važi od 31. decembra 2026. · Odnosi se na veb-stranicu formzen.app i aplikaciju FormZen</p>
 
-  <div class="sum">
-    <h2>Ukratko</h2>
+    <div class="sum">
+      <h2>Ukratko</h2>
+      <ul>
+        <li>U aplikaciju se prijavljuješ <strong>Google nalogom</strong>. Tvoj profil, težina i treninzi čuvaju se uz taj nalog, da ih ne izgubiš kad promeniš telefon.</li>
+        <li>Težina, visina i treninzi su <strong>podaci o zdravlju</strong>. Obrađujemo ih samo uz tvoj izričit pristanak, koji daješ pri prvom ulasku i možeš da povučeš.</li>
+        <li>Podatke koristimo <strong>samo da bi aplikacija radila za tebe</strong>: plan treninga, napredak i rekordi. Ne prodajemo ih, ne koristimo ih za oglase i ne pravimo profile za druge.</li>
+        <li>Pesme koje dodaš za muziku i slika profila koju izabereš <strong>ostaju na tvom telefonu</strong>.</li>
+        <li><strong>Do 31. marta 2027. sve je besplatno.</strong> Kad počne naplata, plaćaš preko Google Play-a. Podatke tvoje kartice nikada ne vidimo; od Google-a dobijamo samo podatak da li je pretplata aktivna i do kada.</li>
+        <li>Nalog i sve podatke možeš da <strong>obrišeš kad god hoćeš</strong>, iz aplikacije ili porukom na email.</li>
+      </ul>
+    </div>
+
+    <h2 id="ko"><b>1.</b>Ko je odgovoran za tvoje podatke</h2>
+    <p>Rukovalac podacima je <strong>Goran Georgiev</strong>, Tetovska 46, 11000 Beograd, osnivač projekta FormZen. Pre početka naplate pretplata FormZen će biti registrovan kao preduzetnička radnja ili privredno društvo; ono tada postaje rukovalac, a ovde ćemo objaviti njegov pun poslovni naziv, sedište i matični broj.</p>
+    <p>Za sva pitanja o privatnosti i za ostvarivanje svojih prava piši na: <a href="mailto:podrska@formzen.app">podrska@formzen.app</a>.</p>
+    <p>Nismo u obavezi da odredimo lice za zaštitu podataka o ličnosti, pa ga nismo odredili. Na zahteve odgovara rukovalac, preko gornje adrese.</p>
+
+    <h2 id="obuhvat"><b>2.</b>Na šta se ova politika odnosi</h2>
     <ul>
-      <li>U aplikaciju se prijavljuješ <strong>Google nalogom</strong>. Tvoj profil, težina i treninzi čuvaju se uz taj nalog, da ih ne izgubiš kad promeniš telefon.</li>
-      <li>Težina, visina i treninzi su <strong>podaci o zdravlju</strong>. Obrađujemo ih samo uz tvoj izričit pristanak, koji daješ pri prvom ulasku i možeš da povučeš.</li>
-      <li>Podatke koristimo <strong>samo da bi aplikacija radila za tebe</strong>: plan treninga, napredak i rekordi. Ne prodajemo ih, ne koristimo ih za oglase i ne pravimo profile za druge.</li>
-      <li>Pesme koje dodaš za muziku <strong>ostaju na tvom telefonu</strong>. Podatke sa sata ili narukvice čitamo samo uz tvoju dozvolu.</li>
-      <li><strong>Pretplatu plaćaš preko Google Play-a.</strong> Podatke tvoje kartice nikada ne vidimo; od Google-a dobijamo samo podatak da li je pretplata aktivna i do kada.</li>
-      <li>Nalog i sve podatke možeš da <strong>obrišeš kad god hoćeš</strong>, iz aplikacije ili porukom na email.</li>
+      <li><strong>Veb-stranica</strong> formzen.app i ranija <strong>lista čekanja</strong> za obaveštenje o izlasku aplikacije.</li>
+      <li><strong>Aplikacija FormZen</strong> za Android, sa nalogom, čuvanjem podataka u oblaku, komentarima i muzikom.</li>
     </ul>
+    <div class="box"><p style="margin:0">Funkcije se uvode postepeno: dok neka funkcija ne postoji u verziji koju koristiš, podaci iz odgovarajućeg reda ispod se ne prikupljaju. Kad uvedemo funkciju koja traži nove podatke, na primer povezivanje sa satom ili vagom, prvo ćemo dopuniti ovu politiku i tražiti tvoj pristanak.</p></div>
+
+    <h2 id="sta"><b>3.</b>Koje podatke prikupljamo</h2>
+    <div class="scroll">
+    <table class="tbl">
+      <tr><th>Podatak</th><th>Kada i odakle</th></tr>
+      <tr><td><strong>Nalog:</strong> ime, email adresa, slika profila i Google identifikator naloga</td><td>Kada se prijaviš Google nalogom; šalje ih Google uz tvoju saglasnost na ekranu za prijavu. Lozinku tvog Google naloga nikada ne vidimo.</td></tr>
+      <tr><td><strong>Profil:</strong> cilj, iskustvo, delovi tela za akcenat, oprema, tipovi vežbanja, trajanje treninga, nedeljni cilj, jezik, pol (nije obavezan), visina (nije obavezna), godina rođenja (nije obavezna, za prilagođavanje treninga uzrastu), kako da ti se obraćamo (nije obavezno)</td><td>Kada popuniš ili izmeniš profil</td></tr>
+      <tr><td><strong>Merenja:</strong> telesna težina sa datumom i ciljna težina</td><td>Kada je upišeš</td></tr>
+      <tr><td><strong>Treninzi:</strong> datum, trajanje, vežbe, serije, ponavljanja, kilogrami i sekunde; programi, ciljevi i medalje</td><td>Kada završiš trening ili program</td></tr>
+      <tr><td><strong>Komentari i utisci:</strong> tekst komentara, oznaka vežbe, odgovor da li ti se aplikacija sviđa</td><td>Samo kada ih pošalješ</td></tr>
+      <tr><td><strong>Poruke podršci:</strong> tvoja email adresa, ime iz email programa i sadržaj poruke</td><td>Kada nam pišeš na email</td></tr>
+      <tr><td><strong>Pretplata:</strong> vrsta pretplate, datum početka i isteka, status (aktivna, otkazana, istekla) i identifikator kupovine koji šalje Google Play</td><td>Tek od početka naplate, 1. aprila 2027, kada kupiš, obnoviš ili otkažeš pretplatu; šalje ih Google Play. Broj kartice i druge podatke o plaćanju nikada ne dobijamo.</td></tr>
+      <tr><td><strong>Rani testeri i nagrade:</strong> nasumičan kod testera, datumi dana korišćenja aplikacije tokom probnog testiranja, prijave grešaka i predlozi, odluka o prihvatanju i dodeljeni besplatni meseci</td><td>Ako učestvuješ u programu; isključiti se možeš u profilu</td></tr>
+      <tr><td><strong>Besplatni kodovi:</strong> koji kod je unet, kada i uz koji nalog, i broj dobijenih meseci; broj neuspelih pokušaja unosa</td><td>Samo ako uneseš kod u aplikaciji. Partneru koji ti je dao kod (na primer teretani) javljamo samo ukupan broj iskorišćenih kodova, bez podataka o osobama.</td></tr>
+      <tr><td><strong>Lista čekanja:</strong> email adresa i vreme prijave</td><td>Obrazac na sajtu je uklonjen; čuvamo samo ranije prijave, do roka iz tačke 6</td></tr>
+      <tr><td><strong>Tehnički podaci:</strong> platforma i verzija aplikacije; IP adresa zahteva</td><td>Uz komentare, pri sinhronizaciji i pri otvaranju sajta; IP adresu beleže naši pružaoci usluga iz bezbednosnih razloga</td></tr>
+    </table>
+    </div>
+    <p><strong>Senzor pokreta</strong> telefona (akcelerometar) koristi se samo dok je uključeno brojanje ponavljanja senzorom. Očitavanja se obrađuju odmah na telefonu da bi se izbrojala ponavljanja; ne čuvaju se i ne šalju se nikuda.</p>
+    <p>Ne prikupljamo tvoju lokaciju, kontakte ni broj kartice. <strong>Sliku profila</strong> koju izabereš iz galerije čuva samo tvoj telefon. <strong>Pesme</strong> koje dodaš za muziku tokom treninga kopiraju se samo u memoriju aplikacije na tvom telefonu i nikada se ne šalju nama. Kad za muziku izabereš Spotify, Deezer ili YouTube Music, aplikacija samo otvara taj servis; tvoj nalog na tom servisu nam nije dostupan.</p>
+
+    <h2 id="zdravlje"><b>4.</b>Podaci o zdravlju</h2>
+    <p>Telesna težina, visina i treninzi smatraju se <strong>posebnom vrstom podataka o ličnosti (podaci o zdravlju)</strong>. Obrađujemo ih samo na osnovu tvog <strong>izričitog pristanka</strong> (član 17 stav 2 tačka 1 Zakona o zaštiti podataka o ličnosti; član 9 stav 2 tačka a GDPR, ako se na tebe primenjuje), koji daješ pri prvom ulasku u aplikaciju.</p>
+    <ul>
+      <li>Pristanak možeš da povučeš u svakom trenutku: brisanjem podataka (Profil → Resetovanje podataka) ili naloga (Profil → Google nalog → Obriši nalog) u aplikaciji, ili porukom na email. Tada brišemo te podatke. Bez njih aplikacija ne može da pravi plan ni da prati napredak.</li>
+      <li>FormZen nije medicinsko sredstvo i ne daje medicinske savete. Ako imaš zdravstvenih problema ili povreda, posavetuj se sa lekarom.</li>
+    </ul>
+
+    <h2 id="zasto"><b>5.</b>Zašto ih koristimo i po kom osnovu</h2>
+    <div class="scroll">
+    <table class="tbl">
+      <tr><th>Svrha</th><th>Pravni osnov</th></tr>
+      <tr><td>Prijava, vođenje naloga i čuvanje tvojih podataka uz nalog, da ih imaš na svakom telefonu</td><td>Izvršenje ugovora o korišćenju aplikacije (član 12 stav 1 tačka 2 Zakona); za podatke o zdravlju izričit pristanak (tačka 4)</td></tr>
+      <tr><td>Sastavljanje plana, progresivno opterećenje, rekordi, nedeljni cilj i prikaz napretka</td><td>Izričit pristanak za podatke o zdravlju (tačka 4)</td></tr>
+      <tr><td>Pretplata: otključavanje sadržaja, obnova i otkazivanje</td><td>Izvršenje ugovora (član 12 stav 1 tačka 2)</td></tr>
+      <tr><td>Program ranih testera, nagrade i besplatni kodovi</td><td>Izvršenje ugovora, prema uslovima programa (član 12 stav 1 tačka 2)</td></tr>
+      <tr><td>Odgovor na tvoje poruke podršci</td><td>Izvršenje ugovora ili legitimni interes da odgovorimo na pitanje (član 12 stav 1 tač. 2 i 6)</td></tr>
+      <tr><td>Komentari i utisci, radi poboljšanja aplikacije</td><td>Legitimni interes (član 12 stav 1 tačka 6)</td></tr>
+      <tr><td>Bezbednost i sprečavanje zloupotrebe</td><td>Legitimni interes</td></tr>
+      <tr><td>Obaveštenje o izlasku aplikacije (ranija lista čekanja)</td><td>Tvoj pristanak (član 12 stav 1 tačka 1)</td></tr>
+      <tr><td>Dokazivanje pristanka i ispunjavanje zakonskih obaveza (na primer evidencija o uplatama)</td><td>Zakonska obaveza (član 12 stav 1 tačka 3)</td></tr>
+    </table>
+    </div>
+    <p>Ne koristimo tvoje podatke za automatizovano donošenje odluka sa pravnim dejstvom, za profilisanje u reklamne svrhe, za oglašavanje drugih ni za obučavanje modela veštačke inteligencije.</p>
+
+    <h2 id="rok"><b>6.</b>Koliko dugo ih čuvamo</h2>
+    <ul>
+      <li><strong>Podaci naloga, profila, merenja i treninga:</strong> dok imaš nalog. Kad obrišeš nalog, brišemo ih bez odlaganja, a najkasnije u roku od 30 dana; rezervne kopije se brišu redovnim ciklusom, najkasnije za još 30 dana.</li>
+      <li><strong>Nalog bez aktivnosti:</strong> ako se ne prijaviš 24 meseca, pošaljemo ti upozorenje na email, a 30 dana posle toga brišemo nalog.</li>
+      <li><strong>Komentari i utisci:</strong> najduže 24 meseca. Kad obrišeš nalog, veza komentara sa nalogom se briše.</li>
+      <li><strong>Poruke podršci:</strong> najduže 24 meseca posle poslednje poruke.</li>
+      <li><strong>Lista čekanja:</strong> do obaveštenja o izlasku aplikacije, a najkasnije 30 dana posle njega.</li>
+      <li><strong>Podaci o pretplatama i uplatama:</strong> dok traje pretplata, a posle toga koliko nalažu propisi o računovodstvu i porezima.</li>
+      <li><strong>Podaci programa ranih testera, nagrada i kodova:</strong> dok važi dodeljena pogodnost; zatim se brišu, osim ako ih propisi nalažu duže.</li>
+    </ul>
+
+    <h2 id="kome"><b>7.</b>Ko još ima pristup podacima</h2>
+    <p>Podatke ne prodajemo i ne ustupamo trećim licima u njihove svrhe. Koristimo sledeće pružaoce usluga, koji ih obrađuju samo da bi FormZen radio:</p>
+    <div class="scroll">
+    <table class="tbl">
+      <tr><th>Pružalac</th><th>Uloga</th><th>Šta obrađuje</th></tr>
+      <tr><td>Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapur 049513</td><td>Baza podataka i prijava (obrađivač)</td><td>Podatke naloga, profila, merenja, treninga, komentare, kodove, listu čekanja, tehničke podatke o zahtevima</td></tr>
+      <tr><td>Google LLC / Google Ireland Limited</td><td>Prijava Google nalogom; Google Play prodavnica; poštansko sanduče podrške (Gmail)</td><td>Podatke potrebne za prijavu i distribuciju aplikacije; poruke koje šalješ podršci</td></tr>
+      <tr><td>Google Commerce Limited (Irska) / Google LLC</td><td>Naplata pretplata preko Google Play-a (od 1. aprila 2027)</td><td>Podatke o plaćanju, po Google-ovim pravilima; mi dobijamo samo status pretplate</td></tr>
+      <tr><td>Cloudflare, Inc., SAD</td><td>Domen i prosleđivanje emaila poslatog na @formzen.app; kasnije i preuzimanje snimaka vežbi</td><td>Poruke podršci u prolazu; IP adresu pri preuzimanju snimaka</td></tr>
+      <tr><td>Brevo (Sendinblue SAS), Pariz, Francuska</td><td>Slanje obaveštenja korisnicima emailom (obrađivač)</td><td>Email adresu i tekst obaveštenja</td></tr>
+      <tr><td>RevenueCat, Inc., SAD (tek kad počne naplata, ako ga uključimo)</td><td>Praćenje statusa pretplata (obrađivač)</td><td>Anonimni identifikator korisnika i status pretplate; nikakve podatke o zdravlju</td></tr>
+      <tr><td>GitHub, Inc., San Francisko, SAD</td><td>Hosting veb-stranice</td><td>IP adresu posetioca</td></tr>
+    </table>
+    </div>
+    <p>Podatke možemo otkriti nadležnim organima samo kada nas na to obavezuje zakon.</p>
+
+    <h2 id="prenos"><b>8.</b>Prenos podataka van Srbije</h2>
+    <p>Baza se nalazi na serverima koje Supabase koristi u <strong>Evropskoj uniji (Stokholm, Švedska; region eu-north-1)</strong>. Države članice EU smatraju se državama koje obezbeđuju primereni nivo zaštite (član 64 Zakona). Pružaoci iz tačke 7 imaju sedište i u Singapuru i SAD, pa podaci mogu biti dostupni i odatle; za to se oslanjamo na ugovore o obradi sa standardnim ugovornim klauzulama. Na zahtev ti šaljemo više informacija o tim merama.</p>
+
+    <h2 id="bezbednost"><b>9.</b>Kako čuvamo podatke</h2>
+    <ul>
+      <li>Sva veza između aplikacije, stranice i servera je šifrovana (HTTPS).</li>
+      <li>Baza je podešena tako da svaki prijavljeni korisnik može da čita i menja <strong>samo svoje</strong> podatke.</li>
+      <li>Pristup bazi ima samo rukovalac; tajni ključevi se ne nalaze u aplikaciji ni na stranici.</li>
+    </ul>
+
+    <h2 id="prava"><b>10.</b>Tvoja prava</h2>
+    <p>U vezi sa svojim podacima imaš pravo da:</p>
+    <ul>
+      <li><strong>povučeš pristanak</strong> u svakom trenutku (član 15); povlačenje ne utiče na zakonitost ranije obrade;</li>
+      <li>dobiješ <strong>potvrdu i kopiju</strong> podataka koje o tebi imamo (član 26);</li>
+      <li>tražiš <strong>ispravku</strong> (član 29) i <strong>brisanje</strong> (član 30);</li>
+      <li>tražiš <strong>ograničenje obrade</strong> (član 31);</li>
+      <li>dobiješ podatke u obliku pogodnom za <strong>prenos</strong> drugom rukovaocu (član 36);</li>
+      <li>podneseš <strong>prigovor</strong> na obradu zasnovanu na legitimnom interesu (član 37).</li>
+    </ul>
+    <div class="box">
+      <p style="margin:0"><strong>Brisanje naloga:</strong> u aplikaciji izaberi Profil → Google nalog → Obriši nalog. Uputstvo je i na stranici <a href="brisanje-naloga.html">Brisanje naloga</a>. Ako nemaš pristup aplikaciji, pošalji poruku na <a href="mailto:podrska@formzen.app">podrska@formzen.app</a> sa adrese Google naloga kojim se prijavljuješ. Odgovaramo najkasnije u roku od 30 dana (član 21).</p>
+    </div>
+    <p>Ako smatraš da tvoje podatke obrađujemo suprotno zakonu, imaš pravo na <strong>pritužbu Povereniku</strong> (član 82):</p>
+    <div class="box">
+      <p style="margin:0">Poverenik za informacije od javnog značaja i zaštitu podataka o ličnosti<br>
+      Bulevar kralja Aleksandra 15, 11120 Beograd<br>
+      Telefon: +381 11 3408 900 · Email: office@poverenik.rs · <a href="https://www.poverenik.rs" rel="noopener">www.poverenik.rs</a></p>
+    </div>
+    <p>Ako živiš u Evropskoj uniji, pritužbu možeš podneti i nadzornom organu u svojoj državi.</p>
+
+    <h2 id="deca"><b>11.</b>Maloletnici</h2>
+    <p>FormZen je namenjen osobama sa navršenih <strong>16 godina</strong>. Mlađi od 16 godina ne smeju da koriste aplikaciju. Granica od 16 godina važi u svim zemljama u kojima je aplikacija dostupna. Ako saznamo da smo dobili podatke mlađe osobe, obrisaćemo ih.</p>
+
+    <h2 id="kolacici"><b>12.</b>Kolačići i praćenje</h2>
+    <p>Veb-stranica <strong>ne postavlja kolačiće</strong> i ne koristi alate za analitiku, oglašavanje ni praćenje. Tvoj pregledač pamti samo izabrani jezik stranice; taj podatak nam se ne šalje. Aplikacija ne sadrži reklame ni alate za praćenje korisnika. Ako to ikada promenimo, prvo ćemo izmeniti ovu politiku i, gde je potrebno, tražiti tvoj pristanak.</p>
+
+    <h2 id="pretplate"><b>13.</b>Besplatan period, pretplate i nagrade</h2>
+    <p>Do 31. marta 2027. sve što obuhvata plan <strong>Lite</strong> besplatno je za sve i ne prikupljamo nikakve podatke o plaćanju. Od 1. aprila 2027. za korišćenje je potrebna pretplata Lite, koju pokrećeš ti, uz 14 dana besplatnog probnog perioda. Dva dana pre prve naplate aplikacija ti pokazuje obaveštenje na telefonu; ono se zakazuje i prikazuje samo na tvom uređaju, bez slanja podataka. Plaćanje, obnovu, otkazivanje i povraćaj novca obrađuje <strong>Google Play</strong> po svojim pravilima. Mi vidimo samo vrstu i status pretplate. Više u <a href="uslovi.html">Uslovima korišćenja</a>.</p>
+    <p>Učesnici probnog testiranja koji ispune uslove programa ranih testera, korisnici koji prijave grešku ili predlog koji prihvatimo i korisnici sa besplatnim kodom mogu dobiti besplatne mesece ili trajno besplatno korišćenje. Prava se računaju automatski, uz tvoj nalog. Za to čuvamo podatke iz tačke 3. Uslovi su na stranici <a href="nagrade.html">Uslovi programa ranih testera i nagrada</a>.</p>
+
+    <h2 id="izmene"><b>14.</b>Izmene ove politike</h2>
+    <p>Nova verzija se objavljuje na ovoj stranici sa novim datumom. O izmenama koje bitno menjaju način na koji koristimo tvoje podatke obavestićemo te u aplikaciji ili emailom pre nego što počnu da važe, a gde je potrebno ponovo ćemo tražiti pristanak. Prethodnu verziju šaljemo na zahtev.</p>
   </div>
+  <div data-jz="en" lang="en">
+    <h1>Privacy policy</h1>
+    <p class="meta">Version 2.5 · Effective 31 December 2026 · Applies to the formzen.app website and the FormZen app</p>
 
-  <h2 id="ko"><b>1.</b>Ko je odgovoran za tvoje podatke</h2>
-  <p>Rukovalac podacima je <strong>Goran Georgiev</strong>, Tetovska 46, 11000 Beograd, osnivač projekta FormZen. Pre početka naplate pretplata FormZen će biti registrovan kao preduzetnička radnja ili privredno društvo; ono tada postaje rukovalac, a ovde ćemo objaviti njegov pun poslovni naziv, sedište i matični broj.</p>
-  <p>Za sva pitanja o privatnosti i za ostvarivanje svojih prava piši na: <a href="mailto:podrska@formzen.app">podrska@formzen.app</a>.</p>
-  <p>Nismo u obavezi da odredimo lice za zaštitu podataka o ličnosti, pa ga nismo odredili. Na zahteve odgovara rukovalac, preko gornje adrese.</p>
+    <div class="sum">
+      <h2>In short</h2>
+      <ul>
+        <li>You sign in to the app with a <strong>Google account</strong>. Your profile, weight and workouts are stored with that account, so you do not lose them when you change phones.</li>
+        <li>Weight, height and workouts are <strong>health data</strong>. We process them only with your explicit consent, which you give when you first open the app and can withdraw.</li>
+        <li>We use the data <strong>only to make the app work for you</strong>: your plan, progress and records. We do not sell it, use it for ads or build profiles for others.</li>
+        <li>Songs you add for music and the profile picture you choose <strong>stay on your phone</strong>.</li>
+        <li><strong>Everything is free until 31 March 2027.</strong> When subscriptions start, you pay through Google Play. We never see your card details; Google only tells us whether a subscription is active and until when.</li>
+        <li>You can <strong>delete your account and all data at any time</strong>, in the app or by email.</li>
+      </ul>
+    </div>
 
-  <h2 id="obuhvat"><b>2.</b>Na šta se ova politika odnosi</h2>
-  <ul>
-    <li><strong>Veb-stranica</strong> FormZen i <strong>lista čekanja</strong> za obaveštenje o izlasku aplikacije.</li>
-    <li><strong>Aplikacija FormZen</strong> za Android, sa nalogom, čuvanjem podataka u oblaku, komentarima, muzikom i povezivanjem sa satovima i narukvicama.</li>
-  </ul>
-  <div class="box"><p style="margin:0">Aplikacija je u razvoju. Funkcije se uvode postepeno: dok neka funkcija ne postoji u verziji koju koristiš, podaci iz odgovarajućeg reda ispod se ne prikupljaju. Verzije koje se pokreću bez Google naloga (na primer razvojne) čuvaju profil, težinu i treninge samo na telefonu.</p></div>
+    <h2 id="ko-en"><b>1.</b>Who is responsible for your data</h2>
+    <p>The data controller is <strong>Goran Georgiev</strong>, Tetovska 46, 11000 Belgrade, Serbia, founder of the FormZen project. Before subscriptions start, FormZen will be registered as a business; that business will then become the controller, and we will publish its full name, seat and registration number here.</p>
+    <p>For any privacy question and to exercise your rights, write to: <a href="mailto:podrska@formzen.app">podrska@formzen.app</a>.</p>
+    <p>We are not required to appoint a data protection officer and have not appointed one. The controller answers requests at the address above.</p>
 
-  <h2 id="sta"><b>3.</b>Koje podatke prikupljamo</h2>
-  <div class="scroll">
-  <table class="tbl">
-    <tr><th>Podatak</th><th>Kada i odakle</th></tr>
-    <tr><td><strong>Lista čekanja:</strong> email adresa i vreme prijave</td><td>Kada se prijaviš na veb-stranici; upisuješ ih ti</td></tr>
-    <tr><td><strong>Nalog:</strong> ime, email adresa, slika profila i Google identifikator naloga</td><td>Kada se prijaviš Google nalogom; šalje ih Google uz tvoju saglasnost na ekranu za prijavu. Lozinku tvog Google naloga nikada ne vidimo.</td></tr>
-    <tr><td><strong>Profil:</strong> cilj, iskustvo, delovi tela za akcenat, oprema, tipovi vežbanja, trajanje treninga, nedeljni cilj, jezik, pol (nije obavezan), visina (nije obavezna), godina rođenja (nije obavezna, za prilagođavanje treninga uzrastu), kako da ti se obraćamo (nije obavezno)</td><td>Kada popuniš ili izmeniš profil</td></tr>
-    <tr><td><strong>Merenja:</strong> telesna težina sa datumom</td><td>Kada je upišeš</td></tr>
-    <tr><td><strong>Treninzi:</strong> datum, trajanje, vežbe, serije, ponavljanja, kilogrami i sekunde; programi osnovnih vežbi</td><td>Kada završiš trening ili program</td></tr>
-    <tr><td><strong>Komentari i utisci:</strong> tekst komentara, oznaka vežbe, odgovor da li ti se aplikacija sviđa i da li bi podržao/podržala razvoj</td><td>Samo kada ih sam/sama pošalješ</td></tr>
-    <tr><td><strong>Podaci sa sata ili narukvice:</strong> koraci, puls, potrošene kalorije, težina i san</td><td>Samo ako u aplikaciji uključiš povezivanje i u sistemu Health Connect dozvoliš čitanje; aplikacija može i da upiše tvoj trening u Health Connect</td></tr>
-    <tr><td><strong>Pretplata:</strong> vrsta pretplate (Lite ili Pro), datum početka i isteka, status (aktivna, otkazana, istekla) i identifikator kupovine koji šalje Google Play</td><td>Kada kupiš, obnoviš ili otkažeš pretplatu; šalje ih Google Play. Broj kartice i druge podatke o plaćanju nikada ne dobijamo.</td></tr>
-    <tr><td><strong>Program ranih testera i nagrade:</strong> nasumičan kod testera (nije vezan za ime ni email), datumi dana korišćenja aplikacije, prijave grešaka i predlozi poslati uz taj kod, odluka o prihvatanju i dodeljeni besplatni meseci</td><td>Samo ako se u aplikaciji uključiš u program; isključiti se možeš u profilu</td></tr>
-    <tr><td><strong>Tehnički podaci:</strong> platforma i verzija aplikacije; IP adresa zahteva</td><td>Uz komentare i pri sinhronizaciji; IP adresu beleže naši pružaoci usluga iz bezbednosnih razloga</td></tr>
-  </table>
+    <h2><b>2.</b>What this policy covers</h2>
+    <ul>
+      <li>The <strong>website</strong> formzen.app and the former <strong>waiting list</strong> for news about the app release.</li>
+      <li>The <strong>FormZen app</strong> for Android, with an account, cloud storage, comments and music.</li>
+    </ul>
+    <div class="box"><p style="margin:0">Features are introduced step by step: while a feature is not in the version you use, the data in the matching row below is not collected. When we introduce a feature that needs new data, for example connecting a watch or a scale, we will first update this policy and ask for your consent.</p></div>
+
+    <h2><b>3.</b>What data we collect</h2>
+    <div class="scroll">
+    <table class="tbl">
+      <tr><th>Data</th><th>When and from where</th></tr>
+      <tr><td><strong>Account:</strong> name, email address, profile picture and Google account identifier</td><td>When you sign in with Google; Google sends them with your consent on the sign-in screen. We never see your Google password.</td></tr>
+      <tr><td><strong>Profile:</strong> goal, experience, focus areas, equipment, workout types, workout length, weekly target, language, sex (optional), height (optional), birth year (optional, to adapt workouts to age), how we address you (optional)</td><td>When you fill in or change your profile</td></tr>
+      <tr><td><strong>Measurements:</strong> body weight with date, and target weight</td><td>When you enter them</td></tr>
+      <tr><td><strong>Workouts:</strong> date, duration, exercises, sets, reps, weight and seconds; programs, goals and medals</td><td>When you finish a workout or program</td></tr>
+      <tr><td><strong>Comments and impressions:</strong> comment text, exercise label, answer on whether you like the app</td><td>Only when you send them</td></tr>
+      <tr><td><strong>Support messages:</strong> your email address, the name in your email program and the message</td><td>When you write to us by email</td></tr>
+      <tr><td><strong>Subscription:</strong> type, start and end date, status (active, cancelled, expired) and the purchase identifier sent by Google Play</td><td>Only once subscriptions start on 1 April 2027, when you buy, renew or cancel; sent by Google Play. We never receive your card number or other payment details.</td></tr>
+      <tr><td><strong>Early testers and rewards:</strong> a random tester code, dates of app use during testing, bug reports and ideas, the decision on them and the free months granted</td><td>If you take part in the program; you can opt out in your profile</td></tr>
+      <tr><td><strong>Free codes:</strong> which code was entered, when and with which account, and the months received; the number of failed attempts</td><td>Only if you enter a code in the app. We tell the partner who gave you the code (for example a gym) only the total number of codes used, with no information about people.</td></tr>
+      <tr><td><strong>Waiting list:</strong> email address and time of sign-up</td><td>The form on the website has been removed; we keep only earlier sign-ups, until the date in section 6</td></tr>
+      <tr><td><strong>Technical data:</strong> platform and app version; IP address of the request</td><td>With comments, during sync and when opening the website; our providers log the IP address for security reasons</td></tr>
+    </table>
+    </div>
+    <p>The phone's <strong>motion sensor</strong> (accelerometer) is used only while sensor rep counting is on. Readings are processed immediately on the phone to count reps; they are not stored and not sent anywhere.</p>
+    <p>We do not collect your location, contacts or card number. The <strong>profile picture</strong> you choose from the gallery is kept only on your phone. <strong>Songs</strong> you add are copied only to the app's storage on your phone and are never sent to us. When you choose Spotify, Deezer or YouTube Music, the app only opens that service; we have no access to your account there.</p>
+
+    <h2><b>4.</b>Health data</h2>
+    <p>Body weight, height and workouts are considered a <strong>special category of personal data (health data)</strong>. We process them only on the basis of your <strong>explicit consent</strong> (Article 17(2)(1) of the Serbian Personal Data Protection Act; Article 9(2)(a) GDPR, where it applies to you), which you give when you first open the app.</p>
+    <ul>
+      <li>You can withdraw consent at any time: by deleting your data (Profile → Reset data) or your account (Profile → Google account → Delete account) in the app, or by email. We then delete that data. Without it the app cannot build your plan or track your progress.</li>
+      <li>FormZen is not a medical device and does not give medical advice. If you have health problems or injuries, talk to a doctor.</li>
+    </ul>
+
+    <h2><b>5.</b>Why we use it and on what basis</h2>
+    <div class="scroll">
+    <table class="tbl">
+      <tr><th>Purpose</th><th>Legal basis</th></tr>
+      <tr><td>Sign-in, running your account and storing your data with it, so you have it on every phone</td><td>Performance of the contract on using the app (Article 12(1)(2) of the Act; Article 6(1)(b) GDPR); explicit consent for health data (section 4)</td></tr>
+      <tr><td>Building your plan, progressive overload, records, weekly target and progress</td><td>Explicit consent for health data (section 4)</td></tr>
+      <tr><td>Subscription: unlocking content, renewal and cancellation</td><td>Performance of the contract</td></tr>
+      <tr><td>Early tester program, rewards and free codes</td><td>Performance of the contract, under the program terms</td></tr>
+      <tr><td>Answering your support messages</td><td>Performance of the contract or our legitimate interest in answering a question (Article 6(1)(b) and (f) GDPR)</td></tr>
+      <tr><td>Comments and impressions, to improve the app</td><td>Legitimate interest (Article 6(1)(f) GDPR)</td></tr>
+      <tr><td>Security and preventing misuse</td><td>Legitimate interest</td></tr>
+      <tr><td>Notice of the app release (former waiting list)</td><td>Your consent (Article 6(1)(a) GDPR)</td></tr>
+      <tr><td>Proving consent and meeting legal duties (for example payment records)</td><td>Legal obligation (Article 6(1)(c) GDPR)</td></tr>
+    </table>
+    </div>
+    <p>We do not use your data for automated decisions with legal effect, for advertising profiles, for advertising others or for training artificial intelligence models.</p>
+
+    <h2><b>6.</b>How long we keep it</h2>
+    <ul>
+      <li><strong>Account, profile, measurement and workout data:</strong> while you have an account. When you delete the account, we delete them without delay and within 30 days at the latest; backups are deleted in the regular cycle, within a further 30 days at the latest.</li>
+      <li><strong>Inactive account:</strong> if you do not sign in for 24 months, we send a warning by email and delete the account 30 days later.</li>
+      <li><strong>Comments and impressions:</strong> at most 24 months. When you delete the account, the link between the comment and the account is removed.</li>
+      <li><strong>Support messages:</strong> at most 24 months after the last message.</li>
+      <li><strong>Waiting list:</strong> until the notice that the app has been released, and at most 30 days after it.</li>
+      <li><strong>Subscription and payment data:</strong> while the subscription lasts, and afterwards as long as accounting and tax rules require.</li>
+      <li><strong>Early tester, reward and code data:</strong> while the benefit is valid; then deleted, unless the law requires longer.</li>
+    </ul>
+
+    <h2><b>7.</b>Who else has access to the data</h2>
+    <p>We do not sell data or pass it to third parties for their own purposes. We use the following providers, who process it only to make FormZen work:</p>
+    <div class="scroll">
+    <table class="tbl">
+      <tr><th>Provider</th><th>Role</th><th>What it processes</th></tr>
+      <tr><td>Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapore 049513</td><td>Database and sign-in (processor)</td><td>Account, profile, measurement and workout data, comments, codes, waiting list, technical request data</td></tr>
+      <tr><td>Google LLC / Google Ireland Limited</td><td>Google sign-in; Google Play store; support mailbox (Gmail)</td><td>Data needed for sign-in and app distribution; messages you send to support</td></tr>
+      <tr><td>Google Commerce Limited (Ireland) / Google LLC</td><td>Subscription billing through Google Play (from 1 April 2027)</td><td>Payment data, under Google's rules; we receive only the subscription status</td></tr>
+      <tr><td>Cloudflare, Inc., USA</td><td>Domain and forwarding of email sent to @formzen.app; later also exercise video downloads</td><td>Support messages in transit; the IP address when downloading videos</td></tr>
+      <tr><td>Brevo (Sendinblue SAS), Paris, France</td><td>Sending notices to users by email (processor)</td><td>Email address and the text of the notice</td></tr>
+      <tr><td>RevenueCat, Inc., USA (only once subscriptions start, if we use it)</td><td>Tracking subscription status (processor)</td><td>An anonymous user identifier and subscription status; no health data</td></tr>
+      <tr><td>GitHub, Inc., San Francisco, USA</td><td>Website hosting</td><td>The visitor's IP address</td></tr>
+    </table>
+    </div>
+    <p>We may disclose data to authorities only when the law requires it.</p>
+
+    <h2><b>8.</b>Transfers outside Serbia</h2>
+    <p>The database is on servers Supabase uses in the <strong>European Union (Stockholm, Sweden; region eu-north-1)</strong>. EU member states are considered to provide an adequate level of protection (Article 64 of the Act). The providers in section 7 also have offices in Singapore and the USA, so data may be accessible from there; for this we rely on processing agreements with standard contractual clauses. We send more information about these measures on request.</p>
+
+    <h2><b>9.</b>How we protect data</h2>
+    <ul>
+      <li>All connections between the app, the website and the server are encrypted (HTTPS).</li>
+      <li>The database is set up so that each signed-in user can read and change <strong>only their own</strong> data.</li>
+      <li>Only the controller has access to the database; secret keys are not in the app or on the website.</li>
+    </ul>
+
+    <h2><b>10.</b>Your rights</h2>
+    <p>Regarding your data you have the right to:</p>
+    <ul>
+      <li><strong>withdraw consent</strong> at any time; withdrawal does not affect the lawfulness of earlier processing;</li>
+      <li>receive <strong>confirmation and a copy</strong> of the data we hold about you;</li>
+      <li>request <strong>correction</strong> and <strong>deletion</strong>;</li>
+      <li>request <strong>restriction of processing</strong>;</li>
+      <li>receive the data in a format suitable for <strong>transfer</strong> to another controller;</li>
+      <li><strong>object</strong> to processing based on legitimate interest.</li>
+    </ul>
+    <div class="box">
+      <p style="margin:0"><strong>Deleting your account:</strong> in the app choose Profile → Google account → Delete account. Instructions are also on the <a href="brisanje-naloga.html">Delete account</a> page. If you no longer have access to the app, write to <a href="mailto:podrska@formzen.app">podrska@formzen.app</a> from the address of the Google account you sign in with. We reply within 30 days at the latest.</p>
+    </div>
+    <p>If you believe we process your data unlawfully, you have the right to <strong>complain to the Serbian Commissioner</strong>:</p>
+    <div class="box">
+      <p style="margin:0">Commissioner for Information of Public Importance and Personal Data Protection<br>
+      Bulevar kralja Aleksandra 15, 11120 Belgrade, Serbia<br>
+      Phone: +381 11 3408 900 · Email: office@poverenik.rs · <a href="https://www.poverenik.rs" rel="noopener">www.poverenik.rs</a></p>
+    </div>
+    <p>If you live in the European Union, you can also complain to the supervisory authority in your country.</p>
+
+    <h2><b>11.</b>Minors</h2>
+    <p>FormZen is for people aged <strong>16 and over</strong>. Anyone under 16 may not use the app. The age limit of 16 applies in every country where the app is available. If we learn that we have received data of a younger person, we will delete it.</p>
+
+    <h2><b>12.</b>Cookies and tracking</h2>
+    <p>The website <strong>sets no cookies</strong> and uses no analytics, advertising or tracking tools. Your browser remembers only the page language you chose; that is not sent to us. The app contains no ads and no user tracking tools. If we ever change this, we will first update this policy and, where needed, ask for your consent.</p>
+
+    <h2><b>13.</b>Free period, subscriptions and rewards</h2>
+    <p>Until 31 March 2027 everything included in the <strong>Lite</strong> plan is free for everyone and we collect no payment data. From 1 April 2027 using the app requires the Lite subscription, which you start yourself, with a 14-day free trial. Two days before the first charge the app shows a notification on your phone; it is scheduled and shown only on your device, with no data sent. Payment, renewal, cancellation and refunds are handled by <strong>Google Play</strong> under its rules. We see only the type and status of the subscription. More in the <a href="uslovi.html">Terms of use</a>.</p>
+    <p>Testers who meet the early tester terms, users whose bug report or idea we accept, and users with a free code can receive free months or permanent free use. Rights are calculated automatically with your account, using the data listed in section 3. The terms are on the <a href="nagrade.html">Early tester and reward terms</a> page.</p>
+
+    <h2><b>14.</b>Changes to this policy</h2>
+    <p>A new version is published on this page with a new date. If a change significantly affects how we use your data, we will notify you in the app or by email before it takes effect and, where needed, ask for consent again. We send the previous version on request. If the Serbian and English texts differ, the Serbian text applies, unless the law of your country requires otherwise.</p>
   </div>
-  <p><strong>Senzor pokreta</strong> telefona (akcelerometar) koristi se samo dok sam/sama uključiš brojanje ponavljanja senzorom. Očitavanja se obrađuju odmah na telefonu da bi se izbrojala ponavljanja; ne čuvaju se i ne šalju se nikuda.</p>
-  <p>Ne prikupljamo tvoju lokaciju, kontakte, fotografije ni broj kartice. <strong>Pesme</strong> koje dodaš za muziku tokom treninga kopiraju se samo u memoriju aplikacije na tvom telefonu i nikada se ne šalju nama. Kad za muziku izabereš Spotify, Deezer ili YouTube Music, aplikacija samo otvara taj servis; tvoj nalog na tom servisu nam nije dostupan.</p>
-  <p>Deo veb-stranice „Sastavi svoj trening" radi isključivo u tvom pregledaču i ništa ne šalje.</p>
-
-  <h2 id="zdravlje"><b>4.</b>Podaci o zdravlju</h2>
-  <p>Telesna težina, visina, treninzi i podaci sa satova smatraju se <strong>posebnom vrstom podataka o ličnosti (podaci o zdravlju)</strong>. Obrađujemo ih samo na osnovu tvog <strong>izričitog pristanka</strong> (član 17 stav 2 tačka 1 Zakona o zaštiti podataka o ličnosti; član 9 stav 2 tačka a GDPR, ako se na tebe primenjuje), koji daješ pri prvom ulasku u aplikaciju.</p>
-  <ul>
-    <li>Pristanak možeš da povučeš u svakom trenutku, u podešavanjima profila ili porukom na email. Tada brišemo te podatke iz oblaka, a aplikacija nastavlja da radi samo sa podacima na telefonu ili ti nudi brisanje naloga.</li>
-    <li>Podatke iz sistema Health Connect koristimo <strong>isključivo za prikaz tvog napretka i prilagođavanje treninga</strong>. Ne koristimo ih za oglase, ne prodajemo ih i ne ustupamo ih drugima, u skladu sa pravilima Google Play za zdravstvene podatke.</li>
-    <li>FormZen nije medicinsko sredstvo i ne daje medicinske savete. Ako imaš zdravstvenih problema ili povreda, posavetuj se sa lekarom.</li>
-  </ul>
-
-  <h2 id="zasto"><b>5.</b>Zašto ih koristimo i po kom osnovu</h2>
-  <div class="scroll">
-  <table class="tbl">
-    <tr><th>Svrha</th><th>Pravni osnov</th></tr>
-    <tr><td>Obaveštenje o izlasku aplikacije (lista čekanja)</td><td>Tvoj pristanak (član 12 stav 1 tačka 1 Zakona)</td></tr>
-    <tr><td>Prijava, vođenje naloga i čuvanje tvojih podataka uz nalog, da ih imaš na svakom telefonu</td><td>Izvršenje ugovora o korišćenju aplikacije (član 12 stav 1 tačka 2); za podatke o zdravlju izričit pristanak (tačka 4)</td></tr>
-    <tr><td>Sastavljanje plana, progresivno opterećenje, rekordi, nedeljni cilj i prikaz napretka</td><td>Izričit pristanak za podatke o zdravlju (tačka 4)</td></tr>
-    <tr><td>Čitanje podataka sa sata ili narukvice preko Health Connect</td><td>Izričit pristanak, koji daješ uključivanjem i dozvolom u sistemu</td></tr>
-    <tr><td>Pretplata: otključavanje Lite ili Pro sadržaja, obnova i otkazivanje</td><td>Izvršenje ugovora (član 12 stav 1 tačka 2)</td></tr>
-    <tr><td>Program ranih testera (besplatno korišćenje posle objave) i nagrade besplatnim mesecima za prijavljene greške i prihvaćene predloge</td><td>Izvršenje ugovora, prema uslovima programa (član 12 stav 1 tačka 2)</td></tr>
-    <tr><td>Komentari i utisci, radi poboljšanja aplikacije</td><td>Legitimni interes (član 12 stav 1 tačka 6)</td></tr>
-    <tr><td>Bezbednost i sprečavanje zloupotrebe</td><td>Legitimni interes</td></tr>
-    <tr><td>Dokazivanje pristanka i ispunjavanje zakonskih obaveza (na primer evidencija o uplatama)</td><td>Zakonska obaveza (član 12 stav 1 tačka 3)</td></tr>
-  </table>
-  </div>
-  <p>Ne koristimo tvoje podatke za automatizovano donošenje odluka sa pravnim dejstvom, za profilisanje u reklamne svrhe ni za oglašavanje drugih.</p>
-
-  <h2 id="rok"><b>6.</b>Koliko dugo ih čuvamo</h2>
-  <ul>
-    <li><strong>Podaci naloga, profila, merenja i treninga:</strong> dok imaš nalog. Kad obrišeš nalog, brišemo ih bez odlaganja, a najkasnije u roku od 30 dana; rezervne kopije se brišu redovnim ciklusom, najkasnije za još 30 dana.</li>
-    <li><strong>Nalog bez aktivnosti:</strong> ako se ne prijaviš 24 meseca, pošaljemo ti upozorenje na email, a 30 dana posle toga brišemo nalog.</li>
-    <li><strong>Komentari i utisci:</strong> najduže 24 meseca. Kad obrišeš nalog, veza komentara sa nalogom se briše.</li>
-    <li><strong>Lista čekanja:</strong> do obaveštenja o izlasku aplikacije, a najkasnije 30 dana posle njega; ako aplikacija ne izađe, najkasnije 24 meseca od prijave.</li>
-    <li><strong>Podaci o pretplatama i uplatama:</strong> dok traje pretplata, a posle toga koliko nalažu propisi o računovodstvu i porezima.</li>
-    <li><strong>Podaci programa ranih testera i nagrada:</strong> dok važi dodeljena pogodnost; zatim se brišu, osim ako ih propisi nalažu duže.</li>
-  </ul>
-
-  <h2 id="kome"><b>7.</b>Ko još ima pristup podacima</h2>
-  <p>Podatke ne prodajemo i ne ustupamo trećim licima u njihove svrhe. Koristimo sledeće pružaoce usluga, koji ih obrađuju samo da bi FormZen radio:</p>
-  <div class="scroll">
-  <table class="tbl">
-    <tr><th>Pružalac</th><th>Uloga</th><th>Šta obrađuje</th></tr>
-    <tr><td>Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapur 049513</td><td>Baza podataka i prijava (obrađivač)</td><td>Podatke naloga, profila, merenja, treninga, komentare, listu čekanja, tehničke podatke o zahtevima</td></tr>
-    <tr><td>Google LLC / Google Ireland Limited</td><td>Prijava Google nalogom; Health Connect na tvom telefonu; Google Play prodavnica</td><td>Podatke potrebne za prijavu i distribuciju aplikacije, po Google-ovoj politici privatnosti. Health Connect čuva podatke na tvom uređaju.</td></tr>
-    <tr><td>Google Commerce Limited (Irska) / Google LLC</td><td>Naplata pretplata preko Google Play-a</td><td>Podatke o plaćanju, po Google-ovim pravilima; mi dobijamo samo status pretplate</td></tr>
-    <tr><td>RevenueCat, Inc., SAD (ako ga uključimo)</td><td>Praćenje statusa pretplata (obrađivač)</td><td>Anonimni identifikator korisnika i status pretplate; nikakve podatke o zdravlju</td></tr>
-    <tr><td>GitHub, Inc., San Francisko, SAD</td><td>Hosting veb-stranice</td><td>IP adresu posetioca</td></tr>
-  </table>
-  </div>
-  <p>Podatke možemo otkriti nadležnim organima samo kada nas na to obavezuje zakon.</p>
-
-  <h2 id="prenos"><b>8.</b>Prenos podataka van Srbije</h2>
-  <p>Baza se nalazi na serverima koje Supabase koristi u <strong>Evropskoj uniji (Stokholm, Švedska; region eu-north-1)</strong>. Države članice EU smatraju se državama koje obezbeđuju primereni nivo zaštite (član 64 Zakona). Pružaoci iz tačke 7 imaju sedište i u Singapuru i SAD, pa podaci mogu biti dostupni i odatle; za to se oslanjamo na ugovore o obradi sa standardnim ugovornim klauzulama. Na zahtev ti šaljemo više informacija o tim merama.</p>
-
-  <h2 id="bezbednost"><b>9.</b>Kako čuvamo podatke</h2>
-  <ul>
-    <li>Sva veza između aplikacije, stranice i servera je šifrovana (HTTPS).</li>
-    <li>Baza je podešena tako da svaki prijavljeni korisnik može da čita i menja <strong>samo svoje</strong> podatke. Sa javne stranice se adresa za listu čekanja i komentar mogu samo <strong>dodati</strong>, ne i čitati.</li>
-    <li>Pristup bazi ima samo rukovalac; tajni ključevi se ne nalaze u aplikaciji ni na stranici.</li>
-  </ul>
-
-  <h2 id="prava"><b>10.</b>Tvoja prava</h2>
-  <p>U vezi sa svojim podacima imaš pravo da:</p>
-  <ul>
-    <li><strong>povučeš pristanak</strong> u svakom trenutku (član 15); povlačenje ne utiče na zakonitost ranije obrade;</li>
-    <li>dobiješ <strong>potvrdu i kopiju</strong> podataka koje o tebi imamo (član 26);</li>
-    <li>tražiš <strong>ispravku</strong> (član 29) i <strong>brisanje</strong> (član 30);</li>
-    <li>tražiš <strong>ograničenje obrade</strong> (član 31);</li>
-    <li>dobiješ podatke u obliku pogodnom za <strong>prenos</strong> drugom rukovaocu (član 36);</li>
-    <li>podneseš <strong>prigovor</strong> na obradu zasnovanu na legitimnom interesu (član 37).</li>
-  </ul>
-  <div class="box">
-    <p style="margin:0"><strong>Brisanje naloga:</strong> u aplikaciji izaberi Profil → Google nalog → Obriši nalog. Uputstvo je i na stranici <a href="brisanje-naloga.html">Brisanje naloga</a>. Ako nemaš pristup aplikaciji, pošalji poruku na <a href="mailto:podrska@formzen.app">podrska@formzen.app</a> sa adrese Google naloga kojim se prijavljuješ. Odgovaramo najkasnije u roku od 30 dana (član 21).</p>
-  </div>
-  <p>Ako smatraš da tvoje podatke obrađujemo suprotno zakonu, imaš pravo na <strong>pritužbu Povereniku</strong> (član 82):</p>
-  <div class="box">
-    <p style="margin:0">Poverenik za informacije od javnog značaja i zaštitu podataka o ličnosti<br>
-    Bulevar kralja Aleksandra 15, 11120 Beograd<br>
-    Telefon: +381 11 3408 900 · Email: office@poverenik.rs · <a href="https://www.poverenik.rs" rel="noopener">www.poverenik.rs</a></p>
-  </div>
-  <p>Ako živiš u Evropskoj uniji, pritužbu možeš podneti i nadzornom organu u svojoj državi.</p>
-
-  <h2 id="deca"><b>11.</b>Maloletnici</h2>
-  <p>FormZen je namenjen osobama sa navršenih <strong>16 godina</strong>. Mlađi od 16 godina ne smeju da koriste aplikaciju ni da se prijave na listu čekanja. Granica od 16 godina važi za korisnike u Srbiji i u svim zemljama Evropske unije. Ako saznamo da smo dobili podatke mlađe osobe, obrisaćemo ih.</p>
-
-  <h2 id="kolacici"><b>12.</b>Kolačići i praćenje</h2>
-  <p>Veb-stranica <strong>ne postavlja kolačiće</strong> i ne koristi alate za analitiku, oglašavanje ni praćenje. Aplikacija ne sadrži reklame ni alate za praćenje korisnika. Ako to ikada promenimo, prvo ćemo izmeniti ovu politiku i, gde je potrebno, tražiti tvoj pristanak.</p>
-
-  <h2 id="pretplate"><b>13.</b>Pretplate, rani testeri i nagrade</h2>
-  <p>Aplikacija se nudi uz pretplatu <strong>Lite</strong> (prvih 14 dana besplatno, zatim mesečno ili godišnje). Dva dana pre prve naplate aplikacija ti pokazuje obaveštenje na telefonu; ono se zakazuje i prikazuje samo na tvom uređaju, bez slanja podataka. Plan <strong>Pro</strong> sa ishranom i dodatnim sadržajem je u izradi. Plaćanje, obnovu, otkazivanje i povraćaj novca obrađuje <strong>Google Play</strong> po svojim pravilima; pretplatu otkazuješ u Google Play → Plaćanja i pretplate. Mi vidimo samo vrstu i status pretplate.</p>
-  <p>Učesnici probnog testiranja koji ispune uslove programa ranih testera, i korisnici koji prijave grešku ili predlog koji prihvatimo, mogu dobiti besplatne mesece ili trajno besplatno korišćenje. Tokom probnog testiranja svako ko se prijavi automatski je u programu (može se isključiti u profilu); pogodnost se vodi po nasumičnom kodu testera koji je vezan za tvoj nalog, a prava se računaju automatski. Za to čuvamo podatke iz tačke 3 pod „Program ranih testera i nagrade". Uslovi su na stranici <a href="nagrade.html">Uslovi programa ranih testera i nagrada</a>.</p>
-
-  <h2 id="izmene"><b>14.</b>Izmene ove politike</h2>
-  <p>Nova verzija se objavljuje na ovoj stranici sa novim datumom. O izmenama koje bitno menjaju način na koji koristimo tvoje podatke obavestićemo te u aplikaciji ili emailom pre nego što počnu da važe, a gde je potrebno ponovo ćemo tražiti pristanak.</p>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 FormZen · <a href="index.html">Početna</a> · <a href="uslovi.html">Uslovi korišćenja</a> · <a href="odricanje.html">Odricanje</a> · <a href="nagrade.html">Nagrade</a> · <a href="brisanje-naloga.html">Brisanje naloga</a></div>
+  <div class="wrap" data-jz="sr">© 2026 FormZen. Sva prava zadržana. · <a href="index.html">Početna</a> · <a href="uslovi.html">Uslovi korišćenja</a> · <a href="nagrade.html">Nagrade</a> · <a href="odricanje.html">Odricanje</a> · <a href="brisanje-naloga.html">Brisanje naloga</a></div>
+  <div class="wrap" data-jz="en">© 2026 FormZen. All rights reserved. · <a href="index.html">Home</a> · <a href="uslovi.html">Terms of use</a> · <a href="nagrade.html">Rewards</a> · <a href="odricanje.html">Disclaimer</a> · <a href="brisanje-naloga.html">Delete account</a></div>
 </footer>
 </body>
 </html>
