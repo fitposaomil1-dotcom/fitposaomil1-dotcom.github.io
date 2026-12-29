@@ -10,7 +10,6 @@ User-agent: meta-externalagent
 User-agent: __usage_ai-training
 Disallow: /media/
 Disallow: /objave/
-Disallow: /figure.js
 
 User-agent: *
 Allow: /
